@@ -8,9 +8,9 @@
  */
 (function () {
   var THP_STRIPE_LINKS = {
-    '1trade': 'https://buy.stripe.com/eVq14fgSYcQBbvs6oTawo00',
-    '2trades': 'https://buy.stripe.com/cNiaEPeKQ17TfLI7sXawo01',
-    '3plus': 'https://buy.stripe.com/00w28jauA8AldDA4gLawo02'
+    '1trade': 'https://buy.stripe.com/6oUcMX3283g1aro9B5awo03',
+    '2trades': 'https://buy.stripe.com/3cIaEP3285o96b84gLawo04',
+    '3plus': 'https://buy.stripe.com/bJeeV5cCIcQBbvsaF9awo05'
   };
   var THANKS = 'https://trustedhomeprosflorida.com/thanks.html';
   var FALLBACK_TRADES = [
@@ -162,6 +162,7 @@
       ? (found.name + (found.phone ? ' · ' + found.phone : '') + ' — ' + found.trades.join(', '))
       : '';
     payBtn.hidden = true;
+    if (document.getElementById('checkoutNote')) document.getElementById('checkoutNote').hidden = true;
     reviewBtn.hidden = false;
     reviewBtn.disabled = false;
 
@@ -218,6 +219,7 @@
     result.value = 'listed_match';
     next.value = THANKS + '?status=pay';
     payBtn.hidden = false;
+    if (document.getElementById('checkoutNote')) document.getElementById('checkoutNote').hidden = false;
     reviewBtn.hidden = true;
     return { mode: 'pay', company: found, trades: trades, plan: planEl.value };
   }

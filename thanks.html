@@ -139,15 +139,15 @@
         title.textContent = 'Ready for payment';
         sub.textContent = 'Your trades match your current listing';
         var payLinks = {
-          '1trade': ['https://buy.stripe.com/eVq14fgSYcQBbvs6oTawo00', 'Featured, 1 Trade &mdash; $129/mo'],
-          '2trades': ['https://buy.stripe.com/cNiaEPeKQ17TfLI7sXawo01', 'Featured, 2 Trades &mdash; $179/mo']
+          '1trade': ['https://buy.stripe.com/6oUcMX3283g1aro9B5awo03', 'Featured, 1 Trade &mdash; $129/mo'],
+          '2trades': ['https://buy.stripe.com/3cIaEP3285o96b84gLawo04', 'Featured, 2 Trades &mdash; $179/mo']
         };
         var plan = new URLSearchParams(location.search).get('plan');
         var keys = payLinks[plan] ? [plan] : ['1trade', '2trades'];
         var btns = keys.map(function (k) {
           return '<a href="' + payLinks[k][0] + '" class="block w-full text-center bg-[#0A524A] hover:bg-[#063C36] text-white font-bold py-4 rounded-2xl text-lg">' + payLinks[k][1] + '</a>';
         }).join('');
-        body.innerHTML = '<p class="text-xl mb-4">These trades match your current listing, so you can pay for this plan right away.</p><p class="text-lg text-[#2B2E2A] mb-6">Payment is processed securely by Stripe. If you were not taken to checkout, use the payment link for your plan below. No charge is taken until you complete checkout.</p><div class="thp-launch-special mb-6 text-center text-[#2B2E2A] bg-[#FBF0D3] border border-[#C8B48A] rounded-2xl px-5 py-4"><p class="text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#0A524A] mb-1">Limited-time founding member offer</p><p class="text-base leading-relaxed font-medium">Launch Special: Pay for your first month and get your second month free. You won&rsquo;t be charged again for 60 days.</p></div><div class="flex flex-col gap-3 mb-8">' + btns + '</div>';
+        body.innerHTML = '<p class="text-xl mb-4">These trades match your current listing, so you can pay for this plan right away.</p><p class="text-lg text-[#2B2E2A] mb-6">Payment is processed securely by Stripe. If you were not taken to checkout, use the payment link for your plan below. No charge is taken until you complete checkout.</p><div class="thp-launch-special mb-6 text-center text-[#2B2E2A] bg-[#FBF0D3] border border-[#C8B48A] rounded-2xl px-5 py-4"><p class="text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#0A524A] mb-1">Limited-time founding member offer</p><p class="text-base leading-relaxed font-medium">Launch Special: Pay for your first month and get your second month free. You won&rsquo;t be charged again for 60 days.</p></div><div class="flex flex-col gap-3 mb-2">' + btns + '</div><p class="text-sm text-[#555555] text-center mb-8">At checkout you&rsquo;ll see your first month charged today and your plan&rsquo;s 60-day free period &mdash; your next charge is in 60 days.</p>';
       }
     })();
   </script>
