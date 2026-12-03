@@ -1,0 +1,47 @@
+/* Trusted Home Pros – brand layer (Dec 3 restyle): serif wordmark, photo hero, photo banners.
+   Mirrors the Facebook Page look: cream Libre Baskerville on a neutral dark veil over a Villages-style photo. */
+@font-face{font-family:"Libre Baskerville";src:url("fonts/libre-baskerville-subset.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+.thp-serif{font-family:"Libre Baskerville","Baskerville","Georgia","Times New Roman",serif}
+
+/* ---------- Home hero ---------- */
+.thp-hero{position:relative;isolation:isolate;overflow:hidden;background:#2a2f2d;color:#F8F5EE;min-height:clamp(30rem,62vh,40rem);display:flex;align-items:center;justify-content:center}
+.thp-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;z-index:-2}
+@media (max-width:640px){.thp-hero-img{object-position:50% 50%}}
+.thp-hero-veil{position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(ellipse 78% 64% at 50% 47%,rgba(0,0,0,.40) 0%,rgba(0,0,0,.24) 58%,rgba(0,0,0,0) 100%)}
+@media (max-width:640px){.thp-hero-veil{background:linear-gradient(180deg,rgba(0,0,0,.36) 0%,rgba(0,0,0,.30) 62%,rgba(0,0,0,.14) 100%)}}
+.thp-hero-inner{width:100%;max-width:56rem;margin:0 auto;padding:3rem 1.25rem 3.25rem}
+.thp-wordmark{margin:0;line-height:1;text-shadow:0 3px 22px rgba(0,0,0,.45)}
+.thp-wordmark .t1{display:block;font-weight:700;font-size:clamp(2.6rem,11vw,5.25rem);letter-spacing:.14em;padding-left:.14em;text-transform:uppercase;color:#F8F5EE}
+.thp-wordmark .t2{display:block;font-weight:400;font-size:clamp(1.05rem,4.6vw,2rem);letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;margin-top:.7rem;color:#F8F5EE}
+.thp-rule{width:min(15rem,60%);height:3px;background:#C8B48A;margin:1.1rem auto 1rem;box-shadow:0 1px 6px rgba(0,0,0,.35);border-radius:2px}
+.thp-tagline{font-size:clamp(1.05rem,4.3vw,1.6rem);font-weight:500;color:#F8F5EE;text-shadow:0 2px 12px rgba(0,0,0,.5);margin:0}
+.thp-hero h2{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.thp-hero .thp-sub{color:#F8F5EE;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.thp-hero input#searchInput{border-color:#C8B48A;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.thp-hero .thp-cta-search{background:#C8B48A!important;color:#063C36!important}
+.thp-hero .thp-cta-search:hover{background:#F8F5EE!important}
+.thp-hero-cta{display:inline-block;margin-top:1rem;font-weight:700;color:#F8F5EE;border:2px solid #C8B48A;border-radius:1rem;padding:.6rem 1.4rem;background:rgba(0,0,0,.5)}
+.thp-hero-cta:hover{background:#F8F5EE;color:#063C36}
+
+/* ---------- Page banners (photo C / D behind the page title) ---------- */
+.thp-banner{position:relative;isolation:isolate;overflow:hidden;background:#2a2f2d}
+.thp-banner>picture{position:absolute;inset:0;z-index:-2;display:block}
+.thp-banner>picture>img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block}
+.thp-banner>.thp-banner-veil{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 72% 78% at 50% 50%,rgba(0,0,0,.42) 0%,rgba(0,0,0,.26) 60%,rgba(0,0,0,0) 100%)}
+.thp-banner :is(h1,h2){color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.thp-banner :is(p,li,span){color:#F8F5EE;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.thp-banner a{color:#F8F5EE}
+.thp-banner a:hover{color:#fff}
+.thp-banner [class*="bg-white"]{background:rgba(248,245,238,.95)!important}
+.thp-banner [class*="bg-white"],.thp-banner [class*="bg-white"] :is(p,span,a,strong,li){color:#2B2E2A;text-shadow:none}
+.thp-banner [class*="bg-white"] a{color:#0A524A}
+
+/* ---------- Closing photo band (home) ---------- */
+.thp-band{position:relative;isolation:isolate;overflow:hidden;background:#2a2f2d;text-align:center;color:#F8F5EE}
+.thp-band>picture{position:absolute;inset:0;z-index:-2;display:block}
+.thp-band>picture>img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.thp-band>.thp-banner-veil{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 72% 80% at 50% 50%,rgba(0,0,0,.42) 0%,rgba(0,0,0,.26) 60%,rgba(0,0,0,0) 100%)}
+.thp-band h3{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.thp-band p{color:#F8F5EE;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+#categoryButtons{scroll-margin-top:9rem}

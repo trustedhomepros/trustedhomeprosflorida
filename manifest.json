@@ -1,0 +1,41 @@
+{
+  "name": "Trusted Home Pros",
+  "short_name": "Trusted Pros",
+  "description": "Free directory of vetted local home service pros for The Villages and surrounding areas",
+  "start_url": "/index.html?source=homescreen",
+  "display": "standalone",
+  "background_color": "#F3EEE3",
+  "theme_color": "#0A524A",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "id": "/",
+  "scope": "/",
+  "orientation": "portrait",
+  "categories": [
+    "lifestyle",
+    "utilities"
+  ]
+}

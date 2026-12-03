@@ -1,0 +1,5 @@
+{
+  "_comment": "Monthly Specials from participating contractors on a Featured plan. Add objects to \"specials\" with: company, trade, title, details, terms (fine print), expires (YYYY-MM-DD); optional: starts (YYYY-MM-DD), link (https URL), phone (the contractor business phone), logo (https image URL). Expired items hide automatically.",
+  "month": "",
+  "specials": []
+}
