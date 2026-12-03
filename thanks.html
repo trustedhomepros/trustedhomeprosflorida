@@ -147,7 +147,7 @@
         var btns = keys.map(function (k) {
           return '<a href="' + payLinks[k][0] + '" class="block w-full text-center bg-[#0A524A] hover:bg-[#063C36] text-white font-bold py-4 rounded-2xl text-lg">' + payLinks[k][1] + '</a>';
         }).join('');
-        body.innerHTML = '<p class="text-xl mb-4">These trades match your current listing, so you can pay for this plan right away.</p><p class="text-lg text-[#2B2E2A] mb-6">Payment is processed securely by Stripe. If you were not taken to checkout, use the payment link for your plan below. No charge is taken until you complete checkout.</p><div class="flex flex-col gap-3 mb-8">' + btns + '</div>';
+        body.innerHTML = '<p class="text-xl mb-4">These trades match your current listing, so you can pay for this plan right away.</p><p class="text-lg text-[#2B2E2A] mb-6">Payment is processed securely by Stripe. If you were not taken to checkout, use the payment link for your plan below. No charge is taken until you complete checkout.</p><div class="thp-launch-special mb-6 text-center text-[#2B2E2A] bg-[#FBF0D3] border border-[#C8B48A] rounded-2xl px-5 py-4"><p class="text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#0A524A] mb-1">Limited-time founding member offer</p><p class="text-base leading-relaxed font-medium">Launch Special: Pay for your first month and get your second month free. You won&rsquo;t be charged again for 60 days.</p></div><div class="flex flex-col gap-3 mb-8">' + btns + '</div>';
       }
     })();
   </script>
