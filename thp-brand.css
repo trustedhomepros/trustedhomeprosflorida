@@ -37,6 +37,16 @@
 .thp-banner [class*="bg-white"],.thp-banner [class*="bg-white"] :is(p,span,a,strong,li){color:#2B2E2A;text-shadow:none}
 .thp-banner [class*="bg-white"] a{color:#0A524A}
 
+/* Soft cream panel behind trade-page intro copy so it stays readable on any banner photo */
+.thp-banner p.thp-trade-intro{
+  background:rgba(248,245,238,.95);
+  color:#2B2E2A;
+  text-shadow:none;
+  border:1px solid #C9BFA8;
+  border-radius:1rem;
+  padding:.9rem 1.15rem;
+}
+
 /* ---------- Closing photo band (home) ---------- */
 .thp-band{position:relative;isolation:isolate;overflow:hidden;background:#2a2f2d;text-align:center;color:#F8F5EE}
 .thp-band>picture{position:absolute;inset:0;z-index:-2;display:block}
