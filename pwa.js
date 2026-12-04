@@ -3,7 +3,7 @@
 // iPhone/iPad Safari: step-by-step guide (Share → Add to Home Screen → Add).
 (function () {
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
   }
 
   var ua = navigator.userAgent || '';
@@ -12,6 +12,7 @@
   var isAndroid = /Android/.test(ua);
   var isInstalled = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   var deferredPrompt = null;
+  var barReady = false;   // bar appears ~3s after load, never instantly
   var DISMISS_KEY = 'thpInstallDismissedAt';
   var DISMISS_DAYS = 30;
 
@@ -30,29 +31,51 @@
     deferredPrompt.userChoice.then(function (c) { track('pwa_install_choice', { outcome: c.outcome }); deferredPrompt = null; hideBanner(); updateButtons(); });
   }
 
-  // ── Small dismissible banner (home page only: <body data-pwa-banner="on">) ──
-  function bannerHTML() {
-    var action = isIOS ? 'Show me how' : (deferredPrompt ? 'Install app' : 'Show me how');
-    return '<div style="max-width:72rem;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:.75rem;flex-wrap:wrap">' +
-      '<span style="font-size:1.2rem;font-weight:700">📱 Put Trusted Home Pros on your home screen</span>' +
-      '<button type="button" id="thpBannerAction" style="background:#0A524A;color:#fff;font-weight:700;font-size:1.15rem;padding:.6rem 1.25rem;border-radius:1rem">' + action + '</button>' +
-      '<button type="button" id="thpBannerClose" aria-label="Close" style="font-size:1.6rem;font-weight:700;color:#0A524A;padding:0 .5rem">✕</button></div>';
+  // ── Compact bottom bar (home page only: <body data-pwa-banner="on">) ──
+  // One line: small icon, short text, Add button, dismiss (X). Hidden when installed or dismissed (30 days).
+  function ensureBarStyles() {
+    if (document.getElementById('thpA2hsStyles')) return;
+    var st = document.createElement('style');
+    st.id = 'thpA2hsStyles';
+    st.textContent =
+      '#thpInstallBanner{position:fixed;left:.5rem;bottom:calc(.5rem + env(safe-area-inset-bottom));right:4.25rem;max-width:26rem;z-index:90;' +
+      'display:flex;align-items:center;gap:.4rem;background:#F8F5EE;color:#0A524A;border:1px solid #C8B48A;border-radius:1rem;' +
+      'padding:.35rem .35rem .35rem .6rem;box-shadow:0 6px 18px rgba(0,0,0,.22);font-size:.9rem;line-height:1.2;' +
+      'transform:translateY(160%);transition:transform .3s ease}' +
+      '#thpInstallBanner.thp-in{transform:none}' +
+      '#thpInstallBanner img{width:28px;height:28px;border-radius:7px;flex:none}' +
+      '#thpInstallBanner .thp-bar-text{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '#thpInstallBanner .thp-bar-add{flex:none;min-height:44px;padding:0 .85rem;background:#0A524A;color:#fff;font-weight:700;border-radius:.75rem}' +
+      '#thpInstallBanner .thp-bar-x{flex:none;width:40px;height:44px;font-size:1.2rem;font-weight:700;color:#0A524A;border-radius:.75rem}' +
+      '#thpInstallBanner button:focus-visible{outline:3px solid #7A5C1E;outline-offset:2px}' +
+      '@media (min-width:640px){#thpInstallBanner{right:auto;left:50%;width:26rem;margin-left:-13rem}}' +
+      '@media (prefers-reduced-motion:reduce){#thpInstallBanner{transition:none}}';
+    document.head.appendChild(st);
   }
   function showBanner() {
-    if (isInstalled || recentlyDismissed() || document.body.dataset.pwaBanner !== 'on') return;
+    if (!barReady || isInstalled || recentlyDismissed() || document.body.dataset.pwaBanner !== 'on') return;
+    if (!(isIOS || isAndroid || deferredPrompt)) return;   // desktop browsers without an install prompt: nothing useful to offer
+    ensureBarStyles();
     var b = document.getElementById('thpInstallBanner');
     if (!b) {
       b = document.createElement('div');
       b.id = 'thpInstallBanner';
       b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Add to Home Screen');
-      b.style.cssText = 'background:#F3EEE3;color:#0A524A;border-bottom:2px solid #C8B48A;padding:.85rem 1rem;text-align:center';
-      document.body.insertBefore(b, document.body.firstChild);
+      b.innerHTML = '<img src="/icon-192.png" alt="" width="28" height="28">' +
+        '<span class="thp-bar-text">Add to Home Screen</span>' +
+        '<button type="button" id="thpBannerAction" class="thp-bar-add">Add</button>' +
+        '<button type="button" id="thpBannerClose" class="thp-bar-x" aria-label="Dismiss for now">\u2715</button>';
+      document.body.appendChild(b);
+      document.getElementById('thpBannerAction').onclick = function () { track('pwa_banner_click', {}); isIOS ? showGuide() : install(); };
+      document.getElementById('thpBannerClose').onclick = function () { try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {} hideBanner(); };
+      document.body.style.paddingBottom = 'calc(4.5rem + env(safe-area-inset-bottom))';   // keep the bar from covering the last lines
+      requestAnimationFrame(function () { requestAnimationFrame(function () { b.classList.add('thp-in'); }); });
     }
-    b.innerHTML = bannerHTML();
-    document.getElementById('thpBannerAction').onclick = function () { track('pwa_banner_click', {}); isIOS ? showGuide() : install(); };
-    document.getElementById('thpBannerClose').onclick = function () { try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {} hideBanner(); };
   }
-  function hideBanner() { var b = document.getElementById('thpInstallBanner'); if (b) b.remove(); }
+  function hideBanner() {
+    var b = document.getElementById('thpInstallBanner');
+    if (b) { b.remove(); document.body.style.paddingBottom = ''; }
+  }
 
   // ── Step-by-step guide (modal) ──
   function step(n, html) {
@@ -62,6 +85,7 @@
   }
   var SHARE_ICON = '<svg width="26" height="26" viewBox="0 0 24 24" style="display:inline;vertical-align:-5px" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="#0A84FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2" fill="none" stroke="#0A84FF" stroke-width="2" stroke-linecap="round"/></svg>';
   function guideSteps() {
+    if (isInstalled) return '<p style="font-size:1.25rem">You are already using the Trusted Home Pros app. \uD83C\uDF89</p>';
     if (isIOS && !isIOSSafari) {
       return '<p style="font-size:1.25rem;margin-bottom:.5rem">To add this site on an iPhone or iPad, open it in <strong>Safari</strong> first.</p>' +
         '<ol style="list-style:none;padding:0">' + step(1, 'Copy this address: <strong>trustedhomeprosflorida.com</strong>') +
@@ -116,13 +140,24 @@
   }
 
   window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault(); deferredPrompt = e; updateButtons(); if (document.getElementById('thpInstallBanner')) showBanner();
+    e.preventDefault(); deferredPrompt = e; updateButtons(); showBanner();
   });
   window.addEventListener('appinstalled', function () { isInstalled = true; deferredPrompt = null; hideBanner(); updateButtons(); track('pwa_installed', {}); });
 
+  // Any "Add to Home Screen" link (footer / menu) opens the same instructions; without JS it still goes to the page.
+  function hookLinks() {
+    if (/add-to-home-screen\.html$/.test(location.pathname)) return;
+    document.querySelectorAll('a[href$="add-to-home-screen.html"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        e.preventDefault(); showGuide();
+      });
+    });
+  }
+
   function init() {
-    updateButtons();
-    setTimeout(showBanner, 3000);
+    updateButtons(); hookLinks();
+    setTimeout(function () { barReady = true; showBanner(); }, 3000);
     if (/[?&]pwa=guide\b/.test(location.search)) showGuide();     // preview/testing hook
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
