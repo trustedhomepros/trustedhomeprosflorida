@@ -7,7 +7,7 @@
   'use strict';
 
   // Single config constant. Drop the numeric pixel ID here before deploy.
-  var META_PIXEL_ID = '';
+  var META_PIXEL_ID = '1828325015065265';
 
   function pixelReady() {
     return typeof META_PIXEL_ID === 'string' && /^\d{5,20}$/.test(META_PIXEL_ID);
