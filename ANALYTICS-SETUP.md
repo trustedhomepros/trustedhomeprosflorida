@@ -54,3 +54,19 @@ Useful variations:
 - `select_category` shows which category chips get tapped.
 
 Note: GA4 may hide very low-count rows in some reports (thresholding). Explorations are generally fine.
+
+## Meta Pixel (Facebook ads)
+
+The shared script is `/thp-meta.js`. It uses a single config constant, `META_PIXEL_ID`. Leave that constant empty until Events Manager issues the pixel ID; the script then loads nothing from Facebook.
+
+Once the ID is set and the branch is deployed:
+
+| Event | When | Parameters |
+|---|---|---|
+| `PageView` | Every page load | none |
+| `Contact` (standard) | A listing card tap with `click_type` call, website, or facebook, fired alongside the existing GA4 `contractor_click` | `click_type`, `content_category` (the trade). No name, phone, email, URL, or chat content. |
+| `Lead` (standard) | `Tawk_API.onChatStarted` (chained with the existing GA4 `chat_started` handler) | none |
+
+Do not turn on Meta Advanced Matching. Do not send PII in custom parameters.
+
+See `/workspace/thp-traffic-plan/pixel-deploy.md` for the exact deploy steps. Do not deploy until the pixel ID is in `META_PIXEL_ID`.
