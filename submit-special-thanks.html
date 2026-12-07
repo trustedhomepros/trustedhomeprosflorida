@@ -1,15 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3J7H8NM7SC"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-3J7H8NM7SC');
-  </script>
-  <script src="/thp-meta.js"></script>
+  <script src="/thp-defer-third-party.js" defer></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Report received.">
@@ -26,7 +18,7 @@
   <meta name="theme-color" content="#0A524A">
   <!-- /brand:head -->
   <link rel="manifest" href="manifest.json">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/thp-tw.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     .hamburger-menu {
@@ -70,7 +62,7 @@
     <a href="get-listed.html" onclick="toggleMenu()" class="text-3xl font-bold text-[#F3EEE3]">📋 Get Listed</a>
     <a href="our-standards.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🛡️ Our Standards</a>
     <a href="apply.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">📝 Apply to be listed</a>
-    <a href="standards.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">✅ Listing Standards</a>
+    <a href="our-standards.html#listing-bar" onclick="toggleMenu()" class="text-3xl font-bold text-white">✅ Listing Standards</a>
     <a href="specials.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🏷️ Monthly Specials</a>
     <a href="report.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🚩 Report a concern</a>
     <a href="add-to-home-screen.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">📱 Add to Home Screen</a>
@@ -113,7 +105,7 @@
       <a href="our-standards.html" class="hover:text-white underline">Our Standards</a>
       <a href="terms.html" class="hover:text-white underline">Terms &amp; Conditions</a>
       <a href="privacy.html" class="hover:text-white underline">Privacy Policy</a>
-      <a href="standards.html" class="hover:text-white underline">Listing Standards</a>
+      <a href="our-standards.html" class="hover:text-white underline">Listing Standards</a>
       <a href="apply.html" class="hover:text-white underline">Apply to be listed</a>
       <a href="specials.html" class="hover:text-white underline">Monthly Specials</a>
       <a href="report.html" class="hover:text-white underline">Report a concern</a>
@@ -141,29 +133,6 @@
   </script>
 
   <script src="pwa.js" defer></script>
-<!--Start of Tawk.to Script-->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-Tawk_API.onChatStarted = function(){
-  if (typeof gtag === 'function') {
-    gtag('event', 'chat_started');
-  }
-};
-Tawk_API.onOfflineSubmit = function(){
-  if (typeof gtag === 'function') {
-    gtag('event', 'chat_offline_message');
-  }
-};
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6b11f65ae2258aa1a4458d1d/1k8v2kk1s';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-if (s0 && s0.parentNode) { s0.parentNode.insertBefore(s1,s0); }
-else { document.head.appendChild(s1); }
-})();
-</script>
-<!--End of Tawk.to Script-->
+
 </body>
 </html>

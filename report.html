@@ -1,15 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3J7H8NM7SC"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-3J7H8NM7SC');
-  </script>
-  <script src="/thp-meta.js"></script>
+  <script src="/thp-defer-third-party.js" defer></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Privately report a concern about a company listed on Trusted Home Pros. Reports are reviewed privately and never posted publicly.">
@@ -37,7 +29,7 @@
   <!-- /brand:head -->
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="thp-brand.css">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="thp-tw.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     .hamburger-menu {
@@ -80,7 +72,7 @@
     <a href="get-listed.html" onclick="toggleMenu()" class="text-3xl font-bold text-[#F3EEE3]">📋 Get Listed</a>
     <a href="our-standards.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🛡️ Our Standards</a>
     <a href="apply.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">📝 Apply to be listed</a>
-    <a href="standards.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">✅ Listing Standards</a>
+    <a href="our-standards.html#listing-bar" onclick="toggleMenu()" class="text-3xl font-bold text-white">✅ Listing Standards</a>
     <a href="specials.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🏷️ Monthly Specials</a>
     <a href="report.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🚩 Report a concern</a>
     <a href="add-to-home-screen.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">📱 Add to Home Screen</a>
@@ -113,7 +105,7 @@
   <main class="max-w-3xl mx-auto px-4 py-10">
     <div class="bg-[#F8F5EE] rounded-2xl p-5 mb-8 text-[#2B2E2A]">
       <p class="mb-2"><strong class="text-[#0A524A]">Your report is private.</strong> Nothing you submit here is posted on our site or shared publicly. We review every report carefully and respond professionally. We may contact the company to understand what happened, but we will not share your contact details with them without your permission.</p>
-      <p class="mb-2">We use reports to help keep the directory trustworthy, in line with our <a href="standards.html" class="text-[#0A524A] underline font-semibold">Listing Standards</a>. We are an independent directory, not a government agency or a court, and we <strong>cannot</strong> resolve disputes, recover money, or force a company to act. For license problems you can also contact the <a href="https://www.myfloridalicense.com" target="_blank" rel="noopener" class="text-[#0A524A] underline font-semibold">Florida DBPR</a>, and for consumer-protection issues the <a href="https://www.fdacs.gov/Consumer-Resources/Consumer-Complaints" target="_blank" rel="noopener" class="text-[#0A524A] underline font-semibold">Florida Department of Agriculture &amp; Consumer Services</a>. In an emergency, call 911.</p>
+      <p class="mb-2">We use reports to help keep the directory trustworthy, in line with our <a href="our-standards.html" class="text-[#0A524A] underline font-semibold">Listing Standards</a>. We are an independent directory, not a government agency or a court, and we <strong>cannot</strong> resolve disputes, recover money, or force a company to act. For license problems you can also contact the <a href="https://www.myfloridalicense.com" target="_blank" rel="noopener" class="text-[#0A524A] underline font-semibold">Florida DBPR</a>, and for consumer-protection issues the <a href="https://www.fdacs.gov/Consumer-Resources/Consumer-Complaints" target="_blank" rel="noopener" class="text-[#0A524A] underline font-semibold">Florida Department of Agriculture &amp; Consumer Services</a>. In an emergency, call 911.</p>
       <p class="mb-0 text-sm">Trusted Home Pros is an independent directory and is not affiliated with, endorsed by, or sponsored by The Villages&reg; or the Holding Company of The Villages, Inc.</p>
     </div>
 
@@ -432,7 +424,7 @@
       <a href="our-standards.html" class="hover:text-white underline">Our Standards</a>
       <a href="terms.html" class="hover:text-white underline">Terms &amp; Conditions</a>
       <a href="privacy.html" class="hover:text-white underline">Privacy Policy</a>
-      <a href="standards.html" class="hover:text-white underline">Listing Standards</a>
+      <a href="our-standards.html" class="hover:text-white underline">Listing Standards</a>
       <a href="apply.html" class="hover:text-white underline">Apply to be listed</a>
       <a href="specials.html" class="hover:text-white underline">Monthly Specials</a>
       <a href="report.html" class="hover:text-white underline">Report a concern</a>
@@ -460,29 +452,6 @@
   </script>
 
   <script src="pwa.js" defer></script>
-<!--Start of Tawk.to Script-->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-Tawk_API.onChatStarted = function(){
-  if (typeof gtag === 'function') {
-    gtag('event', 'chat_started');
-  }
-};
-Tawk_API.onOfflineSubmit = function(){
-  if (typeof gtag === 'function') {
-    gtag('event', 'chat_offline_message');
-  }
-};
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6b11f65ae2258aa1a4458d1d/1k8v2kk1s';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-if (s0 && s0.parentNode) { s0.parentNode.insertBefore(s1,s0); }
-else { document.head.appendChild(s1); }
-})();
-</script>
-<!--End of Tawk.to Script-->
+
 </body>
 </html>

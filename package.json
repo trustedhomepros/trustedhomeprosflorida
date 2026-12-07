@@ -1,0 +1,10 @@
+{
+  "name": "trustedhomeprosflorida",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i styles/tw-src.css -o thp-tw.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

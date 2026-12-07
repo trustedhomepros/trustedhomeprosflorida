@@ -1,18 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3J7H8NM7SC"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-3J7H8NM7SC');
-  </script>
-  <script src="/thp-meta.js"></script>
+  <script src="/thp-defer-third-party.js" defer></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Get your home service business listed on Trusted Home Pros. Free listing or become a Featured Pro -- plans from $129/month. Reach thousands of homeowners in The Villages&reg; and surrounding areas.">
+  <meta name="description" content="Get your home service business listed on Trusted Home Pros. Free listings and Featured plans from $129 a month for homeowners in The Villages.">
   <title>Get Listed • Trusted Home Pros</title>
   <!-- brand:head -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -27,17 +19,17 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Trusted Home Pros">
   <meta property="og:title" content="Get Listed • Trusted Home Pros">
-  <meta property="og:description" content="Get your home service business listed on Trusted Home Pros. Free listing or become a Featured Pro -- plans from $129/month. Reach thousands of homeowners in The Villages&reg; and surrounding areas.">
+  <meta property="og:description" content="Get your home service business listed on Trusted Home Pros. Free listings and Featured plans from $129 a month for homeowners in The Villages.">
   <meta property="og:url" content="https://trustedhomeprosflorida.com/get-listed.html">
   <meta property="og:image" content="https://trustedhomeprosflorida.com/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Get Listed • Trusted Home Pros">
-  <meta name="twitter:description" content="Get your home service business listed on Trusted Home Pros. Free listing or become a Featured Pro -- plans from $129/month. Reach thousands of homeowners in The Villages&reg; and surrounding areas.">
+  <meta name="twitter:description" content="Get your home service business listed on Trusted Home Pros. Free listings and Featured plans from $129 a month for homeowners in The Villages.">
   <meta name="twitter:image" content="https://trustedhomeprosflorida.com/og-image.png">
   <!-- /brand:head -->
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="thp-brand.css">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="thp-tw.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     .hamburger-menu {
@@ -71,7 +63,7 @@
     <a href="get-listed.html" onclick="toggleMenu()" class="text-3xl font-bold text-[#F3EEE3]">📋 Get Listed</a>
     <a href="our-standards.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🛡️ Our Standards</a>
     <a href="apply.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">📝 Apply to be listed</a>
-    <a href="standards.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">✅ Listing Standards</a>
+    <a href="our-standards.html#listing-bar" onclick="toggleMenu()" class="text-3xl font-bold text-white">✅ Listing Standards</a>
     <a href="specials.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🏷️ Monthly Specials</a>
     <a href="report.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🚩 Report a concern</a>
     <a href="add-to-home-screen.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">📱 Add to Home Screen</a>
@@ -97,7 +89,8 @@
   <!-- Hero -->
   <section class="thp-banner text-center py-14 sm:py-20"><picture><source type="image/webp" srcset="images/site/banner-lanai-1280.webp"><img src="images/site/banner-lanai-1280.jpg" alt="" width="1280" height="720" loading="eager" decoding="async"></picture><div class="thp-banner-veil"></div>
     <div class="max-w-3xl mx-auto px-4">
-      <h2 class="text-5xl font-bold mb-4 text-[#0A524A]">Grow Your Business</h2>
+      <h1 class="text-5xl font-bold mb-4 text-[#0A524A]">Get listed on Trusted Home Pros</h1>
+      <h2 class="text-2xl font-bold mb-4 text-[#0A524A]">Grow Your Business</h2>
       <p class="text-2xl text-[#2B2E2A]">Reach thousands of homeowners in The Villages&reg; and surrounding areas every month.</p>
       <p class="text-lg text-[#2B2E2A] mt-3">Choose the plan that fits your business. No contracts. Cancel anytime.</p>
     </div>
@@ -227,11 +220,11 @@
     <p class="text-center text-[#2B2E2A] text-base mb-8" id="subscribeTerms">By subscribing you agree to our <a href="terms.html" class="text-[#0A524A] underline font-semibold">Terms</a> and <a href="privacy.html" class="text-[#0A524A] underline font-semibold">Privacy Policy</a>.</p>
     <div class="bg-[#F8F5EE] rounded-3xl p-8 text-center">
       <h3 class="text-3xl font-bold mb-3 text-[#0A524A]">Every business is reviewed</h3>
-      <p class="text-[#2B2E2A] text-lg mb-3">To be listed, free or paid, a business must meet our <a href="standards.html" class="text-[#0A524A] underline font-semibold">Listing Standards</a>: an active Florida license where required, general liability insurance, no more than 3 BBB complaints in the past 12 months and a BBB grade of B or better (where a BBB profile exists), a 4.5+ Google rating, an active Sunbiz registration, and a clean complaint record. Newer or smaller local businesses with only a few reviews can still qualify if they meet the other standards. Listings are monitored on an ongoing basis and may be removed if standards lapse.</p>
+      <p class="text-[#2B2E2A] text-lg mb-3">To be listed, free or paid, a business must meet our <a href="our-standards.html" class="text-[#0A524A] underline font-semibold">Listing Standards</a>: an active Florida license where required, general liability insurance, no more than 3 BBB complaints in the past 12 months and a BBB grade of B or better (where a BBB profile exists), a 4.5+ Google rating, an active Sunbiz registration, and a clean complaint record. Newer or smaller local businesses with only a few reviews can still qualify if they meet the other standards. Listings are monitored on an ongoing basis and may be removed if standards lapse.</p>
       <p class="text-[#2B2E2A] text-lg mb-6">New to the directory? Send us an application and we'll review it before approving your listing.</p>
       <div class="flex flex-col sm:flex-row gap-3 justify-center">
         <a href="apply.html" class="inline-block bg-[#0A524A] hover:bg-[#063C36] text-white font-bold px-8 py-4 rounded-2xl text-lg">📝 Apply to be listed</a>
-        <a href="standards.html" class="inline-block bg-white hover:bg-[#F3EEE3] text-[#0A524A] border-2 border-[#0A524A] font-bold px-8 py-4 rounded-2xl text-lg">View Listing Standards</a>
+        <a href="our-standards.html" class="inline-block bg-white hover:bg-[#F3EEE3] text-[#0A524A] border-2 border-[#0A524A] font-bold px-8 py-4 rounded-2xl text-lg">View Listing Standards</a>
       </div>
     </div>
   </section>
@@ -251,7 +244,7 @@
       <a href="our-standards.html" class="hover:text-white underline">Our Standards</a>
       <a href="terms.html" class="hover:text-white underline">Terms &amp; Conditions</a>
       <a href="privacy.html" class="hover:text-white underline">Privacy Policy</a>
-      <a href="standards.html" class="hover:text-white underline">Listing Standards</a>
+      <a href="our-standards.html" class="hover:text-white underline">Listing Standards</a>
       <a href="apply.html" class="hover:text-white underline">Apply to be listed</a>
       <a href="specials.html" class="hover:text-white underline">Monthly Specials</a>
       <a href="report.html" class="hover:text-white underline">Report a concern</a>
@@ -279,29 +272,6 @@
   </script>
 
   <script src="pwa.js" defer></script>
-<!--Start of Tawk.to Script-->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-Tawk_API.onChatStarted = function(){
-  if (typeof gtag === 'function') {
-    gtag('event', 'chat_started');
-  }
-};
-Tawk_API.onOfflineSubmit = function(){
-  if (typeof gtag === 'function') {
-    gtag('event', 'chat_offline_message');
-  }
-};
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6b11f65ae2258aa1a4458d1d/1k8v2kk1s';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-if (s0 && s0.parentNode) { s0.parentNode.insertBefore(s1,s0); }
-else { document.head.appendChild(s1); }
-})();
-</script>
-<!--End of Tawk.to Script-->
+
 </body>
 </html>

@@ -1,15 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3J7H8NM7SC"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-3J7H8NM7SC');
-  </script>
-  <script src="/thp-meta.js"></script>
+  <script src="/thp-defer-third-party.js" defer></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Apply to have your home service business listed on Trusted Home Pros. Applications are reviewed against our Listing Standards.">
@@ -37,7 +29,7 @@
   <!-- /brand:head -->
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="thp-brand.css">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="thp-tw.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     .hamburger-menu {
@@ -95,7 +87,7 @@
     <a href="get-listed.html" onclick="toggleMenu()" class="text-3xl font-bold text-[#F3EEE3]">📋 Get Listed</a>
     <a href="our-standards.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🛡️ Our Standards</a>
     <a href="apply.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">📝 Apply to be listed</a>
-    <a href="standards.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">✅ Listing Standards</a>
+    <a href="our-standards.html#listing-bar" onclick="toggleMenu()" class="text-3xl font-bold text-white">✅ Listing Standards</a>
     <a href="specials.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🏷️ Monthly Specials</a>
     <a href="report.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🚩 Report a concern</a>
     <a href="add-to-home-screen.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">📱 Add to Home Screen</a>
@@ -127,7 +119,7 @@
 
   <main class="max-w-3xl mx-auto px-4 py-10">
     <div class="bg-[#F8F5EE] rounded-2xl p-5 mb-8 text-[#2B2E2A]">
-      <p class="mb-2"><strong class="text-[#0A524A]">Before you apply:</strong> please read our <a href="standards.html" class="text-[#0A524A] underline font-semibold">Listing Standards</a>. In short: an active Florida license where your trade requires one, general liability insurance, no more than 3 BBB complaints in the past 12 months and a BBB grade of B or better (where a BBB profile exists), a Google rating of 4.5 or higher, active Sunbiz registration, serving The Villages&reg; and surrounding areas, a clean complaint and legal record, and professional conduct. Newer or smaller local businesses with only a few reviews can still qualify if they meet the other standards.</p>
+      <p class="mb-2"><strong class="text-[#0A524A]">Before you apply:</strong> please read our <a href="our-standards.html" class="text-[#0A524A] underline font-semibold">Listing Standards</a>. In short: an active Florida license where your trade requires one, general liability insurance, no more than 3 BBB complaints in the past 12 months and a BBB grade of B or better (where a BBB profile exists), a Google rating of 4.5 or higher, active Sunbiz registration, serving The Villages&reg; and surrounding areas, a clean complaint and legal record, and professional conduct. Newer or smaller local businesses with only a few reviews can still qualify if they meet the other standards.</p>
       <p class="mb-0">Submitting this form does not charge you or create a subscription. Choose the trades you want featured. If they match the trades you&rsquo;re already listed under, you can continue to payment. If you pick a trade we don&rsquo;t have you listed in yet, or you&rsquo;re applying for the 3+ Trades plan, we&rsquo;ll review your request before any payment is taken. Approval is at our sole discretion.</p>
     </div>
 
@@ -238,7 +230,7 @@
           <label class="flex items-start gap-3 cursor-pointer">
             <input type="checkbox" id="agree" name="agreed_to_terms" value="Yes - agreed to Terms, Privacy Policy and Listing Standards" required
                    style="width:1.5rem;height:1.5rem;min-width:1.5rem;margin-top:.15rem;accent-color:#0A524A">
-            <span class="text-[#2B2E2A]"><strong>I agree</strong> to the <a href="terms.html" target="_blank" class="text-[#0A524A] underline font-semibold">Terms &amp; Conditions</a> (including the binding arbitration and class-action waiver), the <a href="privacy.html" target="_blank" class="text-[#0A524A] underline font-semibold">Privacy Policy</a>, and the <a href="standards.html" target="_blank" class="text-[#0A524A] underline font-semibold">Listing Standards</a>, and I confirm the information above is accurate and that I am authorized to apply for this business. <span class="text-red-700">*</span></span>
+            <span class="text-[#2B2E2A]"><strong>I agree</strong> to the <a href="terms.html" target="_blank" class="text-[#0A524A] underline font-semibold">Terms &amp; Conditions</a> (including the binding arbitration and class-action waiver), the <a href="privacy.html" target="_blank" class="text-[#0A524A] underline font-semibold">Privacy Policy</a>, and the <a href="our-standards.html" target="_blank" class="text-[#0A524A] underline font-semibold">Listing Standards</a>, and I confirm the information above is accurate and that I am authorized to apply for this business. <span class="text-red-700">*</span></span>
           </label>
         </div>
 
@@ -259,7 +251,7 @@
       <a href="our-standards.html" class="hover:text-white underline">Our Standards</a>
       <a href="terms.html" class="hover:text-white underline">Terms &amp; Conditions</a>
       <a href="privacy.html" class="hover:text-white underline">Privacy Policy</a>
-      <a href="standards.html" class="hover:text-white underline">Listing Standards</a>
+      <a href="our-standards.html" class="hover:text-white underline">Listing Standards</a>
       <a href="apply.html" class="hover:text-white underline">Apply to be listed</a>
       <a href="specials.html" class="hover:text-white underline">Monthly Specials</a>
       <a href="report.html" class="hover:text-white underline">Report a concern</a>
@@ -288,29 +280,6 @@
   <script src="apply-upgrade.js"></script>
 
   <script src="pwa.js" defer></script>
-<!--Start of Tawk.to Script-->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-Tawk_API.onChatStarted = function(){
-  if (typeof gtag === 'function') {
-    gtag('event', 'chat_started');
-  }
-};
-Tawk_API.onOfflineSubmit = function(){
-  if (typeof gtag === 'function') {
-    gtag('event', 'chat_offline_message');
-  }
-};
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6b11f65ae2258aa1a4458d1d/1k8v2kk1s';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-if (s0 && s0.parentNode) { s0.parentNode.insertBefore(s1,s0); }
-else { document.head.appendChild(s1); }
-})();
-</script>
-<!--End of Tawk.to Script-->
+
 </body>
 </html>

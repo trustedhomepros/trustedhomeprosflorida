@@ -1,18 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3J7H8NM7SC"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-3J7H8NM7SC');
-  </script>
-  <script src="/thp-meta.js"></script>
+  <script src="/thp-defer-third-party.js" defer></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="How Trusted Home Pros decides which businesses are listed: Google reviews, Florida license and insurance, BBB record, daily monitoring, and a private way to report a concern.">
+  <meta name="description" content="How Trusted Home Pros decides which businesses are listed, including Google reviews, Florida license and insurance, BBB record, and daily checks.">
   <title>Our Standards &bull; Trusted Home Pros</title>
   <!-- brand:head -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -27,17 +19,17 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Trusted Home Pros">
   <meta property="og:title" content="Our Standards • Trusted Home Pros">
-  <meta property="og:description" content="How Trusted Home Pros decides which businesses are listed: Google reviews, Florida license and insurance, BBB record, daily monitoring, and a private way to report a concern.">
+  <meta property="og:description" content="How Trusted Home Pros decides which businesses are listed, including Google reviews, Florida license and insurance, BBB record, and daily checks.">
   <meta property="og:url" content="https://trustedhomeprosflorida.com/our-standards.html">
   <meta property="og:image" content="https://trustedhomeprosflorida.com/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Our Standards • Trusted Home Pros">
-  <meta name="twitter:description" content="How Trusted Home Pros decides which businesses are listed: Google reviews, Florida license and insurance, BBB record, daily monitoring, and a private way to report a concern.">
+  <meta name="twitter:description" content="How Trusted Home Pros decides which businesses are listed, including Google reviews, Florida license and insurance, BBB record, and daily checks.">
   <meta name="twitter:image" content="https://trustedhomeprosflorida.com/og-image.png">
   <!-- /brand:head -->
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="thp-brand.css">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="thp-tw.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     .hamburger-menu {
@@ -80,7 +72,7 @@
     <a href="get-listed.html" onclick="toggleMenu()" class="text-3xl font-bold text-[#F3EEE3]">📋 Get Listed</a>
     <a href="our-standards.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🛡️ Our Standards</a>
     <a href="apply.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">📝 Apply to be listed</a>
-    <a href="standards.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">✅ Listing Standards</a>
+    <a href="our-standards.html#listing-bar" onclick="toggleMenu()" class="text-3xl font-bold text-white">✅ Listing Standards</a>
     <a href="specials.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🏷️ Monthly Specials</a>
     <a href="report.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🚩 Report a concern</a>
     <a href="add-to-home-screen.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">📱 Add to Home Screen</a>
@@ -113,31 +105,37 @@
   <main class="legal max-w-3xl mx-auto px-4 py-10">
     <p>Finding someone to work on your home is a big decision, and we know it can feel stressful. Trusted Home Pros is an independent directory. We built it so neighbors in The Villages&reg; and surrounding areas could start with businesses that have already cleared a basic bar. Here is exactly what that bar is, and just as importantly, what it is not.</p>
 
-    <h2>What a business must meet to be listed</h2>
-    <p>Every business, whether it has a free listing or a paid one, is checked against the same standards. The full wording is on our <a href="standards.html">Listing Standards</a> page.</p>
+    <h2 id="listing-bar">What a business must meet to be listed</h2>
+    <p>Every business, whether it has a free listing or a paid one, is checked against the same standards and must keep meeting them to stay listed.</p>
     <div class="grid gap-4 my-6">
-      <div class="bg-[#F8F5EE] rounded-2xl p-5"><h3 style="margin-top:0">Licensed, where Florida requires it</h3><p class="mb-0">An active Florida state or local license for any trade that requires one (for example electrical, plumbing, HVAC, roofing, or contracting).</p></div>
-      <div class="bg-[#F8F5EE] rounded-2xl p-5"><h3 style="margin-top:0">Insurance</h3><p class="mb-0">Current general liability insurance, plus workers&rsquo; compensation where the law requires it.</p></div>
-      <div class="bg-[#F8F5EE] rounded-2xl p-5"><h3 style="margin-top:0">A good Better Business Bureau record, where there is one</h3><p class="mb-0">If a business has a BBB profile, it must have a <strong>grade of B or better</strong> and <strong>no more than 3 BBB complaints in the past 12 months</strong>. Not every business has a BBB profile, and that alone does not count against it.</p></div>
-      <div class="bg-[#F8F5EE] rounded-2xl p-5"><h3 style="margin-top:0">A solid Google rating</h3><p class="mb-0">A Google rating of <strong>4.5 stars or higher</strong>. There is no minimum number of reviews.</p></div>
-      <div class="bg-[#F8F5EE] rounded-2xl p-5"><h3 style="margin-top:0">A real, registered business</h3><p class="mb-0">An active registration with the Florida Division of Corporations (Sunbiz), and work that actually happens in The Villages&reg; and surrounding areas.</p></div>
+      <div class="bg-[#F8F5EE] rounded-2xl p-5"><h3 style="margin-top:0">Licensed, where Florida requires it</h3><p class="mb-0">An active Florida state or local license for any trade that requires one (for example electrical, plumbing, HVAC, roofing, or contracting), with a license number we can verify with the state.</p></div>
+      <div class="bg-[#F8F5EE] rounded-2xl p-5"><h3 style="margin-top:0">Insurance</h3><p class="mb-0">Current general liability insurance, plus workers&rsquo; compensation where the law requires it. We may ask for a certificate of insurance.</p></div>
+      <div class="bg-[#F8F5EE] rounded-2xl p-5"><h3 style="margin-top:0">A good Better Business Bureau record, where there is one</h3><p class="mb-0">If a business has a BBB profile, it must have a <strong>grade of B or better</strong>, <strong>no more than 3 BBB complaints in the past 12 months</strong>, and no unresolved serious BBB complaints. Not every business has a BBB profile, and that alone does not count against it.</p></div>
+      <div class="bg-[#F8F5EE] rounded-2xl p-5"><h3 style="margin-top:0">A solid Google rating</h3><p class="mb-0">A Google rating of <strong>4.5 stars or higher</strong>. There is no minimum number of reviews. Newer or smaller local businesses with only a few Google reviews can still qualify, as long as they meet the other standards and keep a strong record.</p></div>
+      <div class="bg-[#F8F5EE] rounded-2xl p-5"><h3 style="margin-top:0">A real, registered business</h3><p class="mb-0">An active registration with the Florida Division of Corporations (Sunbiz), or a valid fictitious name registration, matching the name used, and work that actually happens in The Villages&reg; and surrounding areas (Sumter, Lake, and Marion counties).</p></div>
       <div class="bg-[#F8F5EE] rounded-2xl p-5"><h3 style="margin-top:0">A clean record</h3><p class="mb-0">No pending or recent lawsuits, regulatory or licensing actions, or credible fraud reports, and honest, professional dealings with customers.</p></div>
+      <div class="bg-[#F8F5EE] rounded-2xl p-5"><h3 style="margin-top:0">Professional conduct</h3><p class="mb-0">Honest advertising, courteous and lawful dealings with customers, accurate information on the application and listing, and prompt answers when we ask questions.</p></div>
     </div>
-    <p>Newer or smaller local businesses with only a few Google reviews can still qualify, as long as they meet the other standards and keep a strong record.</p>
 
     <h2>We keep checking, not just once</h2>
-    <p>We check our listings <strong>every day</strong> against public sources, such as Google reviews, state license and Sunbiz records, the BBB, and local news. If a business falls below the bar, we remove it. That applies to paid listings too: paying for a listing never exempts a business from these standards.</p>
+    <p>We check our listings <strong>every day</strong> against public sources, such as Google reviews, state license and Sunbiz records, the BBB, court records, and local news. A listing, free or paid, may be removed, suspended, or stepped down at any time if these standards lapse or if we become aware of concerns. Paying for a listing never exempts a business from these standards. Businesses must tell us promptly if their license, insurance, registration, or rating changes. Refund terms are in Section 12 of the <a href="terms.html">Terms</a>.</p>
 
     <h2>Real reviews, one tap away</h2>
     <p>Every listing where we could find the business&rsquo;s Google page has a <strong>See Google reviews</strong> link, so you can read what real customers wrote and decide for yourself. Those listings also show the current Google star rating and the number of reviews. On Featured listings you will also see a short summary of what public Google reviews commonly mention. Those summaries are written from the actual reviews, they show the month they were last updated, and they are a snapshot, not a promise.</p>
 
     <h2>If something goes wrong, tell us</h2>
-    <p>If you had a problem with a business you found here, please let us know using our private <a href="report.html">Report a concern</a> form. Nothing you send is posted publicly. We read every report, treat it seriously, and it helps us keep the directory honest.</p>
+    <p>If you had a problem with a business you found here, please let us know using our private <a href="report.html">Report a concern</a> form. Nothing you send is posted publicly. We read every report, treat it seriously, and it helps us keep the directory honest. Reports are reviewed privately and are considered as part of our ongoing checks.</p>
 
     <div class="callout">
       <h2>What our standards are not</h2>
       <p>Meeting our standards is a basic screen. It is <strong>not a guarantee, a warranty, or an endorsement</strong> of any business or its work, and we can&rsquo;t promise that a business will do a good job for you. We rely on public information and on what businesses tell us, so we can miss things, and things change.</p>
       <p class="mb-0">Please do your own homework before hiring anyone: confirm the license at <a href="https://www.myfloridalicense.com" target="_blank" rel="noopener">myfloridalicense.com</a>, ask for proof of insurance, check reviews, and get a <strong>written estimate</strong> before any work starts or any money changes hands. Trusted Home Pros is an independent directory and is not affiliated with, endorsed by, or sponsored by The Villages&reg; or the Holding Company of The Villages, Inc. See our <a href="terms.html">Terms &amp; Conditions</a>.</p>
+    </div>
+
+    <div class="callout text-center">
+      <h2>Think your business qualifies?</h2>
+      <p>Submit an application and we will review it against these standards before approving a listing.</p>
+      <a href="apply.html" class="inline-block bg-[#0A524A] hover:bg-[#063C36] text-white font-bold px-8 py-4 rounded-2xl text-lg" style="text-decoration:none;color:#fff">📝 Apply to be listed</a>
     </div>
 
     <div class="flex flex-col sm:flex-row gap-3 justify-center my-8">
@@ -151,7 +149,7 @@
       <a href="our-standards.html" class="hover:text-white underline">Our Standards</a>
       <a href="terms.html" class="hover:text-white underline">Terms &amp; Conditions</a>
       <a href="privacy.html" class="hover:text-white underline">Privacy Policy</a>
-      <a href="standards.html" class="hover:text-white underline">Listing Standards</a>
+      <a href="our-standards.html" class="hover:text-white underline">Listing Standards</a>
       <a href="apply.html" class="hover:text-white underline">Apply to be listed</a>
       <a href="specials.html" class="hover:text-white underline">Monthly Specials</a>
       <a href="report.html" class="hover:text-white underline">Report a concern</a>
@@ -179,29 +177,6 @@
   </script>
 
   <script src="pwa.js" defer></script>
-<!--Start of Tawk.to Script-->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-Tawk_API.onChatStarted = function(){
-  if (typeof gtag === 'function') {
-    gtag('event', 'chat_started');
-  }
-};
-Tawk_API.onOfflineSubmit = function(){
-  if (typeof gtag === 'function') {
-    gtag('event', 'chat_offline_message');
-  }
-};
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6b11f65ae2258aa1a4458d1d/1k8v2kk1s';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-if (s0 && s0.parentNode) { s0.parentNode.insertBefore(s1,s0); }
-else { document.head.appendChild(s1); }
-})();
-</script>
-<!--End of Tawk.to Script-->
+
 </body>
 </html>
