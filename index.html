@@ -3314,7 +3314,7 @@
         return social + `<div class="mt-3 text-sm leading-snug text-[#0A524A] min-w-0" data-thp-credentials><p class="font-semibold mb-1">🛡️ Verified credentials</p><ul class="space-y-0.5">${items}</ul></div>`;
       }
       const cred = `<div class="mt-4 rounded-2xl bg-[#F8F5EE] ring-1 ring-[#E4DCC8] p-4" data-thp-credentials><p class="text-base font-bold text-[#0A524A]">🛡️ Verified credentials</p><ul class="mt-2 space-y-2 text-sm text-[#2B2E2A]">${p.cred.map(c =>
-            `<li><span class="font-semibold">${esc(c.t)}</span>${c.sub ? `<span class="block text-[#555555]">${esc(c.sub)}</span>` : ''} <a href="${esc(c.url)}" target="_blank" rel="noopener" data-click-type="credential" data-link-url="${esc(c.url)}" class="text-[#0A524A] underline font-semibold">${esc(c.link)}<span class="sr-only"> (opens in a new tab)</span></a></li>`).join('')}</ul><p class="text-xs text-[#666666] mt-3">Checked against BBB.org and official Florida license records on Dec 3, 2026. Always confirm current status before hiring.</p></div>`;
+            `<li><span class="font-semibold">${esc(c.t)}</span>${c.sub ? `<span class="block text-[#555555]">${esc(c.sub)}</span>` : ''} <a href="${esc(c.url)}" target="_blank" rel="noopener" data-click-type="credential" data-link-url="${esc(c.url)}" class="text-[#0A524A] underline font-semibold">${esc(c.link)}<span class="sr-only"> (opens in a new tab)</span></a></li>`).join('')}</ul><p class="text-xs text-[#666666] mt-3">Credentials checked regularly against BBB.org and official Florida license records. Always confirm current status before hiring.</p></div>`;
       return social + cred;
     }
 
