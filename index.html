@@ -130,6 +130,39 @@
     </div>
   </section>
 
+  <!-- how-we-vet:start (PREVIEW, not deployed) -->
+  <section id="howWeVet" class="bg-white py-10 sm:py-14" aria-labelledby="howWeVetTitle">
+    <style>
+      #howWeVet .hwv-card{background:#F8F5EE;border-radius:1rem;padding:1.75rem 1.25rem;border:1px solid #E3D9C4}
+      @media (min-width:640px){#howWeVet .hwv-card{padding:2.5rem 2.5rem}}
+      #howWeVet .hwv-list{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem 2rem}
+      @media (min-width:768px){#howWeVet .hwv-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      #howWeVet .hwv-list li{display:flex;gap:.85rem;align-items:flex-start;font-size:1.125rem;line-height:1.6;color:#2B2E2A}
+      #howWeVet .hwv-list li strong{color:#0A524A}
+      #howWeVet .hwv-check{flex:0 0 auto;width:1.75rem;height:1.75rem;border-radius:9999px;background:#0A524A;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:700;margin-top:.15rem}
+      #howWeVet .hwv-intro,#howWeVet .hwv-note{font-size:1.125rem;line-height:1.6;color:#2B2E2A}
+      #howWeVet .hwv-link{font-size:1.125rem;color:#0A524A;font-weight:700;text-decoration:underline}
+    </style>
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="hwv-card">
+        <h2 id="howWeVetTitle" class="thp-serif text-3xl sm:text-4xl font-bold text-center text-[#0A524A] mb-3">How we vet</h2>
+        <p class="hwv-intro text-center max-w-3xl mx-auto mb-7">Every business here, free or paid, is checked against the same standards, and has to keep meeting them to stay listed.</p>
+        <ul class="hwv-list">
+          <li><span class="hwv-check" aria-hidden="true">&#10003;</span><span><strong>Licensed, where Florida requires it.</strong> An active state or local license for any trade that needs one, with a license number we can verify with the state.</span></li>
+          <li><span class="hwv-check" aria-hidden="true">&#10003;</span><span><strong>Insured.</strong> Current general liability insurance, plus workers&rsquo; compensation where the law requires it.</span></li>
+          <li><span class="hwv-check" aria-hidden="true">&#10003;</span><span><strong>A solid Google rating.</strong> 4.5 stars or higher on Google.</span></li>
+          <li><span class="hwv-check" aria-hidden="true">&#10003;</span><span><strong>A good BBB record, where there is one.</strong> If a business has a BBB profile, it needs a grade of B or better, no more than <!-- BBB complaint limit: change this number only -->2<!-- /BBB complaint limit --> BBB complaints in the past 12 months, and no unresolved serious complaints.</span></li>
+          <li><span class="hwv-check" aria-hidden="true">&#10003;</span><span><strong>A real, registered business.</strong> An active Sunbiz registration, or a valid fictitious name registration, matching the name used, and work that actually happens in The Villages&reg; and surrounding areas.</span></li>
+          <li><span class="hwv-check" aria-hidden="true">&#10003;</span><span><strong>A clean record.</strong> No pending or recent lawsuits, regulatory or licensing actions, or credible fraud reports.</span></li>
+          <li><span class="hwv-check" aria-hidden="true">&#10003;</span><span><strong>We keep checking listings, not just once.</strong> A listing can be removed, suspended, or moved down at any time if it stops meeting these standards.</span></li>
+          <li><span class="hwv-check" aria-hidden="true">&#10003;</span><span><strong>Had a problem? Tell us.</strong> Homeowners can report a concern privately through our <a href="report.html" class="hwv-link">Report a concern</a> form, and every report is reviewed.</span></li>
+        </ul>
+        <p class="text-center mt-8"><a href="standards.html" class="hwv-link">See our full standards</a></p>
+      </div>
+    </div>
+  </section>
+  <!-- how-we-vet:end -->
+
   <section class="bg-[#F3EEE3] py-8 text-center">
     <div class="max-w-4xl mx-auto px-4">
       <div class="mt-4 flex flex-wrap justify-center gap-2" id="categoryButtons">
@@ -1243,15 +1276,6 @@
         keywords: ["ac","air conditioning","hvac","cooling","heat","heating","air conditioner","ductwork","heat pump","mini split"]
       },
       {
-        name: "Del-Air Heating & AC",
-        category: "AC Repair & HVAC",
-        desc: "Serving Florida since 1983 • AC, Heating, Plumbing & Electrical • Transparent pricing",
-        location: "The Villages, FL",
-        phone: "(352) 830-0650",
-        rating: 4.8,
-        keywords: ["ac","air conditioning","hvac","cooling","heat","heating","plumber","plumbing","electric","electrician"]
-      },
-      {
         name: "Patrick's Heating & Air Conditioning",
         category: "AC Repair & HVAC",
         desc: "AC repair & installation • Heating • FL license CAC1823758 • BBB A+ • BBB Accredited",
@@ -1259,15 +1283,6 @@
         phone: "(352) 329-3740",
         rating: 4.8,
         keywords: ["ac","air conditioning","hvac","cooling","heat","heating","air conditioner","ductwork","heat pump","mini split"]
-      },
-      {
-        name: "Sun Kool Air Conditioning, Inc.",
-        category: "AC Repair & HVAC",
-        desc: "Same-day AC repair • New installations • 24/7 emergency service • Family-owned since 1984 • Serving The Villages",
-        location: "Wildwood / The Villages, FL",
-        phone: "(352) 330-1067",
-        rating: 4.8,
-        keywords: ["ac","air conditioning","hvac","cooling","heat","heating","air conditioner","ductwork","duct cleaning","mini split"]
       },
       {
         name: "Advanced Electric & Air llc",
@@ -1324,15 +1339,6 @@
         phone: "(352) 205-5262",
         rating: 4.9,
         keywords: ["plumber","plumbing","pipe","pipes","leak","drain","water heater","toilet","faucet","sewer","repipe","clog","backflow"]
-      },
-      {
-        name: "Mike Scott Plumbing Inc",
-        category: "Plumbing",
-        desc: "Plumbing repair • Drains • Water heaters • FL license CFC1426202 • BBB A+ • BBB Accredited",
-        location: "Wildwood, FL",
-        phone: "(866) 314-4443",
-        rating: 4.8,
-        keywords: ["plumber","plumbing","pipe","pipes","leak","drain","water heater","toilet","faucet","sewer","repipe","clog"]
       },
       {
         name: "Roto-Rooter Plumbing",
@@ -1654,33 +1660,6 @@
         keywords: ["pest","pest control","bug","bugs","termite","ant","exterminator","roach","rodent","mice","mosquito","lawn"]
       },
       {
-        name: "Bug Out",
-        category: "Pest Control",
-        desc: "Pest & termite control • FL license JB179610 • BBB A+ • BBB Accredited",
-        location: "Ocala, FL",
-        phone: "(866) 253-1433",
-        rating: 4.8,
-        keywords: ["pest","pest control","exterminator","bugs","termite","ants","roaches","rodent","mosquito","lawn pest","wildlife"]
-      },
-      {
-        name: "Florida Pest Control",
-        category: "Pest Control",
-        desc: "Pest & termite control • FL license JB293290 • BBB A- • BBB Accredited",
-        location: "Ocala, FL",
-        phone: "(352) 290-5248",
-        rating: 4.8,
-        keywords: ["pest","pest control","exterminator","bugs","termite","ants","roaches","rodent","mosquito","lawn pest","wildlife"]
-      },
-      {
-        name: "Massey Services Pest Control",
-        category: "Pest Control",
-        desc: "Pest & termite control • FL license JB170857",
-        location: "Wildwood, FL",
-        phone: "(352) 748-9188",
-        rating: 4.8,
-        keywords: ["pest","pest control","exterminator","bugs","termite","ants","roaches","rodent","mosquito","lawn pest","wildlife"]
-      },
-      {
         name: "PestBear of Lake Panasoffkee, INC",
         category: "Pest Control",
         desc: "Pest & termite control • FL license JB296229",
@@ -1769,15 +1748,6 @@
         location: "Ocala, FL",
         phone: "(352) 877-5322",
         rating: 5.0,
-        keywords: ["garage","garage door","garage door repair","opener","spring","garage door opener","overhead door"]
-      },
-      {
-        name: "D & D Garage Doors - Ocala",
-        category: "Garage Doors",
-        desc: "Garage door repair & installation • BBB A+ • BBB Accredited",
-        location: "Ocala, FL",
-        phone: "(352) 251-2010",
-        rating: 4.9,
         keywords: ["garage","garage door","garage door repair","opener","spring","garage door opener","overhead door"]
       },
       {
@@ -1899,15 +1869,6 @@
         rating: 4.6,
         keywords: ["lawn","lawn care","landscaping","landscape","mowing","yard","mulch","sod","shrubs","hedge","yard maintenance"]
       },
-      {
-        name: "Massey Services GreenUP Lawn Care Service",
-        category: "Lawn & Landscaping",
-        desc: "Lawn care & landscaping • FL license JB170857",
-        location: "Wildwood, FL",
-        phone: "(352) 748-9189",
-        rating: 4.5,
-        keywords: ["lawn","lawn care","landscaping","landscape","mowing","yard","mulch","sod","shrubs","hedge","yard maintenance"]
-      },
 
       // ── GUTTERS ─────────────────────────────────────────────────────
       {
@@ -1953,15 +1914,6 @@
         location: "Serves The Villages and surrounding areas",
         phone: "(352) 390-7744",
         rating: 4.9,
-        keywords: ["gutter","gutters","seamless gutters","downspout","gutter guards","gutter cleaning","gutter repair"]
-      },
-      {
-        name: "LeafFilter Gutter Installation & Guards",
-        category: "Gutters",
-        desc: "Seamless gutters • Gutter repair & cleaning",
-        location: "Ocala, FL",
-        phone: "(352) 261-6298",
-        rating: 4.6,
         keywords: ["gutter","gutters","seamless gutters","downspout","gutter guards","gutter cleaning","gutter repair"]
       },
 
@@ -3461,6 +3413,8 @@ const links = siteBtn + linkBtn(rv && rv.url, '⭐ Google Reviews', 'reviews');
                  class="text-[#0A524A] font-semibold hover:underline">🛡️ Vetted to our standards</a></p>
             </div>
             <div class="mt-5">${callBtn}</div>
+            ${rv && rv.url ? `<div class="mt-3"><a href="${esc(rv.url)}" target="_blank" rel="noopener" data-click-type="reviews" data-link-url="${esc(rv.url)}"
+               class="block w-full text-center bg-[#F3EEE3] hover:bg-[#E8E0CC] text-[#0A524A] font-bold py-2.5 px-3 rounded-2xl text-base">⭐ See Google reviews</a></div>` : ''}
             <div class="mt-4 text-sm text-right">${reportLink}</div>
           `;
         }

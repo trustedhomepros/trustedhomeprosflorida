@@ -10,13 +10,6 @@
       "updated_label": "November 2026",
       "summary": "Reviewers often praise the owner's professionalism, patience and attention to detail, fair pricing, and clear explanations of the window film options. Several say their home felt noticeably cooler with less heat and glare after installation."
     },
-    "sun-kool-air-conditioning-inc": {
-      "url": "https://search.google.com/local/reviews?placeid=ChIJiWrrxlXD54gRMs7UYOObPs0",
-      "name_on_google": "Sun Kool Air Conditioning, Inc.",
-      "rating": 4.8,
-      "count": 2528,
-      "updated_label": "November 2026"
-    },
     "munn-s-ac-heating": {
       "url": "https://search.google.com/local/reviews?placeid=ChIJMZpIYNfA54gRV3DefMIQ8VQ",
       "name_on_google": "Munn's Sales & Service, Inc.",
@@ -255,13 +248,6 @@
       "count": 511,
       "updated_label": "November 2026"
     },
-    "mike-scott-plumbing-inc": {
-      "url": "https://search.google.com/local/reviews?placeid=ChIJuQAp8cXC54gRR9xQfzqR-O4",
-      "name_on_google": "Mike Scott Plumbing Inc",
-      "rating": 4.8,
-      "count": 2079,
-      "updated_label": "November 2026"
-    },
     "dunstan-son-plumbing": {
       "url": "https://search.google.com/local/reviews?placeid=ChIJBfsPnBnA54gR_zovfk1DWyw",
       "name_on_google": "Dunstan & Son Plumbing",
@@ -437,27 +423,6 @@
       "count": 173,
       "updated_label": "November 2026"
     },
-    "florida-pest-control": {
-      "url": "https://search.google.com/local/reviews?placeid=ChIJ0wLzVCct5ogR_5Pn98bCvrE",
-      "name_on_google": "Florida Pest Control",
-      "rating": 4.8,
-      "count": 1255,
-      "updated_label": "November 2026"
-    },
-    "bug-out": {
-      "url": "https://search.google.com/local/reviews?placeid=ChIJHekLorQs5ogRIynAS0yuqwk",
-      "name_on_google": "Bug Out",
-      "rating": 4.8,
-      "count": 942,
-      "updated_label": "November 2026"
-    },
-    "massey-services-pest-control": {
-      "url": "https://search.google.com/local/reviews?placeid=ChIJXdlOzUvD54gRABVgt9hVIWM",
-      "name_on_google": "Massey Services Pest Control",
-      "rating": 4.8,
-      "count": 615,
-      "updated_label": "November 2026"
-    },
     "pestbear-of-lake-panasoffkee-inc": {
       "url": "https://search.google.com/local/reviews?placeid=ChIJfUfc_XDD54gRDKwJybTs7AA",
       "name_on_google": "PestBear of Lake Panasoffkee, INC",
@@ -521,13 +486,6 @@
       "count": 579,
       "updated_label": "November 2026"
     },
-    "d-d-garage-doors-ocala": {
-      "url": "https://search.google.com/local/reviews?placeid=ChIJL3sAMXjV54gRTB-lUn9xtS8",
-      "name_on_google": "D & D Garage Doors - Ocala",
-      "rating": 4.9,
-      "count": 465,
-      "updated_label": "November 2026"
-    },
     "smart-moove-garage-doors": {
       "url": "https://search.google.com/local/reviews?placeid=ChIJr03ILrSjOCoRC7DIaxJHebA",
       "name_on_google": "Smart Moove Garage Doors",
@@ -584,13 +542,6 @@
       "count": 53,
       "updated_label": "November 2026"
     },
-    "massey-services-greenup-lawn-care-service": {
-      "url": "https://search.google.com/local/reviews?placeid=ChIJXdlOzUvD54gRs81LK5b6HpI",
-      "name_on_google": "Massey Services GreenUP Lawn Care Service",
-      "rating": 4.5,
-      "count": 253,
-      "updated_label": "November 2026"
-    },
     "centerstate-seamless-gutters-llc": {
       "url": "https://search.google.com/local/reviews?placeid=ChIJBfNxWm_b54gRrgCHXf7QOKI",
       "name_on_google": "CenterState Seamless Gutters LLC",
@@ -624,13 +575,6 @@
       "name_on_google": "Stipes Seamless Gutters",
       "rating": 4.9,
       "count": 86,
-      "updated_label": "November 2026"
-    },
-    "leaffilter-gutter-installation-guards": {
-      "url": "https://search.google.com/local/reviews?placeid=ChIJZwRlfWXV54gRZXYvWn-e-3U",
-      "name_on_google": "LeafFilter Gutter Installation & Guards",
-      "rating": 4.6,
-      "count": 200,
       "updated_label": "November 2026"
     },
     "generx-generators-ocala-generac-dealer": {
@@ -1619,6 +1563,26 @@
       "rating": 4.9,
       "count": 42,
       "updated_label": "November 2026"
+    },
+    "duke-s-garage-doors": {
+      "url": "https://search.google.com/local/reviews?placeid=ChIJgUDkS4DP54gRPVDJbOpcwM0",
+      "name_on_google": "Duke's Garage Doors",
+      "updated_label": "December 2026"
+    },
+    "genstar-generator-service": {
+      "url": "https://search.google.com/local/reviews?placeid=ChIJ31uVxwwS54gRIJPDpYqGFOE",
+      "name_on_google": "Genstar Generator Services",
+      "updated_label": "December 2026"
+    },
+    "mcgarry-madsen-inspection": {
+      "url": "https://search.google.com/local/reviews?placeid=ChIJQ-2P_nbF54gRtVVuyHM-FI8",
+      "name_on_google": "McGarry and Madsen Home Inspection",
+      "updated_label": "December 2026"
+    },
+    "a-screens-llc": {
+      "url": "https://search.google.com/local/reviews?placeid=ChIJL_e87eAv5ogR-sFXkw1VE0M",
+      "name_on_google": "A + Screens LLC",
+      "updated_label": "December 2026"
     }
   }
 }
