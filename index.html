@@ -135,32 +135,9 @@
   </section>
 
   <!-- how-we-vet:start (PREVIEW, not deployed) -->
-  <section id="howWeVet" class="bg-white py-10 sm:py-14" aria-labelledby="howWeVetTitle">
-    <style>
-      #howWeVet .hwv-card{background:#F8F5EE;border-radius:1rem;padding:1.75rem 1.25rem;border:1px solid #E3D9C4}
-      @media (min-width:640px){#howWeVet .hwv-card{padding:2.5rem 2.5rem}}
-      #howWeVet .hwv-list{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem 2rem}
-      @media (min-width:768px){#howWeVet .hwv-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-      #howWeVet .hwv-list li{display:flex;gap:.85rem;align-items:flex-start;font-size:1.125rem;line-height:1.6;color:#2B2E2A}
-      #howWeVet .hwv-list li strong{color:#0A524A}
-      #howWeVet .hwv-check{flex:0 0 auto;width:1.75rem;height:1.75rem;border-radius:9999px;background:#0A524A;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:700;margin-top:.15rem}
-      #howWeVet .hwv-intro,#howWeVet .hwv-note{font-size:1.125rem;line-height:1.6;color:#2B2E2A}
-      #howWeVet .hwv-link{font-size:1.125rem;color:#0A524A;font-weight:700;text-decoration:underline}
-    </style>
-    <div class="max-w-5xl mx-auto px-4">
-      <div class="hwv-card">
-        <h2 id="howWeVetTitle" class="thp-serif text-3xl sm:text-4xl font-bold text-center text-[#0A524A] mb-3">How we vet</h2>
-        <p class="hwv-intro text-center max-w-3xl mx-auto mb-7">Every business here, free or paid, is checked against the same standards, and has to keep meeting them to stay listed.</p>
-        <ul class="hwv-list">
-          <li><span class="hwv-check" aria-hidden="true">&#10003;</span><span><strong>Florida license numbers, where shown.</strong> Where a listing shows a Florida license number, we look it up in the state&rsquo;s license records.</span></li>
-          <li><span class="hwv-check" aria-hidden="true">&#10003;</span><span><strong>A solid Google rating.</strong> 4.5 stars or higher on Google.</span></li>
-          <li><span class="hwv-check" aria-hidden="true">&#10003;</span><span><strong>A good BBB record, where there is one.</strong> If a business has a BBB profile, it needs a grade of B or better, no more than <!-- BBB complaint limit: change this number only -->2<!-- /BBB complaint limit --> BBB complaints in the past 12 months.</span></li>
-          <li><span class="hwv-check" aria-hidden="true">&#10003;</span><span><strong>A registered business.</strong> We look for a Sunbiz registration that matches the business name.</span></li>
-          <li><span class="hwv-check" aria-hidden="true">&#10003;</span><span><strong>We keep checking listings, not just once.</strong> A listing can be removed, suspended, or moved down at any time if it stops meeting these standards.</span></li>
-          <li><span class="hwv-check" aria-hidden="true">&#10003;</span><span><strong>Had a problem? Tell us.</strong> Homeowners can report a concern privately through our <a href="report.html" class="hwv-link">Report a concern</a> form, and every report is reviewed.</span></li>
-        </ul>
-        <p class="text-center mt-8"><a href="standards.html" class="hwv-link">See our full standards</a></p>
-      </div>
+  <section id="howWeVet" class="bg-white py-4" aria-label="How we vet">
+    <div class="max-w-5xl mx-auto px-4 text-center">
+      <a href="our-standards.html" class="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-[#0A524A] hover:bg-[#063C36] text-white font-bold text-lg shadow-md">🛡️ How we vet &rsaquo;</a>
     </div>
   </section>
   <!-- how-we-vet:end -->
@@ -3191,7 +3168,7 @@
           ? `<span class="inline-flex h-16 w-28 items-center justify-center overflow-hidden rounded-xl p-2 ring-1 ring-[#E4DCC8]" style="background:${l.logoBg || '#FFFFFF'}">${logoPicture(l.logo, l.name, 'h-16 w-28 object-contain')}</span>`
           : `<div class="h-16 w-16 rounded-2xl bg-[#F3EEE3] ring-1 ring-[#C8B48A] flex flex-col items-center justify-center text-[#0A524A]" title="Logo or photo"><span class="text-xl font-extrabold">${esc(initials)}</span><span class="text-[10px] uppercase tracking-wide">Logo</span></div>`;
         const callBtn = `<a href="tel:${l.phone}" data-click-type="call" data-link-url="tel:${l.phone}"
-            class="block w-full text-center bg-[#0A524A] hover:bg-[#063C36] text-white font-bold py-2.5 rounded-2xl text-base">📞 ${esc(l.phone)}</a>`;
+            class="block w-full text-center bg-[#0A524A] hover:bg-[#063C36] text-white font-bold py-2.5 rounded-2xl text-base">📞 Call ${esc(l.phone)}</a>`;
         const quoteHref = l.quote || l.website || `tel:${l.phone}`;
         const quoteBtn = `<a href="${esc(quoteHref)}" ${quoteHref.startsWith('tel:') ? '' : 'target="_blank" rel="noopener"'} data-click-type="quote" data-link-url="${esc(quoteHref)}"
              class="block w-full text-center bg-[#7A5C1E] hover:bg-[#6A4F18] text-white font-bold py-2.5 rounded-2xl text-base">📝 Get a Quote</a>`;
