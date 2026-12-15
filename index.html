@@ -37,6 +37,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="thp-brand.css">
   <link rel="stylesheet" href="thp-tw.css">
+  <link rel="stylesheet" href="thp-phone-layout.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     .card { transition: all 0.3s; }
@@ -115,11 +116,14 @@
       <div class="thp-rule" aria-hidden="true"></div>
       <p class="thp-tagline">Vetted Local Home Pros for The Villages&reg; and surrounding areas</p>
       <h2 class="text-2xl sm:text-4xl font-bold mt-7 mb-2">Find Trusted Local Home Service Pros</h2>
-      <p class="thp-sub text-lg sm:text-xl mb-6">Serving homeowners in The Villages&reg; and surrounding areas</p>
-      <div class="max-w-md mx-auto flex gap-2">
+      <p class="thp-sub text-lg sm:text-xl mb-6"><span class="thp-sub-wide">Serving homeowners in The Villages&reg; and surrounding areas</span><span class="thp-sub-phone">Serving The Villages&reg; and surrounding communities.</span></p>
+      <div class="max-w-md mx-auto flex gap-2 thp-search-row">
+        <span class="thp-search-wrap">
+        <svg class="thp-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="searchInput" type="text"
-          placeholder="Search plumbers, AC, roofers..."
+          placeholder="Search a trade" aria-label="Search plumbers, AC, roofers"
           class="flex-1 min-w-0 p-4 rounded-2xl bg-white text-[#2B2E2A] border border-[#C8B48A] text-lg placeholder-[#6B6B6B] focus:outline-none focus:ring-2 focus:ring-[#C8B48A]">
+        </span>
         <button onclick="performSearch()"
           class="thp-cta-search shrink-0 bg-[#0A524A] hover:bg-[#063C36] text-white font-bold px-6 sm:px-8 rounded-2xl text-lg">
           Search
@@ -212,6 +216,7 @@
       <a href="window-tinting-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Window Tinting</a>
       <!-- trade-filters:end -->
       </div>
+      <button type="button" class="thp-view-all" id="viewAllTrades" aria-expanded="false" aria-controls="categoryButtons">View all trades</button>
       <p class="mt-8 max-w-2xl mx-auto text-sm leading-relaxed text-[#2B2E2A] bg-white/70 border border-[#C9BFA8] rounded-2xl px-4 py-3" id="disclaimer">Trusted Home Pros is an independent directory and is not affiliated with, endorsed by, or sponsored by The Villages&reg; or the Holding Company of The Villages, Inc.</p>
     </div>
   </section>
@@ -3515,5 +3520,23 @@ const links = siteBtn + linkBtn(rv && rv.url, '⭐ Google Reviews', 'reviews');
   </script>
   <script src="pwa.js" defer></script>
 
+<script>
+/* Phone trade shortlist: 8 popular trades, with View all trades */
+(function () {
+  var popular = ["AC Repair & HVAC", "Plumbing", "Roofing", "Electrical", "Handyman Services", "Pest Control", "Pool Service & Repair", "Lawn & Landscaping"];
+  var box = document.getElementById('categoryButtons');
+  var btn = document.getElementById('viewAllTrades');
+  if (!box || !btn) return;
+  Array.prototype.forEach.call(box.querySelectorAll('a'), function (a) {
+    var i = popular.indexOf(a.textContent.trim());
+    if (i > -1) { a.classList.add('thp-popular'); a.style.setProperty('--thp-pop', String(i - popular.length)); }
+  });
+  btn.addEventListener('click', function () {
+    var open = box.classList.toggle('thp-show-all');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'Show fewer trades' : 'View all trades';
+  });
+})();
+</script>
 </body>
 </html>

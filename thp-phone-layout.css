@@ -1,0 +1,43 @@
+/* Homepage: shorter phone layout, and search placeholder that fits. */
+.thp-sub-phone{display:none}
+.thp-search-row{align-items:stretch}
+.thp-search-wrap{position:relative;display:flex;flex:1 1 0%;min-width:0}
+.thp-search-icon{display:none}
+.thp-hero input#searchInput{width:100%;font-size:18px}
+.thp-view-all{display:none}
+
+@media (max-width:640px){
+  body{font-size:17px;line-height:1.55}
+  .thp-hero h2{font-size:28px}
+  #featuredShowcaseSection h3, #sectionTitle, .thp-band h3{font-size:25px}
+  h3.text-3xl{font-size:20px}
+
+  .thp-hero{min-height:0}
+  .thp-hero-inner{padding:22px 14px 22px}
+  .thp-wordmark .t1{font-size:44px}
+  .thp-wordmark .t2{font-size:20px;margin-top:8px}
+  .thp-rule{margin:12px auto 12px}
+  .thp-tagline{font-size:18px;line-height:1.4}
+  .thp-hero h2{margin-top:14px;margin-bottom:12px}
+  .thp-hero .thp-sub{font-size:17px;line-height:1.4;margin-bottom:16px}
+  .thp-hero-cta{margin-top:14px}
+  .thp-follow-hero{margin-top:14px}
+  .thp-sub-wide{display:none}
+  .thp-sub-phone{display:inline}
+
+  .thp-search-row{gap:8px;max-width:none}
+  .thp-search-wrap{flex:0 0 calc(65% - 4px)}
+  .thp-hero .thp-cta-search{flex:0 0 calc(35% - 4px);padding-left:0;padding-right:0}
+  .thp-search-icon{display:block;position:absolute;left:10px;top:50%;width:16px;height:16px;transform:translateY(-50%);color:#6B6B6B;pointer-events:none}
+  .thp-hero input#searchInput{height:64px;padding:0 6px 0 30px;font-size:18px}
+  .thp-hero .thp-cta-search{height:64px}
+
+  #categoryButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:0}
+  #categoryButtons a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;height:auto;font-size:15px;padding:6px 8px;line-height:1.2;text-align:center}
+  #categoryButtons a.thp-popular{order:var(--thp-pop,-1)}
+  #categoryButtons:not(.thp-show-all) a:not(.thp-popular){display:none}
+  #categoryButtons.thp-show-all a{order:0!important}
+  section:has(#categoryButtons){padding-top:20px;padding-bottom:20px}
+  section:has(#categoryButtons) > div{padding-left:20px;padding-right:20px}
+  .thp-view-all{display:inline-flex;align-items:center;justify-content:center;margin-top:14px;min-height:48px;padding:6px 22px;font-size:15px;font-weight:700;color:#0A524A;background:transparent;border:2px solid #0A524A;border-radius:999px}
+}
