@@ -64,7 +64,9 @@
   </style>
   <style>
     .chip { display:inline-block; border:2px solid #0A524A; color:#0A524A; background:#fff; font-weight:600; border-radius:999px; padding:.4rem .95rem; font-size:.95rem; cursor:pointer; line-height:1.2; }
-    .chip:hover { background:#F8F5EE; }
+    @media (hover: hover) and (pointer: fine) {
+      .chip:hover { background:#F8F5EE; }
+    }
     .chip[aria-pressed="true"] { background:#0A524A; color:#fff; }
     .special-card { background:#fff; border:2px solid #C8B48A; border-radius:1rem; padding:1.25rem; box-shadow:0 2px 10px rgba(10,82,74,.08); display:flex; flex-direction:column; gap:.6rem; }
     .featured-pill { display:inline-block; background:#FBF0D3; border:1px solid #C8B48A; color:#0A524A; font-weight:700; font-size:.8rem; border-radius:999px; padding:.15rem .65rem; }

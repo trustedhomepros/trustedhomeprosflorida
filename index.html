@@ -40,10 +40,14 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     .card { transition: all 0.3s; }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.15); }
+    @media (hover: hover) and (pointer: fine) {
+      .card:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.15); }
+    }
     .featured-card { border: 4px solid #F0BE2C; outline: 1px solid #FFE08A; outline-offset: -7px; background: linear-gradient(135deg, #FBF0D3 0%, #F6E4B8 55%, #F1D9A0 100%); box-shadow: 0 10px 25px -8px rgb(139 109 40 / 0.35); }
     .featured-card .bg-\[\#F3EEE3\] { background-color: #FFFFFF; }
-    .featured-card .bg-\[\#F3EEE3\]:hover { background-color: #FFF8E6; }
+    @media (hover: hover) and (pointer: fine) {
+      .featured-card .bg-\[\#F3EEE3\]:hover { background-color: #FFF8E6; }
+    }
     .featured-card .text-\[\#666666\], .featured-card .text-\[\#555555\] { color: #4A4A4A; }
     .featured-badge {
       display: inline-flex;

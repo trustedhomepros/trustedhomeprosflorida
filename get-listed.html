@@ -47,7 +47,9 @@
     /* Same gold treatment as Featured Pro listing cards (commit 48a9e86) */
     .featured-card { border: 3px solid #C8B48A; background: linear-gradient(135deg, #FBF0D3 0%, #F6E4B8 55%, #F1D9A0 100%); box-shadow: 0 10px 25px -8px rgb(139 109 40 / 0.35); }
     .featured-card .bg-\[\#F3EEE3\] { background-color: #FFFFFF; }
-    .featured-card .bg-\[\#F3EEE3\]:hover { background-color: #FFF8E6; }
+    @media (hover: hover) and (pointer: fine) {
+      .featured-card .bg-\[\#F3EEE3\]:hover { background-color: #FFF8E6; }
+    }
     .featured-card .text-\[\#666666\], .featured-card .text-\[\#555555\] { color: #4A4A4A; }
     /* Keep Upgrade / Request Approval buttons on one row on desktop */
     .plan-cta { margin-top: auto; padding-top: 1.25rem; }
