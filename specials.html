@@ -68,8 +68,21 @@
       .chip:hover { background:#F8F5EE; }
     }
     .chip[aria-pressed="true"] { background:#0A524A; color:#fff; }
-    .special-card { background:#fff; border:2px solid #C8B48A; border-radius:1rem; padding:1.25rem; box-shadow:0 2px 10px rgba(10,82,74,.08); display:flex; flex-direction:column; gap:.6rem; }
-    .featured-pill { display:inline-block; background:#FBF0D3; border:1px solid #C8B48A; color:#0A524A; font-weight:700; font-size:.8rem; border-radius:999px; padding:.15rem .65rem; }
+    .special-card { border: 4px solid #F0BE2C; outline: 1px solid #FFE08A; outline-offset: -7px; background: linear-gradient(135deg, #FBF0D3 0%, #F6E4B8 55%, #F1D9A0 100%); box-shadow: 0 10px 25px -8px rgb(139 90 20 / 0.25); border-radius:1rem; padding:1.25rem; display:flex; flex-direction:column; gap:.6rem; }
+    .featured-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: transparent;
+      color: #7A5A0E;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 0;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-left: 0;
+      vertical-align: middle;
+    }
     .special-logo { width:3.5rem; height:3.5rem; object-fit:contain; border-radius:.6rem; background:#F8F5EE; border:1px solid #E5DCC5; flex:none; }
     .special-fine { font-size:.85rem; color:#555; background:#F8F5EE; border-radius:.6rem; padding:.55rem .75rem; }
   </style>
@@ -106,16 +119,16 @@
     </div>
   </nav>
 
-  <section class="thp-banner text-center py-14 sm:py-20"><picture><source type="image/webp" srcset="images/site/banner-lanai-1280.webp"><img src="images/site/banner-lanai-1280.jpg" alt="" width="1280" height="720" loading="eager" decoding="async"></picture><div class="thp-banner-veil"></div>
+  <section class="thp-banner text-center py-8 sm:py-20"><picture><source type="image/webp" srcset="images/site/banner-lanai-1280.webp"><img src="images/site/banner-lanai-1280.jpg" alt="" width="1280" height="720" loading="eager" decoding="async"></picture><div class="thp-banner-veil"></div>
     <div class="max-w-3xl mx-auto px-4">
       <h1 class="text-4xl md:text-5xl font-bold mb-3 text-[#0A524A]">Monthly Specials</h1>
       <p class="text-lg text-[#2B2E2A]">Current offers from our trusted contractors</p>
     </div>
   </section>
   <main class="max-w-5xl mx-auto px-4 py-10">
-    <div class="bg-[#F8F5EE] rounded-2xl p-5 mb-6 text-[#2B2E2A]">
-      <p class="mb-2"><strong class="text-[#0A524A]">Monthly Specials from our trusted contractors.</strong> Each month, participating contractors can post one special offer for homeowners in The Villages and surrounding areas. Tap a trade to browse, and always read the fine print on each offer.</p>
-      <p class="mb-0 text-sm">Specials are submitted by the businesses themselves and reviewed before posting. Trusted Home Pros does not provide or guarantee any offer. Please confirm details with the company before booking. Already participating? <a href="submit-special.html" class="text-[#0A524A] underline font-semibold" data-click-type="submit_special" data-link-url="submit-special.html">Submit your special</a>.</p>
+    <div class="bg-[#F8F5EE] rounded-2xl px-5 py-4 mb-6 text-[#2B2E2A]">
+      <p class="mb-1"><strong class="text-[#0A524A]">Current deals from our trusted local pros.</strong> Always read the fine print.</p>
+      <p class="mb-0 text-sm">Offers come from the businesses. Please confirm details before booking. Contractors: <a href="submit-special.html" class="text-[#0A524A] underline font-semibold" data-click-type="submit_special" data-link-url="submit-special.html">Submit your special</a></p>
     </div>
 
     <div id="chipBar" class="hidden flex flex-wrap gap-2 mb-6" role="group" aria-label="Filter specials by trade"></div>
@@ -192,7 +205,7 @@
         if (logo) { var im = el('img', 'special-logo'); im.src = logo; im.alt = ''; im.loading = 'lazy'; im.referrerPolicy = 'no-referrer'; im.onerror = function () { im.remove(); }; top.appendChild(im); }
         var hd = el('div', 'min-w-0 flex-1');
         var tags = el('div', 'flex flex-wrap items-center gap-2 mb-1');
-        tags.appendChild(el('span', 'featured-pill', '⭐ Featured'));
+        var fb = el('span'); fb.innerHTML = '<span class="featured-badge thp-seal-badge" style="margin-left:0"><svg class="thp-seal" viewBox="0 0 100 100" width="36" height="36" role="img" aria-label="Featured"><defs><linearGradient id="thpGoldMetal" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset="0.22" stop-color="#FFD54A"/><stop offset="0.5" stop-color="#F2BE2E"/><stop offset="0.78" stop-color="#D4A017"/><stop offset="1" stop-color="#B8860B"/></linearGradient><radialGradient id="thpGoldFace" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#FFF6C2"/><stop offset="0.45" stop-color="#FFD84F"/><stop offset="1" stop-color="#E0AC1B"/></radialGradient></defs><polygon points="50.00,1.00 55.55,7.86 62.68,2.67 66.26,10.74 74.50,7.56 75.87,16.28 84.65,15.35 83.72,24.13 92.44,25.50 89.26,33.74 97.33,37.32 92.14,44.45 99.00,50.00 92.14,55.55 97.33,62.68 89.26,66.26 92.44,74.50 83.72,75.87 84.65,84.65 75.87,83.72 74.50,92.44 66.26,89.26 62.68,97.33 55.55,92.14 50.00,99.00 44.45,92.14 37.32,97.33 33.74,89.26 25.50,92.44 24.13,83.72 15.35,84.65 16.28,75.87 7.56,74.50 10.74,66.26 2.67,62.68 7.86,55.55 1.00,50.00 7.86,44.45 2.67,37.32 10.74,33.74 7.56,25.50 16.28,24.13 15.35,15.35 24.13,16.28 25.50,7.56 33.74,10.74 37.32,2.67 44.45,7.86" fill="url(#thpGoldMetal)" stroke="#A87B0C" stroke-width="1" stroke-linejoin="round"/><circle cx="50" cy="50" r="39" fill="url(#thpGoldFace)" stroke="#B8860B" stroke-width="1.6"/><circle cx="50" cy="50" r="35" fill="none" stroke="#FFF3B0" stroke-width="1.2" opacity="0.9"/><g transform="translate(50 50) scale(0.098) translate(-499.5 -516)" fill="#063C36"><rect x="294" y="268" width="411" height="103"/><rect x="440" y="371" width="120" height="393"/></g></svg><span>Featured</span></span>'; tags.appendChild(fb.firstChild);
         tags.appendChild(el('span', 'text-sm text-[#555555]', s.trade));
         hd.appendChild(tags);
         hd.appendChild(el('p', 'font-bold text-[#0A524A] text-lg leading-tight', s.company));
