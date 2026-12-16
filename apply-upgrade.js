@@ -159,7 +159,7 @@
     );
     var found = match.company;
     matched.value = found
-      ? (found.name + (found.phone ? ' · ' + found.phone : '') + ' — ' + found.trades.join(', '))
+      ? (found.name + (found.phone ? ' · ' + found.phone : '') + ': ' + found.trades.join(', '))
       : '';
     payBtn.hidden = true;
     if (document.getElementById('checkoutNote')) document.getElementById('checkoutNote').hidden = true;
