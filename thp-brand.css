@@ -102,3 +102,6 @@ body .hamburger-menu>a{text-align:center}
 /* ---------- Featured seal badge ---------- */
 .featured-badge.thp-seal-badge{display:inline-flex;align-items:center;gap:.4rem;background:transparent;color:#7A5A0E;padding:0;font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
 .featured-badge.thp-seal-badge .thp-seal{width:36px;height:36px;flex:none;display:block}
+
+/* Call button phone icon: white inline icon (replaces the dark phone emoji) */
+.thp-call-ico{display:inline-block;width:1em;height:1em;vertical-align:-0.125em;margin-right:.15em;fill:currentColor}

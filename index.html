@@ -3629,10 +3629,10 @@
           ? `<span class="inline-flex h-16 w-28 items-center justify-center overflow-hidden rounded-xl p-2 ring-1 ring-[#E4DCC8]" style="background:${l.logoBg || '#FFFFFF'}">${logoPicture(l.logo, l.name, 'h-16 w-28 object-contain')}</span>`
           : `<div class="h-16 w-16 rounded-2xl bg-[#F3EEE3] ring-1 ring-[#C8B48A] flex flex-col items-center justify-center text-[#0A524A]" title="Logo or photo"><span class="text-xl font-extrabold">${esc(initials)}</span><span class="text-[10px] uppercase tracking-wide">Logo</span></div>`;
         const callBtn = `<a href="tel:${l.phone}" data-click-type="call" data-link-url="tel:${l.phone}"
-            class="block w-full text-center bg-[#0A524A] hover:bg-[#063C36] text-white font-bold py-2.5 rounded-2xl text-base">📞 Call ${esc(l.phone)}</a>`;
+            class="block w-full text-center bg-[#0A524A] hover:bg-[#063C36] text-white font-bold py-2.5 rounded-2xl text-base"><svg class="thp-call-ico" aria-hidden="true" focusable="false" viewBox="0 0 512 512" fill="currentColor"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg> Call ${esc(l.phone)}</a>`;
         const quoteHref = l.quote || l.website || `tel:${l.phone}`;
         const quoteBtn = `<a href="${esc(quoteHref)}" ${quoteHref.startsWith('tel:') ? '' : 'target="_blank" rel="noopener"'} data-click-type="quote" data-link-url="${esc(quoteHref)}"
-             class="block w-full text-center bg-[#7A5C1E] hover:bg-[#6A4F18] text-white font-bold py-2.5 rounded-2xl text-base">📝 Get a Quote</a>`;
+             class="block w-full text-center bg-[#F0BE2C] hover:bg-[#E0AC1B] text-[#063C36] font-bold py-2.5 rounded-2xl text-base">📝 Get a Quote</a>`;
         const siteBtn = l.website
           ? `<a href="${esc(l.website)}" target="_blank" rel="noopener" data-click-type="website" data-link-url="${esc(l.website)}"
                class="block w-full text-center bg-[#F3EEE3] hover:bg-[#E8E0CC] text-[#0A524A] font-bold py-2.5 rounded-2xl text-base">🌐 Website</a>`
@@ -3798,7 +3798,7 @@
         div.dataset.contractorCategory = cats.join('|');
         div.dataset.featured = l.featured ? 'true' : 'false';
         const callBtn = `<a href="tel:${l.phone}" data-click-type="call" data-link-url="tel:${l.phone}"
-            class="block w-full text-center bg-[#0A524A] hover:bg-[#063C36] text-white font-bold py-3 rounded-2xl text-lg">📞 Call Now: ${l.phone}</a>`;
+            class="block w-full text-center bg-[#0A524A] hover:bg-[#063C36] text-white font-bold py-3 rounded-2xl text-lg"><svg class="thp-call-ico" aria-hidden="true" focusable="false" viewBox="0 0 512 512" fill="currentColor"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg> Call Now: ${l.phone}</a>`;
 
         if (l.featured) {
           // ── Featured Pro (paid) card ──
@@ -3814,7 +3814,7 @@
 const links = siteBtn + linkBtn(rv && rv.url, '⭐ Google Reviews', 'reviews');
           const quoteHref = l.quote || l.website || `tel:${l.phone}`;
           const quoteBtn = `<a href="${esc(quoteHref)}" ${quoteHref.startsWith('tel:') ? '' : 'target="_blank" rel="noopener"'} data-click-type="quote" data-link-url="${esc(quoteHref)}"
-               class="block w-full text-center bg-[#7A5C1E] hover:bg-[#6A4F18] text-white font-bold py-3 rounded-2xl text-lg">📝 Get a Quote</a>`;
+               class="block w-full text-center bg-[#F0BE2C] hover:bg-[#E0AC1B] text-[#063C36] font-bold py-3 rounded-2xl text-lg">📝 Get a Quote</a>`;
           const summary = rv && rv.summary
             ? `<p class="text-[#2B2E2A] text-sm mt-3 bg-[#F8F5EE] rounded-2xl p-3">“${esc(rv.summary)}” <span class="block text-xs text-[#666666] mt-1">Summary of public Google reviews, updated ${esc(rv.updated_label || REVIEWS_UPDATED)}</span></p>`
             : '';
