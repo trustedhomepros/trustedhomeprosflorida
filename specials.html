@@ -200,6 +200,7 @@
         c.appendChild(el('h3', 'text-2xl font-bold text-[#2B2E2A] leading-snug', s.title));
         if (s.details) c.appendChild(el('p', 'text-[#2B2E2A] whitespace-pre-line', s.details));
         if (s.terms) { var f = el('p', 'special-fine'); f.appendChild(el('strong', null, 'Terms & fine print: ')); f.appendChild(document.createTextNode(s.terms)); c.appendChild(f); }
+        c.appendChild(el('p', 'text-sm font-semibold text-[#0A524A]', 'Mention Trusted Home Pros Florida when you call.'));
         c.appendChild(el('p', 'text-sm font-semibold text-[#8A5A00]', 'Expires ' + fmtDate(s.expires)));
         var row = el('div', 'flex flex-wrap gap-3 mt-auto pt-2');
         var ph = digits(s.phone);
