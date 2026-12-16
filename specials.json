@@ -1,5 +1,17 @@
 {
   "_comment": "Monthly Specials from participating contractors on a Featured plan. Add objects to \"specials\" with: company, trade, title, details, terms (fine print), expires (YYYY-MM-DD); optional: starts (YYYY-MM-DD), link (https URL), phone (the contractor business phone), logo (https image URL). Expired items hide automatically.",
   "month": "",
-  "specials": []
+  "specials": [
+    {
+      "company": "Tint The Villages",
+      "trade": "Window Tinting",
+      "title": "10% off window tinting",
+      "terms": "Cannot be combined with other discounts, including our 10% military veteran discount.",
+      "starts": "2026-12-16",
+      "expires": "2027-01-31",
+      "link": "https://www.tintthevillages.com",
+      "phone": "(352) 638-7828",
+      "logo": "https://trustedhomeprosflorida.com/images/featured/tint-the-villages/logo.png"
+    }
+  ]
 }
