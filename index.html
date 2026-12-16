@@ -41,20 +41,22 @@
   <style>
     .card { transition: all 0.3s; }
     .card:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.15); }
-    .featured-card { border: 4px solid transparent; outline: 1px solid #E6CF95; outline-offset: -7px; background: linear-gradient(135deg, #FBF0D3 0%, #F6E4B8 55%, #F1D9A0 100%) padding-box, linear-gradient(135deg, #FFE27A 0%, #FFD54A 30%, #E6B422 70%, #D4A017 100%) border-box; box-shadow: 0 10px 25px -8px rgb(139 109 40 / 0.35); }
+    .featured-card { border: 3px solid #C9A24D; outline: 1px solid #E6CF95; outline-offset: -6px; background: linear-gradient(135deg, #FBF0D3 0%, #F6E4B8 55%, #F1D9A0 100%); box-shadow: 0 10px 25px -8px rgb(139 109 40 / 0.35); }
     .featured-card .bg-\[\#F3EEE3\] { background-color: #FFFFFF; }
     .featured-card .bg-\[\#F3EEE3\]:hover { background-color: #FFF8E6; }
     .featured-card .text-\[\#666666\], .featured-card .text-\[\#555555\] { color: #4A4A4A; }
     .featured-badge {
-      display: inline-block;
-      background: linear-gradient(135deg, #0A524A, #063C36);
-      color: white;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: transparent;
+      color: #7A5A0E;
       font-weight: 800;
-      font-size: 0.75rem;
-      padding: 3px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.05em;
-      margin-left: 8px;
+      font-size: 0.8rem;
+      padding: 0;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-left: 0;
       vertical-align: middle;
     }
     .hamburger-menu {
