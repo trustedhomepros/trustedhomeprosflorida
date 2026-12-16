@@ -33,21 +33,23 @@
     @media (hover: hover) and (pointer: fine) {
       .card:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.15); }
     }
-    .featured-card { border: 3px solid #C8B48A; background: linear-gradient(135deg, #FBF0D3 0%, #F6E4B8 55%, #F1D9A0 100%); box-shadow: 0 10px 25px -8px rgb(139 90 20 / 0.25); }
+    .featured-card { border: 4px solid #F0BE2C; outline: 1px solid #FFE08A; outline-offset: -7px; background: linear-gradient(135deg, #FBF0D3 0%, #F6E4B8 55%, #F1D9A0 100%); box-shadow: 0 10px 25px -8px rgb(139 90 20 / 0.25); }
     .featured-card .bg-\[\#F3EEE3\] { background-color: #FFFFFF; }
     @media (hover: hover) and (pointer: fine) {
       .featured-card .bg-\[\#F3EEE3\]:hover { background-color: #FFF8E6; }
     }
     .featured-badge {
-      display: inline-block;
-      background: linear-gradient(135deg, #0A524A, #063C36);
-      color: white;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: transparent;
+      color: #7A5A0E;
       font-weight: 800;
-      font-size: 0.75rem;
-      padding: 3px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.05em;
-      margin-left: 8px;
+      font-size: 0.8rem;
+      padding: 0;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-left: 0;
       vertical-align: middle;
     }
     .hamburger-menu {
