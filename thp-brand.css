@@ -98,5 +98,5 @@ body .hamburger-menu>a{text-align:center}
   .thp-banner .thp-top-line p{font-size:.95rem}
 }
 /* ---------- Featured seal badge ---------- */
-.featured-badge.thp-seal-badge{display:inline-flex;align-items:center;gap:.4rem;background:transparent;color:#6B4F12;padding:0;font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
-.featured-badge.thp-seal-badge .thp-seal{width:32px;height:32px;flex:none;display:block}
+.featured-badge.thp-seal-badge{display:inline-flex;align-items:center;gap:.4rem;background:transparent;color:#7A5A0E;padding:0;font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.featured-badge.thp-seal-badge .thp-seal{width:36px;height:36px;flex:none;display:block}
