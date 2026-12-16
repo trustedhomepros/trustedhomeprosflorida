@@ -85,3 +85,18 @@ body .hamburger-menu>a{text-align:center}
 
 /* ---------- Website buttons: larger label, centered even when stretched beside a wrapped neighbor ---------- */
 .card a[data-click-type="website"]{display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.125rem;line-height:1.3}
+
+
+/* ---------- Compact trade-page top (Dec 2026 preview) ---------- */
+.thp-banner .thp-top-line.thp-trade-intro{background:rgba(248,245,238,.95);color:#2B2E2A;text-shadow:none;border:1px solid #C9BFA8;border-radius:1rem;padding:.6rem 1rem}
+.thp-banner .thp-top-line p{color:#2B2E2A;text-shadow:none;font-size:1rem;line-height:1.45;margin:0}
+.thp-banner .thp-top-line a.thp-vet-link{color:#0A524A;text-decoration:underline;font-weight:600;white-space:nowrap}
+@media (max-width:639px){
+  .thp-banner-compact{padding-top:1.1rem;padding-bottom:1.1rem}
+  .thp-banner-compact .thp-crumb{margin-bottom:.35rem;font-size:.8rem}
+  .thp-banner-compact h1.thp-trade-h1{font-size:1.75rem;line-height:1.15;margin-bottom:.6rem}
+  .thp-banner .thp-top-line p{font-size:.95rem}
+}
+/* ---------- Featured seal badge ---------- */
+.featured-badge.thp-seal-badge{display:inline-flex;align-items:center;gap:.4rem;background:transparent;color:#6B4F12;padding:0;font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.featured-badge.thp-seal-badge .thp-seal{width:32px;height:32px;flex:none;display:block}
