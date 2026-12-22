@@ -105,3 +105,7 @@ body .hamburger-menu>a{text-align:center}
 
 /* Call button phone icon: white inline icon (replaces the dark phone emoji) */
 .thp-call-ico{display:inline-block;width:1em;height:1em;vertical-align:-0.125em;margin-right:.15em;fill:currentColor}
+
+/* ---------- Rating stars: crisp inline SVG (full stars + half-filled 5th star for 4.5-4.9) ---------- */
+.thp-stars{display:inline-flex;align-items:center;gap:.08em;vertical-align:-.14em;white-space:nowrap}
+.thp-star{display:block;width:.95em;height:.95em;flex:none;overflow:visible}
