@@ -91,6 +91,16 @@
  .thp-specials-btn{position:absolute;right:0;top:2px;margin-left:0}
 }
 </style>
+<style id="thp6-home">
+  .thp6-title{color:#0A524A;font-weight:800;font-size:1.6rem;line-height:1.2;margin:0 0 .35rem}
+  .thp6-sub{color:#2B2E2A;font-size:1rem;line-height:1.5;margin:0 auto 1rem;max-width:36rem}
+  .thp6-grid{list-style:none;padding:0;margin:0 auto 1.25rem;display:grid;grid-template-columns:1fr;gap:.5rem;max-width:44rem;text-align:left;counter-reset:thp6}
+  .thp6-grid li{counter-increment:thp6;display:flex;align-items:center;gap:.6rem;background:#F8F5EE;border:1px solid #E4DCC8;border-radius:.85rem;padding:.6rem .8rem;color:#2B2E2A;font-weight:600;font-size:.98rem;line-height:1.3}
+  .thp6-grid li::before{content:counter(thp6);flex:0 0 auto;width:1.7rem;height:1.7rem;border-radius:9999px;background:#0A524A;color:#fff;font-weight:800;font-size:.9rem;display:inline-flex;align-items:center;justify-content:center}
+  .thp6-chk{display:none}
+  @media (min-width:640px){.thp6-title{font-size:1.9rem}.thp6-grid{grid-template-columns:1fr 1fr;gap:.65rem}.thp6-grid li{font-size:1.02rem;padding:.7rem .9rem}}
+  @media (min-width:1024px){.thp6-grid{grid-template-columns:1fr 1fr 1fr}}
+</style>
 </head>
 <body class="bg-white text-[#2B2E2A]" data-pwa-banner="on">
 
@@ -155,11 +165,20 @@
     </div>
   </section>
 
-  <!-- how-we-vet:start (PREVIEW, not deployed) -->
-  <section id="howWeVet" class="bg-white py-4" aria-label="How we vet">
-    <div class="max-w-5xl mx-auto px-4 text-center">
-      <a href="our-standards.html" class="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-[#0A524A] hover:bg-[#063C36] text-white font-bold text-lg shadow-md">🛡️ How we vet &rsaquo;</a>
-      <p class="thp-ai-home-vet mt-3 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed text-[#2B2E2A]">Every business listed here is checked against the same standards: a Google rating of 4.5 stars or higher and, if it has a BBB profile, a BBB grade of B or better with no more than 2 BBB complaints in the past 12 months. We also monitor local news reports for red flags and remove any company that falls short of our standards. Listings are checked regularly.</p>
+  <!-- how-we-vet:start (6-Point Vetting System) -->
+  <section id="howWeVet" class="bg-white py-6" aria-label="Our 6-Point Vetting System">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="thp6-title">Our 6-Point Vetting System</h2>
+      <p class="thp6-sub">Every business listed here, free or paid, is checked against the same six points, so you don&rsquo;t have to do the homework yourself.</p>
+      <ol class="thp6-grid">
+        <li><span class="thp6-chk" aria-hidden="true">&#10003;</span><span>Florida business registration</span></li>
+        <li><span class="thp6-chk" aria-hidden="true">&#10003;</span><span>State license check</span></li>
+        <li><span class="thp6-chk" aria-hidden="true">&#10003;</span><span>BBB standing &amp; complaints</span></li>
+        <li><span class="thp6-chk" aria-hidden="true">&#10003;</span><span>Local service area &amp; phone</span></li>
+        <li><span class="thp6-chk" aria-hidden="true">&#10003;</span><span>Customer review track record</span></li>
+        <li><span class="thp6-chk" aria-hidden="true">&#10003;</span><span>Ongoing re-checks &amp; your reports</span></li>
+      </ol>
+      <a href="our-standards.html" class="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-[#0A524A] hover:bg-[#063C36] text-white font-bold text-lg shadow-md">See how we vet &rsaquo;</a>
     </div>
   </section>
   <!-- how-we-vet:end -->
