@@ -1,12 +1,29 @@
-// Trusted Home Pros – fair daily rotation of Featured Pros within a trade,
-// and a daily homepage showcase that cycles through every Featured Pro.
-// Same set/order for every visitor on a given day (America/New_York date).
+// Trusted Home Pros – fair rotation of Featured Pros within a trade,
+// and a homepage showcase drawn from every Featured Pro.
+// On every normal page load, Featured Pros are freshly shuffled (Fisher-Yates),
+// so each visit shows a fresh group/order. Passing a fixed day (number or Date)
+// keeps the older deterministic daily rotation, used only for previews/tests.
 (function (g) {
   function nyDayIndex(now) {
     if (typeof now === 'number' && isFinite(now)) return Math.floor(now);
     var s = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now || new Date());
     var p = s.split('-').map(Number);
     return Math.floor(Date.UTC(p[0], p[1] - 1, p[2]) / 864e5);
+  }
+  // True only when a fixed day/date was explicitly supplied (deterministic mode).
+  function isFixedNow(now) {
+    if (typeof now === 'number') return isFinite(now);
+    return (typeof Date !== 'undefined' && now instanceof Date) ||
+      Object.prototype.toString.call(now) === '[object Date]';
+  }
+  // Fisher-Yates shuffle; returns a new array.
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
   }
   // Cyclic shift: day d starts at position d mod n of the default order.
   function rotate(arr, now) {
@@ -15,17 +32,19 @@
     return arr.slice(k).concat(arr.slice(0, k));
   }
   // Reorder featured items in a list (objects with .featured); free items keep order, stay below.
+  // Live loads (no fixed now): featured items are freshly shuffled on every page load.
   function rotateList(list, now) {
     var f = list.filter(function (l) { return l.featured; });
     var r = list.filter(function (l) { return !l.featured; });
-    return rotate(f, now).concat(r);
+    return (isFixedNow(now) ? rotate(f, now) : shuffle(f)).concat(r);
   }
   // Reorder featured card elements inside a static container (data-featured="true").
+  // Live loads (no fixed now): featured cards are freshly shuffled on every page load.
   function rotateDom(container, now) {
     if (!container) return;
     var f = Array.prototype.filter.call(container.children, function (el) { return el.dataset.featured === 'true'; });
     if (f.length < 2) return;
-    var first = f[0], order = rotate(f, now);
+    var first = f[0], order = isFixedNow(now) ? rotate(f, now) : shuffle(f);
     var anchor = document.createComment('rot');
     container.insertBefore(anchor, first);
     order.forEach(function (el) { container.insertBefore(el, anchor); });
@@ -157,13 +176,29 @@
     return { size: k, cycle: n / g, perCompany: k / g };
   }
 
+  // Live loads (no fixed now): shuffle all items, take k preferring distinct
+  // trades (a same-trade company is only added when no other trade is left),
+  // then return the chosen k in a fresh shuffled order.
+  function randomShowcase(items, k) {
+    var shuffled = shuffle(items);
+    var picked = [], skipped = [];
+    for (var i = 0; i < shuffled.length && picked.length < k; i++) {
+      if (!groupClash(picked, shuffled[i])) picked.push(shuffled[i]);
+      else skipped.push(shuffled[i]);
+    }
+    for (var j = 0; j < skipped.length && picked.length < k; j++) picked.push(skipped[j]);
+    return shuffle(picked);
+  }
+
   // Day d shows k companies starting at (d * k) mod n on the arranged order.
   // When n is divisible by k, that is a simple block rotation of cycle n/k.
+  // With no fixed "now" (normal page load), returns a fresh random group instead.
   function showcaseSlice(items, now, k) {
     var n = items.length;
     if (!n) return [];
     k = k || showcasePageSize(n);
     k = Math.min(k, n);
+    if (!isFixedNow(now)) return randomShowcase(items, k);
     var order = arrangeShowcase(items, k);
     var start = ((nyDayIndex(now) * k) % n + n) % n;
     var out = [];
@@ -181,7 +216,8 @@
     showcaseMeta: showcaseMeta,
     arrangeShowcase: arrangeShowcase,
     showcaseSlice: showcaseSlice,
-    itemTrades: itemTrades
+    itemTrades: itemTrades,
+    shuffle: shuffle
   };
   g.THPRotate = api;
   if (typeof module !== 'undefined') module.exports = api;
