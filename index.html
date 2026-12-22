@@ -101,6 +101,17 @@
   @media (min-width:640px){.thp6-title{font-size:1.9rem}.thp6-grid{grid-template-columns:1fr 1fr;gap:.65rem}.thp6-grid li{font-size:1.02rem;padding:.7rem .9rem}}
   @media (min-width:1024px){.thp6-grid{grid-template-columns:1fr 1fr 1fr}}
 </style>
+  <style>
+    #prosGrid[hidden], #sectionTitle[hidden], #findYourPro[hidden] { display: none !important; }
+    /* Homepage trim: 4 Featured Pros on phones, 6 (3x2) on tablet/desktop */
+    @media (max-width: 767px) { #featuredShowcase > :nth-child(n+5) { display: none !important; } }
+    #findTradeLinks a { display:inline-flex; align-items:center; justify-content:center; text-align:center; }
+    @media (max-width: 640px) {
+      #findTradeLinks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+      #findTradeLinks a { min-height:48px; font-size:15px; padding:6px 8px; line-height:1.2; }
+      #findYourPro h3 { font-size:25px; }
+    }
+  </style>
 </head>
 <body class="bg-white text-[#2B2E2A]" data-pwa-banner="on">
 
@@ -240,9 +251,76 @@
   <section id="featuredShowcaseSection" class="max-w-6xl mx-auto px-4 pt-10 pb-2" style="visibility:hidden">
     <h3 class="text-3xl font-bold mb-2 text-center text-[#0A524A]">Featured Pros</h3>
     <p class="text-center text-[#555555] text-base mb-8">A fresh group every visit. <a href="specials.html" class="text-[#0A524A] font-semibold underline whitespace-nowrap">🏷️ This Month&rsquo;s Specials</a></p>
-    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5" id="featuredShowcase"></div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="featuredShowcase"></div>
   </section>
   <noscript><style>#featuredShowcaseSection{visibility:visible!important}</style></noscript>
+
+  <!-- find-your-pro:start -->
+  <section id="findYourPro" class="max-w-6xl mx-auto px-4 pt-8 pb-4" aria-labelledby="findYourProTitle">
+    <div class="bg-white border border-[#C9BFA8] rounded-3xl shadow-sm px-4 sm:px-8 py-8 text-center">
+      <h3 id="findYourProTitle" class="text-3xl font-bold text-[#0A524A] mb-2">Find Your Pro by Trade</h3>
+      <p class="text-[#555555] text-base sm:text-lg mb-5">Search every vetted local pro, or tap your trade below to see its full list.</p>
+      <div class="max-w-xl mx-auto flex gap-2">
+        <input id="findSearchInput" type="search" autocomplete="off"
+          placeholder="Search by trade or company name (e.g. plumber, HVAC, roof)&hellip;" aria-label="Search by trade or company name"
+          class="flex-1 min-w-0 p-4 rounded-2xl bg-white text-[#2B2E2A] border border-[#C8B48A] text-lg placeholder-[#6B6B6B] focus:outline-none focus:ring-2 focus:ring-[#C8B48A]">
+        <button type="button" id="findSearchBtn"
+          class="shrink-0 bg-[#0A524A] hover:bg-[#063C36] text-white font-bold px-5 sm:px-8 rounded-2xl text-lg">Search</button>
+      </div>
+      <div class="flex items-center justify-center gap-4 mt-6 mb-4">
+        <h4 class="text-xl font-bold text-[#0A524A]">Browse All 43 Trades</h4>
+        <button type="button" id="showAllProsBtn" class="text-[#0A524A] font-semibold underline text-base">Show all pros</button>
+      </div>
+      <div class="flex flex-wrap justify-center gap-2" id="findTradeLinks">
+      <!-- trade-filters-copy:start -->
+<a href="ac-repair-hvac-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">AC Repair &amp; HVAC</a>
+      <a href="appliance-repair-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Appliance Repair</a>
+      <a href="blinds-shades-shutters-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Blinds, Shades &amp; Shutters</a>
+      <a href="cabinets-countertops-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Cabinets &amp; Countertops</a>
+      <a href="carpet-tile-grout-cleaning-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Carpet, Tile &amp; Grout Cleaning</a>
+      <a href="closet-garage-organization-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Closet &amp; Garage Organization</a>
+      <a href="dryer-vent-air-duct-cleaning-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Dryer Vent &amp; Air Duct Cleaning</a>
+      <a href="drywall-popcorn-ceiling-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Drywall &amp; Popcorn Ceiling Removal</a>
+      <a href="electricians-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Electrical</a>
+      <a href="fencing-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Fencing</a>
+      <a href="flooring-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Flooring</a>
+      <a href="garage-doors-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Garage Doors</a>
+      <a href="garage-floor-epoxy-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Garage Floor Coatings (Epoxy)</a>
+      <a href="generators-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Generator Installation</a>
+      <a href="glass-mirrors-shower-doors-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Glass, Mirrors &amp; Shower Doors</a>
+      <a href="golf-cart-repair-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Golf Cart Repair &amp; Service</a>
+      <a href="gutters-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Gutters</a>
+      <a href="handyman-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Handyman Services</a>
+      <a href="home-inspectors-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Home Inspection</a>
+      <a href="home-security-cameras-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Home Security &amp; Cameras</a>
+      <a href="house-cleaning-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">House Cleaning &amp; Maids</a>
+      <a href="insulation-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Insulation</a>
+      <a href="irrigation-sprinkler-repair-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Irrigation &amp; Sprinkler Repair</a>
+      <a href="junk-removal-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Junk Removal</a>
+      <a href="kitchen-bath-remodeling-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Kitchen &amp; Bath Remodeling</a>
+      <a href="lawn-care-landscaping-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Lawn &amp; Landscaping</a>
+      <a href="locksmiths-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Locksmith</a>
+      <a href="mobility-bath-safety-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Mobility &amp; Bath Safety</a>
+      <a href="movers-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Movers</a>
+      <a href="painters-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Painting</a>
+      <a href="pavers-concrete-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Pavers, Concrete &amp; Paver Sealing</a>
+      <a href="pest-control-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Pest Control</a>
+      <a href="plumbers-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Plumbing</a>
+      <a href="pool-service-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Pool Service &amp; Repair</a>
+      <a href="pressure-washing-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Pressure Washing &amp; Soft Washing</a>
+      <a href="roofers-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Roofing</a>
+      <a href="screen-enclosures-lanai-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Screen Enclosures &amp; Lanai</a>
+      <a href="solar-installation-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Solar Installation</a>
+      <a href="tech-help-tv-mounting-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Tech Help &amp; TV Mounting</a>
+      <a href="tree-service-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Tree Service</a>
+      <a href="water-treatment-softeners-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Water Treatment &amp; Softeners</a>
+      <a href="window-cleaning-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Window Cleaning</a>
+      <a href="window-tinting-the-villages-fl/" class="text-sm bg-white border border-[#C8B48A] text-[#0A524A] hover:bg-[#0A524A] hover:text-white px-4 py-2 rounded-full transition">Window Tinting</a>
+      <!-- trade-filters-copy:end -->
+      </div>
+    </div>
+  </section>
+  <!-- find-your-pro:end -->
 
   <div class="max-w-6xl mx-auto px-4 pt-8">
     <p id="resultsCount" class="text-[#555555] text-lg"></p>
@@ -3631,7 +3709,7 @@
       const sec = document.getElementById('featuredShowcaseSection');
       if (!grid || !sec || !window.THPRotate) return;
       const companies = featuredCompanies();
-      const slice = THPRotate.showcaseSlice(companies, now);
+      const slice = THPRotate.showcaseSlice(companies, now, 6);
       grid.innerHTML = '';
       slice.forEach(l => {
         const div = document.createElement('div');
@@ -3694,18 +3772,42 @@
     function allDirectoryListings(now) {
       return window.THPRotate ? THPRotate.rotateList(uniqueListings, now) : uniqueListings.slice();
     }
-    window.renderAllDirectory = function (now) { renderListings(allDirectoryListings(now)); };
+    window.renderAllDirectory = function (now) { setBrowseMode(false); renderListings(allDirectoryListings(now)); };
+
+    // Homepage trim: default load shows Featured Pros + "Find Your Pro by Trade"
+    // instead of every company. The static no-JS list stays in the HTML for crawlers.
+    function syncFindSearch(v) {
+      const f = document.getElementById('findSearchInput');
+      if (f && f.value !== v) f.value = v;
+    }
+    function setBrowseMode(on) {
+      const panel = document.getElementById('findYourPro');
+      const grid = document.getElementById('prosGrid');
+      const title = document.getElementById('sectionTitle');
+      const count = document.getElementById('resultsCount');
+      if (panel) panel.hidden = false;
+      if (grid) {
+        if (on) { grid.hidden = true; } else { grid.hidden = false; }
+      }
+      if (title) title.hidden = !!on;
+      if (on && count) count.textContent = '';
+      if (grid && !on) grid.style.visibility = 'visible';
+    }
+    function showBrowseHome() {
+      setBrowseMode(true);
+      setShowcaseVisible(true);
+    }
 
     function performSearch(term) {
       const userSearch = (term === undefined);   // true for Search button / Enter, false for chips and "Show All"
       if (userSearch) term = document.getElementById('searchInput').value;
       term = term.toLowerCase().trim();
       document.getElementById('searchInput').value = term;
+      syncFindSearch(document.getElementById('searchInput').value);
 
       if (!term) {
         updateSectionTitle("All Home Service Pros");
-        renderListings(allDirectoryListings());
-        setShowcaseVisible(true);
+        showBrowseHome();
         return;
       }
 
@@ -3722,6 +3824,7 @@
 
       if (userSearch) trackEvent('search', { search_term: term.slice(0, 100), results_count: filtered.length });
       updateSectionTitle(filtered.length > 0 ? `Results for "${term}"` : `No results for "${term}"`);
+      setBrowseMode(false);
       renderListings(filtered);
       setShowcaseVisible(false);
     }
@@ -3896,6 +3999,7 @@ const links = siteBtn + linkBtn(rv && rv.url, '⭐ Google Reviews', 'reviews');
       document.getElementById('searchInput').value = '';
       updateSectionTitle(cat);
       const filtered = uniqueListings.filter(l => (l.categories || [l.category]).includes(cat));
+      setBrowseMode(false);
       renderListings(window.THPRotate ? THPRotate.rotateList(filtered) : filtered, cat);
       setShowcaseVisible(false);
     }
@@ -3923,7 +4027,7 @@ const links = siteBtn + linkBtn(rv && rv.url, '⭐ Google Reviews', 'reviews');
       const pro = q.get('pro'), trade = q.get('trade');
       if (pro) {
         const hit = uniqueListings.filter(l => slugify(l.name) === pro.toLowerCase());
-        if (hit.length) { updateSectionTitle(hit[0].name); renderListings(hit); setShowcaseVisible(false); return true; }
+        if (hit.length) { updateSectionTitle(hit[0].name); setBrowseMode(false); renderListings(hit); setShowcaseVisible(false); return true; }
       }
       if (trade) {
         const cats = [...new Set(uniqueListings.flatMap(l => l.categories || [l.category]))];
@@ -3935,7 +4039,7 @@ const links = siteBtn + linkBtn(rv && rv.url, '⭐ Google Reviews', 'reviews');
     }
     loadReviews().then(() => {
       if (!applyDeepLink()) {
-        renderListings(allDirectoryListings());
+        showBrowseHome();
         revealShowcase();
       }
     });
@@ -3975,6 +4079,47 @@ const links = siteBtn + linkBtn(rv && rv.url, '⭐ Google Reviews', 'reviews');
         link_url: target.getAttribute('data-link-url') || target.getAttribute('href') || ''
       });
     }, true);
+
+    (function () {
+      const hero = document.getElementById('searchInput');
+      const find = document.getElementById('findSearchInput');
+      const btn = document.getElementById('findSearchBtn');
+      const all = document.getElementById('showAllProsBtn');
+      function liveFrom(el) {
+        const v = el.value;
+        if (hero !== el) hero.value = v;
+        if (find && find !== el) find.value = v;
+        const t = v.toLowerCase().trim();
+        if (!t) { showBrowseHome(); updateSectionTitle("All Home Service Pros"); return; }
+        const filtered = uniqueListings.filter(l => {
+          const searchable = [l.name, ...(l.categories || [l.category]), l.location || '', l.desc,
+            ...Object.values(l.descByCategory || {}), ...(l.keywords || [])].join(' ').toLowerCase();
+          return t.split(' ').every(word => searchable.includes(word));
+        });
+        updateSectionTitle(filtered.length > 0 ? `Results for "${t}"` : `No results for "${t}"`);
+        setBrowseMode(false);
+        renderListings(filtered);
+        setShowcaseVisible(false);
+      }
+      if (find) {
+        find.addEventListener('input', function () { liveFrom(find); });
+        find.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); liveFrom(find); } });
+      }
+      if (btn && find) btn.addEventListener('click', function () {
+        liveFrom(find);
+        if (find.value.trim()) trackEvent('search', { search_term: find.value.toLowerCase().trim().slice(0, 100) });
+      });
+      if (hero) hero.addEventListener('input', function () { liveFrom(hero); });
+      if (all) all.addEventListener('click', function () {
+        if (hero) hero.value = '';
+        if (find) find.value = '';
+        setBrowseMode(false);
+        updateSectionTitle("All Home Service Pros");
+        renderListings(allDirectoryListings());
+        setShowcaseVisible(true);
+        const t = document.getElementById('sectionTitle'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    })();
 
     document.getElementById('searchInput').addEventListener('keypress', function(e) {
       if (e.key === 'Enter') performSearch();
