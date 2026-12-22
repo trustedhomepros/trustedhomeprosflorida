@@ -145,8 +145,8 @@
         title.textContent = 'Ready for payment';
         sub.textContent = 'Your trades match your current listing';
         var payLinks = {
-          '1trade': ['https://buy.stripe.com/6oUcMX3283g1aro9B5awo03', 'Featured, 1 Trade: $129/mo'],
-          '2trades': ['https://buy.stripe.com/3cIaEP3285o96b84gLawo04', 'Featured, 2 Trades: $179/mo']
+          '1trade': ['https://buy.stripe.com/00w9ALgSY7wh43028Dawo09', 'Featured, 1 Trade: $129/mo'],
+          '2trades': ['https://buy.stripe.com/bJe00b46c7whczw14zawo0a', 'Featured, 2 Trades: $179/mo']
         };
         var plan = new URLSearchParams(location.search).get('plan');
         var keys = payLinks[plan] ? [plan] : ['1trade', '2trades'];
