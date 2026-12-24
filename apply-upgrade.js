@@ -13,6 +13,17 @@
     '3plus': 'https://buy.stripe.com/5kQ8wH6ekbMxczwaF9awo0b'
   };
   var THANKS = 'https://trustedhomeprosflorida.com/thanks.html';
+  var MARKET = ((document.body && document.body.getAttribute('data-market')) || (location.pathname.indexOf('/ocala/') === 0 ? 'ocala' : 'villages')).toLowerCase();
+  var IS_OCALA = MARKET === 'ocala';
+  var GET_LISTED_URL = IS_OCALA ? '/ocala/get-listed.html' : 'get-listed.html';
+  var LISTED_JSON_URL = IS_OCALA ? '/ocala/listed-trades.json' : 'listed-trades.json';
+  var FREE_THANKS = IS_OCALA ? THANKS + '?market=ocala' : THANKS;
+  var thanksStatusUrl = function(status, plan) {
+    var q = ['status=' + encodeURIComponent(status)];
+    if (IS_OCALA) q.push('market=ocala');
+    if (plan) q.push('plan=' + encodeURIComponent(plan));
+    return THANKS + '?' + q.join('&');
+  };
   var FALLBACK_TRADES = [
     "AC Repair & HVAC",
     "Plumbing",
@@ -63,6 +74,29 @@
   function digits(s) {
     return String(s || '').replace(/\D/g, '').slice(-10);
   }
+  function slugRef(s) {
+    return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+
+  function buildStripeUrl(plan, company, trades) {
+    var base = (THP_STRIPE_LINKS[plan] || '').trim();
+    if (!base) return '';
+    var nameEl = document.getElementById('business_name');
+    var ref = [
+      MARKET,
+      plan,
+      slugRef((company && company.name) || (nameEl && nameEl.value)),
+      slugRef((trades || []).join('_'))
+    ].filter(Boolean).join('_').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 200).replace(/[_-]+$/, '');
+    var url = base + (base.indexOf('?') === -1 ? '?' : '&') + 'client_reference_id=' + encodeURIComponent(ref);
+    var emailEl = document.getElementById('email');
+    var emailVal = emailEl ? String(emailEl.value || '').trim() : '';
+    if (emailEl && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+      url += '&prefilled_email=' + encodeURIComponent(emailVal);
+    }
+    return url;
+  }
+
   function normName(s) {
     return String(s || '').toLowerCase()
       .replace(/&/g, ' and ')
@@ -124,13 +158,13 @@
     if (!hint || !sel) return;
     var v = sel.value;
     if (v === '3plus') {
-      hint.innerHTML = 'The 3+ Trades plan is always subject to approval. We&rsquo;ll review your request before you pay. See <a href="get-listed.html" class="text-[#0A524A] underline">plan details</a>.';
+      hint.innerHTML = 'The 3+ Trades plan is always subject to approval. We&rsquo;ll review your request before you pay. See <a href="' + GET_LISTED_URL + '" class="text-[#0A524A] underline">plan details</a>.';
     } else if (v === '1trade' || v === '2trades') {
-      hint.innerHTML = 'Choose the trade' + (v === '2trades' ? 's' : '') + ' you want featured. If they match your current listing, you can continue to payment. See <a href="get-listed.html" class="text-[#0A524A] underline">plan details</a>.';
+      hint.innerHTML = 'Choose the trade' + (v === '2trades' ? 's' : '') + ' you want featured. If they match your current listing, you can continue to payment. See <a href="' + GET_LISTED_URL + '" class="text-[#0A524A] underline">plan details</a>.';
     } else if (v === 'free') {
-      hint.innerHTML = 'Free listings are reviewed against our Listing Standards. Submitting this form does not charge you. See <a href="get-listed.html" class="text-[#0A524A] underline">plan details</a>.';
+      hint.innerHTML = 'Free listings are reviewed against our Listing Standards. Submitting this form does not charge you. See <a href="' + GET_LISTED_URL + '" class="text-[#0A524A] underline">plan details</a>.';
     } else {
-      hint.innerHTML = 'Paid plans are monthly subscriptions, cancel anytime. You&rsquo;ll choose your trades below. See <a href="get-listed.html" class="text-[#0A524A] underline">plan details</a>.';
+      hint.innerHTML = 'Paid plans are monthly subscriptions, cancel anytime. You&rsquo;ll choose your trades below. See <a href="' + GET_LISTED_URL + '" class="text-[#0A524A] underline">plan details</a>.';
     }
   }
 
@@ -171,7 +205,7 @@
       reviewBtn.disabled = true;
       path.value = '';
       result.value = 'incomplete';
-      next.value = THANKS;
+      next.value = FREE_THANKS;
       return { mode: 'incomplete' };
     }
     if (trades.length < needs.min || trades.length > needs.max) {
@@ -179,21 +213,21 @@
       reviewBtn.disabled = true;
       path.value = '';
       result.value = 'wrong_count';
-      next.value = THANKS;
+      next.value = FREE_THANKS;
       return { mode: 'incomplete' };
     }
     if (!needs.paid) {
       setBox('review', 'Your free listing request will be reviewed. Submitting this form does not charge you.');
       path.value = 'review';
       result.value = 'free';
-      next.value = THANKS;
+      next.value = FREE_THANKS;
       return { mode: 'review' };
     }
     if (needs.alwaysReview) {
       setBox('review', 'The 3+ Trades plan is subject to approval. Submit this form and we will review your request before any payment is taken.');
       path.value = 'review';
       result.value = 'always_review_3plus';
-      next.value = THANKS + '?status=review';
+      next.value = thanksStatusUrl('review');
       return { mode: 'review' };
     }
     if (match.kind === 'conflict' || !found) {
@@ -202,7 +236,7 @@
         : 'We found more than one listing that could match this name or phone. Submit this form and we will review your request before any payment is taken.');
       path.value = 'review';
       result.value = match.kind === 'conflict' ? 'conflict' : 'not_found';
-      next.value = THANKS + '?status=review';
+      next.value = thanksStatusUrl('review');
       return { mode: 'review' };
     }
     var listed = found.trades;
@@ -211,13 +245,13 @@
       setBox('review', 'You selected a trade we do not have you listed under yet (' + extra.join(', ') + '). Submit this form and we will review your request before any payment is taken.');
       path.value = 'review';
       result.value = 'new_trade';
-      next.value = THANKS + '?status=review';
+      next.value = thanksStatusUrl('review');
       return { mode: 'review' };
     }
     setBox('pay', 'These trades match your current listing (' + listed.join(', ') + '). You can continue to payment.');
     path.value = 'payment_ready';
     result.value = 'listed_match';
-    next.value = THANKS + '?status=pay';
+    next.value = thanksStatusUrl('pay', planEl.value);
     payBtn.hidden = false;
     if (document.getElementById('checkoutNote')) document.getElementById('checkoutNote').hidden = false;
     reviewBtn.hidden = true;
@@ -229,7 +263,7 @@
     if (!form.checkValidity()) { form.reportValidity(); return; }
     var ev = evaluate();
     if (ev.mode !== 'pay') return;
-    var url = (THP_STRIPE_LINKS[ev.plan] || '').trim();
+    var url = buildStripeUrl(ev.plan, ev.company, ev.trades);
     if (url) {
       window.location.href = url;
       return;
@@ -286,7 +320,7 @@
         onPay();
       }
     });
-    fetch('listed-trades.json', { cache: 'no-store' })
+    fetch(LISTED_JSON_URL, { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('missing')); })
       .then(function (j) {
         if (j && j.trades && j.trades.length) data.trades = j.trades;
@@ -300,7 +334,7 @@
       });
   }
 
-  window.THPApply = { findCompany: findCompany, evaluate: evaluate, digits: digits, normName: normName };
+  window.THPApply = { findCompany: findCompany, evaluate: evaluate, digits: digits, normName: normName, slugRef: slugRef, buildStripeUrl: buildStripeUrl, market: MARKET };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

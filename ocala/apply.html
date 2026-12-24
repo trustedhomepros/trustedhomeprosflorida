@@ -25,9 +25,41 @@
     @media (max-width:767px){.thp-specials-btn{padding:.48rem .85rem;font-size:.88rem}}
     .hamburger-menu { display: none; position: fixed; inset: 0; background: #0A524A; z-index: 100; padding: 2rem; flex-direction: column; justify-content: center; align-items: center; gap: 1.5rem; overflow-y: auto; }
     .hamburger-menu.open { display: flex; }
+    .legal h2 { color:#0A524A; font-weight:700; font-size:1.5rem; margin:2.25rem 0 .75rem; line-height:1.25; }
+    .legal h3 { color:#0A524A; font-weight:700; font-size:1.15rem; margin:1.25rem 0 .5rem; }
+    .legal p { margin:0 0 1rem; line-height:1.7; }
+    .legal ul { list-style:disc; padding-left:1.5rem; margin:0 0 1rem; }
+    .legal ol { list-style:decimal; padding-left:1.5rem; margin:0 0 1rem; }
+    .legal li { margin-bottom:.5rem; line-height:1.65; }
+    .legal a { color:#0A524A; text-decoration:underline; font-weight:600; }
+    .legal .callout { background:#F8F5EE; border:2px solid #0A524A; border-radius:1rem; padding:1.25rem 1.5rem; margin:1.5rem 0; }
+    .legal .callout h2 { margin-top:0; }
+    .legal .callout p:last-child, .legal .mb-0 { margin-bottom:0; }
+    .legal .caps { text-transform:uppercase; font-size:.95rem; }
+    .toc a { font-weight:500; }
+    form input[type=text], form input[type=email], form input[type=tel], form input[type=url], form input[type=number], form select, form textarea {
+      width:100%; border:1px solid #C9BFA8; border-radius:.75rem; padding:.75rem 1rem; font-size:1rem; background:#fff; color:#333;
+    }
+    form input:focus, form select:focus, form textarea:focus { outline:3px solid #0A524A33; border-color:#0A524A; }
+    label.fl { display:block; font-weight:600; color:#0A524A; margin-bottom:.35rem; }
+    .trade-grid {
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+      gap:.45rem .85rem; max-height:18rem; overflow:auto;
+      border:1px solid #C9BFA8; border-radius:.75rem; padding:.75rem 1rem; background:#fff;
+    }
+    .trade-grid label { display:flex; align-items:flex-start; gap:.5rem; font-weight:500; color:#2B2E2A; cursor:pointer; font-size:.95rem; line-height:1.35; }
+    .trade-grid input[type=checkbox] { width:1.1rem; height:1.1rem; min-width:1.1rem; margin-top:.15rem; accent-color:#0A524A; }
+    #tradeCheck.pay { background:#E8F3F1; border:2px solid #0A524A; }
+    #tradeCheck.review { background:#F8F5EE; border:2px solid #0A524A; }
+    #tradeCheck.warn { background:#F8F5EE; border:2px solid #C9BFA8; }
+    #payContinue {
+      background-color:#0A524A;color:white;padding:16px 24px;font-size:18px;font-weight:bold;
+      border:none;border-radius:14px;cursor:pointer;width:100%;display:block;text-align:center;
+    }
+    #payContinue[hidden], #reviewSubmit[hidden] { display:none !important; }
 </style>
 </head>
-<body class="bg-[#F8F5EE] text-[#2B2E2A]">
+<body class="bg-white text-[#2B2E2A]" data-market="ocala">
   <div class="hamburger-menu" id="mobileMenu">
     <button onclick="toggleMenu()" class="absolute top-6 right-6 text-white text-4xl" aria-label="Close menu">&times;</button>
     <a href="/ocala/" onclick="toggleMenu()" class="text-3xl font-bold text-white">🏠 Ocala Home</a>
@@ -55,102 +87,140 @@
       </div>
     </div>
   </nav>
-  <main class="max-w-2xl mx-auto px-4 py-12">
-    <div class="bg-white border border-[#E4DCC8] rounded-3xl shadow-md p-6 sm:p-8">
-      <p class="text-sm font-semibold text-[#0A524A] mb-2"><a href="/ocala/" class="underline">Ocala Home</a> &rsaquo; Apply</p>
-      <h1 class="text-3xl font-extrabold text-[#0A524A]">Apply for Ocala Directory Listing</h1>
-      <p class="text-[#555555] mt-2">Submit your business details for our Ocala and Marion County directory. Every applicant is screened against our 6-Point Vetting System before going live.</p>
-      <form action="https://formsubmit.co/info@trustedhomeprosflorida.com" method="POST" class="mt-6 space-y-4">
-        <input type="hidden" name="_subject" value="Ocala Directory Application">
-        <input type="hidden" name="_next" value="https://trustedhomeprosflorida.com/thanks.html?status=review">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="market" value="Ocala, FL">
-        <div>
-          <label for="planSelect" class="block font-bold text-[#0A524A] mb-1">Plan</label>
-          <select id="planSelect" name="plan" required class="w-full p-3 rounded-xl border border-[#C9BFA8] bg-white">
-            <option value="free">Free Vetted Listing ($0/mo)</option>
-            <option value="1trade">Featured Pro — 1 Trade ($129/mo)</option>
-            <option value="2trades">Featured Pro — 2 Trades ($179/mo)</option>
-            <option value="3plus">Featured Pro — 3+ Trades ($199/mo)</option>
-          </select>
-        </div>
-        <div>
-          <label for="bizName" class="block font-bold text-[#0A524A] mb-1">Business Name</label>
-          <input id="bizName" name="business_name" type="text" required class="w-full p-3 rounded-xl border border-[#C9BFA8]">
-        </div>
-        <div>
-          <label for="tradeSelect" class="block font-bold text-[#0A524A] mb-1">Primary Trade</label>
-          <select id="tradeSelect" name="primary_trade" required class="w-full p-3 rounded-xl border border-[#C9BFA8] bg-white">
-            <option value="">Select a trade...</option>
-            <option value="AC Repair &amp; HVAC">AC Repair &amp; HVAC</option>
-            <option value="Appliance Repair">Appliance Repair</option>
-            <option value="Blinds, Shades &amp; Shutters">Blinds, Shades &amp; Shutters</option>
-            <option value="Cabinets &amp; Countertops">Cabinets &amp; Countertops</option>
-            <option value="Carpet, Tile &amp; Grout Cleaning">Carpet, Tile &amp; Grout Cleaning</option>
-            <option value="Dryer Vent &amp; Air Duct Cleaning">Dryer Vent &amp; Air Duct Cleaning</option>
-            <option value="Drywall &amp; Popcorn Ceiling Removal">Drywall &amp; Popcorn Ceiling Removal</option>
-            <option value="Electrical">Electrical</option>
-            <option value="Fencing">Fencing</option>
-            <option value="Flooring">Flooring</option>
-            <option value="Garage Doors">Garage Doors</option>
-            <option value="Garage Floor Coatings (Epoxy)">Garage Floor Coatings (Epoxy)</option>
-            <option value="Generator Installation">Generator Installation</option>
-            <option value="Glass, Mirrors &amp; Shower Doors">Glass, Mirrors &amp; Shower Doors</option>
-            <option value="Golf Cart Repair &amp; Service">Golf Cart Repair &amp; Service</option>
-            <option value="Gutters">Gutters</option>
-            <option value="Handyman Services">Handyman Services</option>
-            <option value="Home Inspection">Home Inspection</option>
-            <option value="Home Security &amp; Cameras">Home Security &amp; Cameras</option>
-            <option value="House Cleaning &amp; Maids">House Cleaning &amp; Maids</option>
-            <option value="Insulation">Insulation</option>
-            <option value="Irrigation &amp; Sprinkler Repair">Irrigation &amp; Sprinkler Repair</option>
-            <option value="Junk Removal">Junk Removal</option>
-            <option value="Kitchen &amp; Bath Remodeling">Kitchen &amp; Bath Remodeling</option>
-            <option value="Lawn &amp; Landscaping">Lawn &amp; Landscaping</option>
-            <option value="Locksmith">Locksmith</option>
-            <option value="Mobility &amp; Bath Safety">Mobility &amp; Bath Safety</option>
-            <option value="Movers">Movers</option>
-            <option value="Painting">Painting</option>
-            <option value="Pavers, Concrete &amp; Paver Sealing">Pavers, Concrete &amp; Paver Sealing</option>
-            <option value="Pest Control">Pest Control</option>
-            <option value="Plumbing">Plumbing</option>
-            <option value="Pool Builders">Pool Builders</option>
-            <option value="Pool Service &amp; Repair">Pool Service &amp; Repair</option>
-            <option value="Pressure Washing &amp; Soft Washing">Pressure Washing &amp; Soft Washing</option>
-            <option value="Roofing">Roofing</option>
-            <option value="Screen Enclosures &amp; Lanai">Screen Enclosures &amp; Lanai</option>
-            <option value="Septic Services">Septic Services</option>
-            <option value="Solar Installation">Solar Installation</option>
-            <option value="Tech Help &amp; TV Mounting">Tech Help &amp; TV Mounting</option>
-            <option value="Tree Service">Tree Service</option>
-            <option value="Water Treatment &amp; Softeners">Water Treatment &amp; Softeners</option>
-            <option value="Well &amp; Pump Service">Well &amp; Pump Service</option>
-            <option value="Window Cleaning">Window Cleaning</option>
-            <option value="Window Tinting">Window Tinting</option>
-          </select>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="bizPhone" class="block font-bold text-[#0A524A] mb-1">Business Phone</label>
-            <input id="bizPhone" name="phone" type="tel" required class="w-full p-3 rounded-xl border border-[#C9BFA8]">
-          </div>
-          <div>
-            <label for="bizEmail" class="block font-bold text-[#0A524A] mb-1">Email</label>
-            <input id="bizEmail" name="email" type="email" required class="w-full p-3 rounded-xl border border-[#C9BFA8]">
-          </div>
-        </div>
-        <div>
-          <label for="bizWeb" class="block font-bold text-[#0A524A] mb-1">Website (optional)</label>
-          <input id="bizWeb" name="website" type="url" placeholder="https://..." class="w-full p-3 rounded-xl border border-[#C9BFA8]">
-        </div>
-        <div>
-          <label for="bizLicense" class="block font-bold text-[#0A524A] mb-1">Florida License Number (if applicable)</label>
-          <input id="bizLicense" name="license" type="text" class="w-full p-3 rounded-xl border border-[#C9BFA8]">
-        </div>
-        <button type="submit" class="w-full bg-[#0A524A] hover:bg-[#063C36] text-white font-bold py-3.5 rounded-2xl text-lg">Submit Ocala Application</button>
-      </form>
+
+  <section class="thp-banner text-center py-14 sm:py-20">
+    <picture>
+      <source type="image/webp" srcset="/images/ocala/ocala-banner-pool-lanai-960.webp 960w, /images/ocala/ocala-banner-pool-lanai-1280.webp 1280w" sizes="100vw">
+      <img src="/images/ocala/ocala-banner-pool-lanai-1280.jpg" srcset="/images/ocala/ocala-banner-pool-lanai-960.jpg 960w, /images/ocala/ocala-banner-pool-lanai-1280.jpg 1280w" sizes="100vw" alt="Bright Florida pool and lanai in Ocala" width="1280" height="720" loading="eager" decoding="async">
+    </picture>
+    <div class="thp-banner-veil"></div>
+    <div class="max-w-3xl mx-auto px-4">
+      <p class="text-sm font-bold uppercase tracking-widest text-[#0A524A] mb-2">Ocala and surrounding areas</p>
+      <h1 class="text-4xl md:text-5xl font-bold mb-3 text-[#0A524A]">Apply to be Listed</h1>
+      <p class="text-lg text-[#2B2E2A]">Free and paid listings are reviewed against our Listing Standards before approval</p>
     </div>
+  </section>
+
+  <main class="max-w-3xl mx-auto px-4 py-10">
+    <div class="bg-[#F8F5EE] rounded-2xl p-5 mb-8 text-[#2B2E2A]">
+      <p class="mb-2"><strong class="text-[#0A524A]">Before you apply:</strong> please read our <a href="/our-standards.html" class="text-[#0A524A] underline font-semibold">Listing Standards</a>. In short: every business is checked with our 6-Point Vetting System: Florida business registration, state license checks for licensed trades, BBB standing and complaints, local service area and phone, customer review track record, and ongoing re-checks. Newer or smaller local businesses with only a few reviews can still qualify if they meet the other standards.</p>
+      <p class="mb-0">Submitting this form does not charge you or create a subscription. Choose the trades you want featured. If they match the trades you&rsquo;re already listed under, you can continue to payment. If you pick a trade we don&rsquo;t have you listed in yet, or you&rsquo;re applying for the 3+ Trades plan, we&rsquo;ll review your request before any payment is taken. Approval is at our sole discretion.</p>
+    </div>
+
+    <form action="https://formsubmit.co/info@trustedhomeprosflorida.com" method="POST" class="space-y-5" id="applyForm">
+      <!-- FormSubmit configuration -->
+      <input type="hidden" name="_subject" value="New Trusted Home Pros Ocala listing application">
+      <input type="hidden" name="market" value="Ocala, FL">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://trustedhomeprosflorida.com/thanks.html?market=ocala">
+      <input type="hidden" name="terms_version" value="Terms and Privacy effective 2026-11-28">
+      <input type="hidden" name="trade_check_result" id="trade_check_result" value="">
+      <input type="hidden" name="matched_listing" id="matched_listing" value="">
+      <input type="hidden" name="request_path" id="request_path" value="">
+      <!-- Honeypot: real visitors never see this; bots fill it and FormSubmit discards the submission -->
+      <input type="text" name="_honeypot" style="display:none" tabindex="-1" autocomplete="off">
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div>
+          <label class="fl" for="business_name">Business name <span class="text-red-700">*</span></label>
+          <input type="text" id="business_name" name="business_name" required placeholder="Exact registered or trade name" list="business_names" autocomplete="organization">
+          <datalist id="business_names"></datalist>
+          <p class="text-sm text-[#555555] mt-1">Enter the name or phone on your Trusted Home Pros listing so we can check the trades you&rsquo;re already listed under.</p>
+          
+        </div>
+        <div>
+          <label class="fl" for="contact_name">Contact name <span class="text-red-700">*</span></label>
+          <input type="text" id="contact_name" name="contact_name" required placeholder="Person we should contact">
+          
+        </div>
+        <div>
+          <label class="fl" for="email">Business email <span class="text-red-700">*</span></label>
+          <input type="email" id="email" name="email" required placeholder="you@yourbusiness.com">
+          
+        </div>
+        <div>
+          <label class="fl" for="business_phone">Business phone <span class="text-red-700">*</span></label>
+          <input type="tel" id="business_phone" name="business_phone" required placeholder="(352) 555-0123">
+          
+        </div>
+        <div>
+          <label class="fl" for="service_area">Service area <span class="text-red-700">*</span></label>
+          <input type="text" id="service_area" name="service_area" required placeholder="e.g. Ocala, Belleview, Dunnellon">
+          
+        </div>
+        <div>
+          <label class="fl" for="website">Website <span class="text-[#777] font-normal">(optional)</span></label>
+          <input type="url" id="website" name="website" placeholder="https://">
+          
+        </div>
+        <div>
+          <label class="fl" for="google_business_profile">Google Business Profile link <span class="text-red-700">*</span></label>
+          <input type="url" id="google_business_profile" name="google_business_profile" required placeholder="https://g.page/... or Google Maps link">
+          <p class="text-sm text-[#555555] mt-1">Link to your Google reviews page so we can confirm your rating.</p>
+        </div>
+        <div>
+          <label class="fl" for="fl_license">Florida license # <span class="text-red-700">*</span></label>
+          <input type="text" id="fl_license" name="fl_license" required placeholder="e.g. CGC1234567">
+          <p class="text-sm text-[#555555] mt-1">If your trade does not require a Florida license, enter &ldquo;N/A&rdquo; and tell us why in the notes.</p>
+        </div>
+        <div>
+          <label class="fl" for="sunbiz_name">Sunbiz registered name <span class="text-red-700">*</span></label>
+          <input type="text" id="sunbiz_name" name="sunbiz_name" required placeholder="Name exactly as registered with Sunbiz">
+          
+        </div>
+        <div>
+          <label class="fl" for="years_in_business">Years in business <span class="text-red-700">*</span></label>
+          <input type="number" id="years_in_business" name="years_in_business" required placeholder="e.g. 8">
+          
+        </div>
+      </div>
+
+        <div>
+          <label class="fl" for="notes">Notes <span class="text-[#777] font-normal">(optional)</span></label>
+          <textarea id="notes" name="notes" rows="4" placeholder="Anything else we should know?"></textarea>
+        </div>
+
+
+        <div>
+          <label class="fl" for="desired_plan">Desired plan <span class="text-red-700">*</span></label>
+          <select id="desired_plan" name="desired_plan" required>
+            <option value="">Select a plan&hellip;</option>
+            <option value="free">Free Listing ($0)</option>
+            <option value="1trade">Featured: 1 Trade ($129/month)</option>
+            <option value="2trades">Featured: 2 Trades ($179/month)</option>
+            <option value="3plus">Featured: 3+ Trades ($199/month)</option>
+          </select>
+          <p class="text-sm text-[#555555] mt-1" id="planHint">Paid plans are monthly subscriptions, cancel anytime. You&rsquo;ll choose your trades below. See <a href="/ocala/get-listed.html" class="text-[#0A524A] underline">plan details</a>.</p>
+        </div>
+
+        <div>
+          <span class="fl" id="trades-label">Trade(s) you want featured <span class="text-red-700">*</span></span>
+          <input type="hidden" id="trades" name="trades" value="">
+          <div class="trade-grid" id="tradeGrid" role="group" aria-labelledby="trades-label"></div>
+          <p class="text-sm text-[#555555] mt-1">Select every trade you want featured. The number of trades must match the plan you chose. We only list a company under trades its business name makes clear, so homeowners aren&rsquo;t confused.</p>
+          <div id="tradeCheck" class="rounded-2xl p-4 text-[#2B2E2A] mt-3" hidden role="status"></div>
+        </div>
+
+        <div class="bg-[#F8F5EE] border-2 border-[#0A524A] rounded-2xl p-5">
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" id="agree" name="agreed_to_terms" value="Yes - agreed to Terms, Privacy Policy and Listing Standards" required
+                   style="width:1.5rem;height:1.5rem;min-width:1.5rem;margin-top:.15rem;accent-color:#0A524A">
+            <span class="text-[#2B2E2A]"><strong>I agree</strong> to the <a href="/terms.html" target="_blank" class="text-[#0A524A] underline font-semibold">Terms &amp; Conditions</a> (including the binding arbitration and class-action waiver), the <a href="/privacy.html" target="_blank" class="text-[#0A524A] underline font-semibold">Privacy Policy</a>, and the <a href="/our-standards.html" target="_blank" class="text-[#0A524A] underline font-semibold">Listing Standards</a>, and I confirm the information above is accurate and that I am authorized to apply for this business. <span class="text-red-700">*</span></span>
+          </label>
+        </div>
+
+        <button type="submit" id="reviewSubmit"
+          style="background-color:#0A524A;color:white;padding:16px 24px;font-size:18px;font-weight:bold;border:none;border-radius:14px;cursor:pointer;width:100%;">
+          Submit Application
+        </button>
+        <button type="button" id="payContinue" hidden>
+          Continue to payment
+        </button>
+        <p class="text-sm text-[#555555] text-center mt-2" id="checkoutNote" hidden>Paid plans are billed monthly and renew automatically until you cancel.</p>
+        <p class="text-sm text-[#555555] text-center">Fields marked <span class="text-red-700">*</span> are required. Questions? <a href="mailto:info@trustedhomeprosflorida.com" class="text-[#0A524A] underline">info@trustedhomeprosflorida.com</a></p>
+    </form>
   </main>
+
 <footer class="text-center text-white bg-[#0A524A] pt-10 pb-[max(4rem,calc(2.5rem+env(safe-area-inset-bottom)))] text-base px-4">
     <div class="max-w-5xl mx-auto mb-6">
       <p class="text-white font-bold mb-3">Browse trades in Ocala and surrounding areas</p>
@@ -226,11 +296,11 @@
     &copy; 2026 Trusted Home Pros &bull; Florida<br>
     <span class="block max-w-3xl mx-auto mt-2 text-sm leading-relaxed text-[#F3EEE3]">Trusted Home Pros is an independent directory serving Ocala, The Villages, and surrounding Florida communities. Listing a business does not constitute an endorsement.</span>
   </footer>
+
   <script>
     function toggleMenu(){ document.getElementById('mobileMenu').classList.toggle('open'); }
-    const pl = new URLSearchParams(location.search).get('plan');
-    if (pl) { const s = document.getElementById('planSelect'); if ([...s.options].some(o=>o.value===pl)) s.value = pl; }
   </script>
+  <script src="/apply-upgrade.js"></script>
   <script src="/thp-city-switcher.js" defer></script>
 </body>
 </html>
