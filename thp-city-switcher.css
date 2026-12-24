@@ -1,0 +1,33 @@
+/* Trusted Home Pros — City Switcher (The Villages / Ocala) */
+.thp-loc-wrap{position:relative;display:inline-flex;align-items:center}
+.thp-loc-pill{display:inline-flex;align-items:center;gap:.45rem;border-radius:9999px;border:2px solid #D4A017;background:#063C36;color:#FFFFFF;font-family:inherit;font-weight:800;font-size:.95rem;line-height:1.2;padding:.55rem 1rem .55rem .9rem;cursor:pointer;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.18),0 4px 12px rgba(0,0,0,.22);transition:border-color .15s,background .15s}
+.thp-loc-pill:hover,.thp-loc-pill[aria-expanded="true"]{background:#063C36;border-color:#F2BE2E}
+.thp-loc-pill .thp-loc-pin{width:1.05em;height:1.05em;color:#F2BE2E;flex:none}
+.thp-loc-pill .thp-loc-chev{width:1em;height:1em;color:#E8B62C;transition:transform .15s;flex:none;stroke-width:3}
+.thp-loc-pill[aria-expanded="true"] .thp-loc-chev{transform:rotate(180deg)}
+.thp-loc-pop{position:absolute;top:calc(100% + 10px);left:0;width:340px;max-width:calc(100vw - 24px);background:#FFFFFF;border:1px solid #C9BFA8;border-radius:18px;box-shadow:0 18px 40px -10px rgba(6,60,54,.35),0 2px 6px rgba(0,0,0,.08);padding:8px;display:none;z-index:80;text-align:left}
+.thp-loc-pop.open{display:block}
+.thp-loc-pop:before{content:"";position:absolute;top:-7px;left:28px;width:12px;height:12px;background:#FFFFFF;border-left:1px solid #C9BFA8;border-top:1px solid #C9BFA8;transform:rotate(45deg)}
+.thp-loc-hd{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7A7262;padding:8px 12px 6px}
+.thp-loc-opt{text-decoration:none;display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;border-radius:12px;padding:11px 12px;cursor:pointer;text-align:left;font:inherit;color:#2B2E2A}
+.thp-loc-opt:hover{background:#F8F5EE}
+.thp-loc-opt.active{background:#F3EEE3}
+.thp-loc-opt .thp-loc-ic{width:34px;height:34px;border-radius:50%;background:#FFFFFF;border:1px solid #C8B48A;display:flex;align-items:center;justify-content:center;flex:none;color:#0A524A}
+.thp-loc-opt .thp-loc-ic svg{width:17px;height:17px}
+.thp-loc-opt .thp-loc-tx{flex:1;min-width:0}
+.thp-loc-opt .thp-loc-nm{display:block;font-weight:700;font-size:16px;color:#0A524A;line-height:1.2}
+.thp-loc-opt .thp-loc-sb{display:block;font-size:13px;color:#555555;margin-top:2px;line-height:1.3}
+.thp-loc-opt .thp-loc-ck{width:22px;height:22px;border-radius:50%;background:#0A524A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none;visibility:hidden}
+.thp-loc-opt.active .thp-loc-ck{visibility:visible}
+.thp-loc-ft{border-top:1px solid #E4DCC8;margin-top:6px;padding:8px 12px 5px;font-size:12px;color:#7A7262;font-style:italic}
+.thp-city-hint{background:#F3EEE3;border-bottom:1px solid #C9BFA8;color:#063C36;text-align:center;font-size:14px;padding:8px 14px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.thp-city-hint a{color:#0A524A;font-weight:700;text-decoration:underline}
+.thp-city-hint button{background:transparent;border:0;color:#555555;font-size:18px;line-height:1;cursor:pointer;padding:2px 6px}
+@media (max-width:767px){
+  .thp-loc-pill{padding:.48rem .85rem .48rem .78rem;font-size:.88rem}
+  .thp-loc-pop{left:0;right:auto;width:300px}
+}
+
+@media (max-width:767px){
+  nav .thp-specials-btn{position:static !important;margin-left:0 !important}
+}

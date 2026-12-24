@@ -1,0 +1,2670 @@
+{
+  "market": "Ocala, FL",
+  "trades": [
+    "AC Repair & HVAC",
+    "Appliance Repair",
+    "Blinds, Shades & Shutters",
+    "Cabinets & Countertops",
+    "Carpet, Tile & Grout Cleaning",
+    "Dryer Vent & Air Duct Cleaning",
+    "Drywall & Popcorn Ceiling Removal",
+    "Electrical",
+    "Fencing",
+    "Flooring",
+    "Garage Doors",
+    "Garage Floor Coatings (Epoxy)",
+    "Generator Installation",
+    "Glass, Mirrors & Shower Doors",
+    "Golf Cart Repair & Service",
+    "Gutters",
+    "Handyman Services",
+    "Home Inspection",
+    "Home Security & Cameras",
+    "House Cleaning & Maids",
+    "Insulation",
+    "Irrigation & Sprinkler Repair",
+    "Junk Removal",
+    "Kitchen & Bath Remodeling",
+    "Lawn & Landscaping",
+    "Locksmith",
+    "Mobility & Bath Safety",
+    "Movers",
+    "Painting",
+    "Pavers, Concrete & Paver Sealing",
+    "Pest Control",
+    "Plumbing",
+    "Pool Builders",
+    "Pool Service & Repair",
+    "Pressure Washing & Soft Washing",
+    "Roofing",
+    "Screen Enclosures & Lanai",
+    "Septic Services",
+    "Solar Installation",
+    "Tech Help & TV Mounting",
+    "Tree Service",
+    "Water Treatment & Softeners",
+    "Well & Pump Service",
+    "Window Cleaning",
+    "Window Tinting"
+  ],
+  "companies": [
+    {
+      "name": "352 Movers LLC",
+      "phone": "(352) 575-7448",
+      "trades": [
+        "Movers"
+      ]
+    },
+    {
+      "name": "3rd Eye Surveillence",
+      "phone": "(352) 207-2603",
+      "trades": [
+        "Home Security & Cameras"
+      ]
+    },
+    {
+      "name": "A + Screens LLC",
+      "phone": "(352) 484-7926",
+      "trades": [
+        "Screen Enclosures & Lanai"
+      ]
+    },
+    {
+      "name": "A Accredited Restorations",
+      "phone": "(352) 598-6007",
+      "trades": [
+        "Garage Floor Coatings (Epoxy)"
+      ]
+    },
+    {
+      "name": "A-1 Handyman Services, LLC.",
+      "phone": "(352) 812-6181",
+      "trades": [
+        "Handyman Services"
+      ]
+    },
+    {
+      "name": "AA Lock Doc & Security",
+      "phone": "(352) 867-1965",
+      "trades": [
+        "Locksmith"
+      ]
+    },
+    {
+      "name": "AAA Computer Repair",
+      "phone": "(352) 640-3222",
+      "trades": [
+        "Tech Help & TV Mounting"
+      ]
+    },
+    {
+      "name": "Above & Beyond Seamless Gutters",
+      "phone": "(352) 208-8949",
+      "trades": [
+        "Gutters"
+      ]
+    },
+    {
+      "name": "Above All Standards",
+      "phone": "(352) 792-9052",
+      "trades": [
+        "Window Cleaning"
+      ]
+    },
+    {
+      "name": "ABS Heating & Air",
+      "phone": "(352) 566-1448",
+      "trades": [
+        "AC Repair & HVAC"
+      ]
+    },
+    {
+      "name": "Absolutely Good Water",
+      "phone": "(352) 396-7707",
+      "trades": [
+        "Water Treatment & Softeners"
+      ]
+    },
+    {
+      "name": "aCquatica Pool Service",
+      "phone": "(352) 667-5288",
+      "trades": [
+        "Pool Service & Repair"
+      ]
+    },
+    {
+      "name": "Adams Water Conditioning",
+      "phone": "(352) 369-3416",
+      "trades": [
+        "Water Treatment & Softeners"
+      ]
+    },
+    {
+      "name": "Advance Coatings Inc.",
+      "phone": "(352) 255-0145",
+      "trades": [
+        "Garage Floor Coatings (Epoxy)"
+      ]
+    },
+    {
+      "name": "Advanced Electric & Air llc",
+      "phone": "(352) 414-7599",
+      "trades": [
+        "AC Repair & HVAC"
+      ]
+    },
+    {
+      "name": "Advanced garage doors and gate operators llc",
+      "phone": "(352) 877-5322",
+      "trades": [
+        "Garage Doors"
+      ]
+    },
+    {
+      "name": "Advanced Satellite & Antenna Service Inc.",
+      "phone": "(352) 694-7977",
+      "trades": [
+        "Tech Help & TV Mounting"
+      ]
+    },
+    {
+      "name": "AF Aluminum - Seamless Gutters",
+      "phone": "(407) 844-9772",
+      "trades": [
+        "Gutters"
+      ]
+    },
+    {
+      "name": "Affordable Aluminum Specialist Inc",
+      "phone": "(352) 427-7654",
+      "trades": [
+        "Screen Enclosures & Lanai"
+      ]
+    },
+    {
+      "name": "Affordable Glass Mirror and Screen",
+      "phone": "(352) 629-5665",
+      "trades": [
+        "Glass, Mirrors & Shower Doors"
+      ]
+    },
+    {
+      "name": "Ahead of the Grass",
+      "phone": "(352) 638-0271",
+      "trades": [
+        "Irrigation & Sprinkler Repair"
+      ]
+    },
+    {
+      "name": "Air Fresh Dryer Vent And Duct Cleaning",
+      "phone": "(352) 237-3298",
+      "trades": [
+        "Dryer Vent & Air Duct Cleaning"
+      ]
+    },
+    {
+      "name": "Airborne Tree Service",
+      "phone": "(352) 820-5128",
+      "trades": [
+        "Tree Service"
+      ]
+    },
+    {
+      "name": "All American Muscle Moving LLC",
+      "phone": "(352) 233-8494",
+      "trades": [
+        "Movers"
+      ]
+    },
+    {
+      "name": "All Clear Water Testing Service, LLC",
+      "phone": "(352) 208-2348",
+      "trades": [
+        "Water Treatment & Softeners"
+      ]
+    },
+    {
+      "name": "All Star Heating and Cooling",
+      "phone": "(352) 817-2208",
+      "trades": [
+        "Dryer Vent & Air Duct Cleaning"
+      ]
+    },
+    {
+      "name": "All Surface Rejuvenations Plus",
+      "phone": "(352) 502-0707",
+      "trades": [
+        "Carpet, Tile & Grout Cleaning"
+      ]
+    },
+    {
+      "name": "All Weather Heating & Cooling",
+      "phone": "(352) 867-0019",
+      "trades": [
+        "AC Repair & HVAC",
+        "Dryer Vent & Air Duct Cleaning"
+      ]
+    },
+    {
+      "name": "All-Phase Drywall Inc.",
+      "phone": "(352) 279-1146",
+      "trades": [
+        "Drywall & Popcorn Ceiling Removal"
+      ]
+    },
+    {
+      "name": "Allan Quality Fence",
+      "phone": "(352) 216-6302",
+      "trades": [
+        "Fencing"
+      ]
+    },
+    {
+      "name": "AllSolar Energy",
+      "phone": "(866) 412-4218",
+      "trades": [
+        "Solar Installation"
+      ]
+    },
+    {
+      "name": "Altra Service Professionals",
+      "phone": "(888) 551-5267",
+      "trades": [
+        "Mobility & Bath Safety"
+      ]
+    },
+    {
+      "name": "Aluma-Tec Remodeling, Inc.",
+      "phone": "(352) 732-7362",
+      "trades": [
+        "Screen Enclosures & Lanai"
+      ]
+    },
+    {
+      "name": "Always Home Repair",
+      "phone": "(352) 308-3317",
+      "trades": [
+        "Handyman Services"
+      ]
+    },
+    {
+      "name": "Always Trimming Tree Specialists LLC",
+      "phone": "(352) 857-4575",
+      "trades": [
+        "Tree Service"
+      ]
+    },
+    {
+      "name": "AMAH Cleaning Solutions",
+      "phone": "(352) 713-0455",
+      "trades": [
+        "House Cleaning & Maids"
+      ]
+    },
+    {
+      "name": "American Grounds Service LLC",
+      "phone": "(352) 445-6975",
+      "trades": [
+        "Irrigation & Sprinkler Repair"
+      ]
+    },
+    {
+      "name": "American Windows & Glass LLC",
+      "phone": "(352) 419-6235",
+      "trades": [
+        "Glass, Mirrors & Shower Doors"
+      ]
+    },
+    {
+      "name": "Amsdens Custom Painting",
+      "phone": "(352) 691-0335",
+      "trades": [
+        "Drywall & Popcorn Ceiling Removal",
+        "Painting"
+      ]
+    },
+    {
+      "name": "Anytime Appliance Repair",
+      "phone": "(321) 345-7950",
+      "trades": [
+        "Appliance Repair"
+      ]
+    },
+    {
+      "name": "Apex Glass Services",
+      "phone": "(352) 509-0373",
+      "trades": [
+        "Glass, Mirrors & Shower Doors"
+      ]
+    },
+    {
+      "name": "Applied Pressure Exterior Cleaning, LLC",
+      "phone": "(352) 444-9552",
+      "trades": [
+        "Pressure Washing & Soft Washing"
+      ]
+    },
+    {
+      "name": "Apply the Pressure Pressure Washing",
+      "phone": "(352) 470-8298",
+      "trades": [
+        "Pressure Washing & Soft Washing",
+        "Window Cleaning"
+      ]
+    },
+    {
+      "name": "Aqua Boss Water Conditioning LLC",
+      "phone": "(863) 234-9608",
+      "trades": [
+        "Water Treatment & Softeners"
+      ]
+    },
+    {
+      "name": "Armor Roofing & Home Improvement",
+      "phone": "(352) 742-1050",
+      "trades": [
+        "Roofing"
+      ]
+    },
+    {
+      "name": "Ashley’s Water LLC",
+      "phone": "(352) 653-7708",
+      "trades": [
+        "Water Treatment & Softeners"
+      ]
+    },
+    {
+      "name": "ASI Advanced Security Inc",
+      "phone": "(352) 622-2996",
+      "trades": [
+        "Home Security & Cameras"
+      ]
+    },
+    {
+      "name": "Bath Fitter",
+      "phone": "(855) 229-7708",
+      "trades": [
+        "Mobility & Bath Safety"
+      ]
+    },
+    {
+      "name": "BCS Insulation Florida LLC",
+      "phone": "(352) 480-8200",
+      "trades": [
+        "Insulation"
+      ]
+    },
+    {
+      "name": "Be Secure Locksmith",
+      "phone": "(352) 325-7953",
+      "trades": [
+        "Locksmith"
+      ]
+    },
+    {
+      "name": "Beard Irrigation Services",
+      "phone": "(352) 239-4470",
+      "trades": [
+        "Irrigation & Sprinkler Repair"
+      ]
+    },
+    {
+      "name": "Bendlight Coatings and Polish",
+      "phone": "(352) 209-0071",
+      "trades": [
+        "Garage Floor Coatings (Epoxy)"
+      ]
+    },
+    {
+      "name": "Big D Don Stauss Roofing Services",
+      "phone": "(352) 236-2959",
+      "trades": [
+        "Roofing"
+      ]
+    },
+    {
+      "name": "Big Sun Fencing",
+      "phone": "(352) 629-9645",
+      "trades": [
+        "Fencing"
+      ]
+    },
+    {
+      "name": "Bings Painting Plus",
+      "phone": "(352) 657-2021",
+      "trades": [
+        "Painting"
+      ]
+    },
+    {
+      "name": "Black Gold Flooring & Remodeling",
+      "phone": "(352) 652-7653",
+      "trades": [
+        "Flooring"
+      ]
+    },
+    {
+      "name": "Black Rhino Painting, LLC",
+      "phone": "(352) 804-9994",
+      "trades": [
+        "Painting"
+      ]
+    },
+    {
+      "name": "Blue Line Plumbing",
+      "phone": "(352) 355-8755",
+      "trades": [
+        "Plumbing"
+      ]
+    },
+    {
+      "name": "Bob's Carpet & Flooring",
+      "phone": "(352) 355-3999",
+      "trades": [
+        "Flooring"
+      ]
+    },
+    {
+      "name": "Bowles Roofing",
+      "phone": "(352) 732-9855",
+      "trades": [
+        "Roofing"
+      ]
+    },
+    {
+      "name": "Branson & Son's Septic and Property Solutions",
+      "phone": "(352) 895-0806",
+      "trades": [
+        "Septic Services"
+      ]
+    },
+    {
+      "name": "Brehm Roofing & Restoration - Ocala",
+      "phone": "(352) 664-8887",
+      "trades": [
+        "Roofing"
+      ]
+    },
+    {
+      "name": "Brick City Plumbing",
+      "phone": "(352) 425-8520",
+      "trades": [
+        "Plumbing"
+      ]
+    },
+    {
+      "name": "Browne's Yard Creations",
+      "phone": "(352) 266-6828",
+      "trades": [
+        "Fencing"
+      ]
+    },
+    {
+      "name": "Bryant's Pump Service & Well Drilling",
+      "phone": "(352) 900-5839",
+      "trades": [
+        "Well & Pump Service"
+      ]
+    },
+    {
+      "name": "Bucks Well Pump Repair LLC",
+      "phone": "(352) 606-9104",
+      "trades": [
+        "Well & Pump Service"
+      ]
+    },
+    {
+      "name": "Budget Blinds of Lady Lake",
+      "phone": "(352) 205-8947",
+      "trades": [
+        "Blinds, Shades & Shutters"
+      ]
+    },
+    {
+      "name": "Budget Blinds of Ocala - shades, shutters, drapery - dunellon crystal river",
+      "phone": "(352) 867-1625",
+      "trades": [
+        "Blinds, Shades & Shutters"
+      ]
+    },
+    {
+      "name": "Carts & Clubs",
+      "phone": "(352) 351-2278",
+      "trades": [
+        "Golf Cart Repair & Service"
+      ]
+    },
+    {
+      "name": "Castle Carpets & Interiors",
+      "phone": "(352) 854-3939",
+      "trades": [
+        "Blinds, Shades & Shutters"
+      ]
+    },
+    {
+      "name": "CenterState Seamless Gutters LLC",
+      "phone": "(352) 653-9566",
+      "trades": [
+        "Gutters"
+      ]
+    },
+    {
+      "name": "Central Florida Garage Doors",
+      "phone": "(352) 694-4335",
+      "trades": [
+        "Garage Doors"
+      ]
+    },
+    {
+      "name": "Central Florida Kwik Dry Total Cleaning",
+      "phone": "(855) 235-5945",
+      "trades": [
+        "Carpet, Tile & Grout Cleaning"
+      ]
+    },
+    {
+      "name": "Central Florida Pressure Pros",
+      "phone": "(352) 419-2002",
+      "trades": [
+        "Pressure Washing & Soft Washing",
+        "Window Cleaning"
+      ]
+    },
+    {
+      "name": "CertaPro Painters® of Ocala and The Villages",
+      "phone": "(352) 668-3200",
+      "trades": [
+        "Painting"
+      ]
+    },
+    {
+      "name": "Chad's Water Works Plumbing, LLC.",
+      "phone": "(352) 598-2557",
+      "trades": [
+        "Plumbing"
+      ]
+    },
+    {
+      "name": "Chain Reaction Fence LLC",
+      "phone": "(352) 682-1545",
+      "trades": [
+        "Fencing"
+      ]
+    },
+    {
+      "name": "Charles White Fence Inc",
+      "phone": "(352) 369-9592",
+      "trades": [
+        "Fencing"
+      ]
+    },
+    {
+      "name": "Chris' Carpet Care Inc.",
+      "phone": "(352) 572-9184",
+      "trades": [
+        "Carpet, Tile & Grout Cleaning"
+      ]
+    },
+    {
+      "name": "Ciraco Electric, Inc.",
+      "phone": "(352) 629-5976",
+      "trades": [
+        "Generator Installation"
+      ]
+    },
+    {
+      "name": "Classic Squeegee, LLC",
+      "phone": "(352) 897-6549",
+      "trades": [
+        "Window Cleaning"
+      ]
+    },
+    {
+      "name": "Clean Air Duct Cleaning",
+      "phone": "(352) 728-2000",
+      "trades": [
+        "Dryer Vent & Air Duct Cleaning"
+      ]
+    },
+    {
+      "name": "Coast to Coast Heating & Air, LLC",
+      "phone": "(352) 234-4978",
+      "trades": [
+        "Dryer Vent & Air Duct Cleaning"
+      ]
+    },
+    {
+      "name": "Colusa Fencing Company",
+      "phone": "(352) 509-4716",
+      "trades": [
+        "Fencing"
+      ]
+    },
+    {
+      "name": "Complete Dryer Vent Services, LLC",
+      "phone": "(352) 653-0809",
+      "trades": [
+        "Dryer Vent & Air Duct Cleaning"
+      ]
+    },
+    {
+      "name": "Cook Aluminum, Thumpers Garage Screen Doors",
+      "phone": "(352) 342-7809",
+      "trades": [
+        "Screen Enclosures & Lanai"
+      ]
+    },
+    {
+      "name": "Cool Pool of Florida",
+      "phone": "(352) 897-8972",
+      "trades": [
+        "Pool Builders"
+      ]
+    },
+    {
+      "name": "Cornerstone Inspections",
+      "phone": "(352) 237-1819",
+      "trades": [
+        "Home Inspection"
+      ]
+    },
+    {
+      "name": "Covenant Roofing and Construction, Inc.®",
+      "phone": "(352) 314-3625",
+      "trades": [
+        "Roofing"
+      ]
+    },
+    {
+      "name": "Craine - n - Sons Moving Service.",
+      "phone": "(352) 460-2449",
+      "trades": [
+        "Movers"
+      ]
+    },
+    {
+      "name": "D & D Epoxy Flooring & Creations",
+      "phone": "(352) 634-1983",
+      "trades": [
+        "Garage Floor Coatings (Epoxy)"
+      ]
+    },
+    {
+      "name": "Decorative Concrete Solutions",
+      "phone": "(352) 427-9073",
+      "trades": [
+        "Garage Floor Coatings (Epoxy)"
+      ]
+    },
+    {
+      "name": "Design By Daniel",
+      "phone": "(352) 622-6004",
+      "trades": [
+        "Glass, Mirrors & Shower Doors"
+      ]
+    },
+    {
+      "name": "Discount Golf Carts",
+      "phone": "(352) 854-0203",
+      "trades": [
+        "Golf Cart Repair & Service"
+      ]
+    },
+    {
+      "name": "DJP Security Systems Inc",
+      "phone": "(352) 732-2357",
+      "trades": [
+        "Home Security & Cameras"
+      ]
+    },
+    {
+      "name": "DNA Locksmith",
+      "phone": "(352) 507-5397",
+      "trades": [
+        "Locksmith"
+      ]
+    },
+    {
+      "name": "Don Ellis Painting & Pressure Cleaning",
+      "phone": "(352) 259-0433",
+      "trades": [
+        "Painting"
+      ]
+    },
+    {
+      "name": "Down and Dirty Dryer Vents",
+      "phone": "(352) 362-5629",
+      "trades": [
+        "Dryer Vent & Air Duct Cleaning"
+      ]
+    },
+    {
+      "name": "Down Home Appliance Repair",
+      "phone": "(352) 299-8305",
+      "trades": [
+        "Appliance Repair"
+      ]
+    },
+    {
+      "name": "DRR Drywall Repair",
+      "phone": "(352) 817-3094",
+      "trades": [
+        "Drywall & Popcorn Ceiling Removal"
+      ]
+    },
+    {
+      "name": "Duke's Garage Doors",
+      "phone": "(352) 205-4799",
+      "trades": [
+        "Garage Doors"
+      ]
+    },
+    {
+      "name": "Dunnellon Septic Tank Service Inc",
+      "phone": "(352) 528-5391",
+      "trades": [
+        "Septic Services"
+      ]
+    },
+    {
+      "name": "Duraflex Industrial",
+      "phone": "(352) 304-4160",
+      "trades": [
+        "Garage Floor Coatings (Epoxy)"
+      ]
+    },
+    {
+      "name": "Dusty's Tree Service LLC",
+      "phone": "(352) 231-9231",
+      "trades": [
+        "Tree Service"
+      ]
+    },
+    {
+      "name": "Dylan's Tree Service and Landscaping LLC",
+      "phone": "(352) 438-9325",
+      "trades": [
+        "Tree Service"
+      ]
+    },
+    {
+      "name": "Dynamic Garage Doors",
+      "phone": "(352) 425-2603",
+      "trades": [
+        "Garage Doors"
+      ]
+    },
+    {
+      "name": "Eagle Carpet Cleaning LLC",
+      "phone": "(352) 369-4494",
+      "trades": [
+        "Carpet, Tile & Grout Cleaning"
+      ]
+    },
+    {
+      "name": "Earl's Well Drilling & Pump Service Inc",
+      "phone": "(352) 218-2675",
+      "trades": [
+        "Well & Pump Service"
+      ]
+    },
+    {
+      "name": "East Coast Flooring",
+      "phone": "(352) 706-7332",
+      "trades": [
+        "Flooring"
+      ]
+    },
+    {
+      "name": "EcoWater of North Florida",
+      "phone": "(352) 310-3388",
+      "trades": [
+        "Water Treatment & Softeners"
+      ]
+    },
+    {
+      "name": "Elevated Spaces LLC",
+      "phone": "(352) 229-5259",
+      "trades": [
+        "Kitchen & Bath Remodeling"
+      ]
+    },
+    {
+      "name": "Elite Irrigation & Sprinkler LLC",
+      "phone": "(352) 363-5410",
+      "trades": [
+        "Irrigation & Sprinkler Repair"
+      ]
+    },
+    {
+      "name": "Elite Power Pro's LLC",
+      "phone": "(352) 470-1778",
+      "trades": [
+        "Insulation"
+      ]
+    },
+    {
+      "name": "Epoxy Brothers, Inc.",
+      "phone": "(352) 362-7648",
+      "trades": [
+        "Garage Floor Coatings (Epoxy)"
+      ]
+    },
+    {
+      "name": "Exquisite Designs Kitchen and Bath INC.",
+      "phone": "(352) 203-4812",
+      "trades": [
+        "Cabinets & Countertops"
+      ]
+    },
+    {
+      "name": "Fair Rate Movers",
+      "phone": "(352) 854-6488",
+      "trades": [
+        "Movers"
+      ]
+    },
+    {
+      "name": "Fast Air Heating & Cooling",
+      "phone": "(352) 292-8576",
+      "trades": [
+        "Dryer Vent & Air Duct Cleaning"
+      ]
+    },
+    {
+      "name": "Fast Eddie’s Golf Carts",
+      "phone": "(352) 598-6077",
+      "trades": [
+        "Golf Cart Repair & Service"
+      ]
+    },
+    {
+      "name": "Fence Pro of Mid Florida",
+      "phone": "(352) 789-8254",
+      "trades": [
+        "Fencing"
+      ]
+    },
+    {
+      "name": "FL Bath & Remodel LLC",
+      "phone": "(352) 270-2117",
+      "trades": [
+        "Kitchen & Bath Remodeling",
+        "Mobility & Bath Safety"
+      ]
+    },
+    {
+      "name": "Flash Locksmith Inc",
+      "phone": "(352) 342-2383",
+      "trades": [
+        "Locksmith"
+      ]
+    },
+    {
+      "name": "Fletcher Plumbing Inc",
+      "phone": "(352) 509-7130",
+      "trades": [
+        "Plumbing"
+      ]
+    },
+    {
+      "name": "Florida Garage Door Pros",
+      "phone": "(352) 263-3232",
+      "trades": [
+        "Garage Doors"
+      ]
+    },
+    {
+      "name": "Florida Home Improvement Pro's LLC",
+      "phone": "(954) 826-1941",
+      "trades": [
+        "Kitchen & Bath Remodeling"
+      ]
+    },
+    {
+      "name": "Florida Legacy Construction LLC",
+      "phone": "(352) 356-5036",
+      "trades": [
+        "Handyman Services",
+        "Kitchen & Bath Remodeling"
+      ]
+    },
+    {
+      "name": "Florida Moving Pros",
+      "phone": "(352) 363-7179",
+      "trades": [
+        "Movers"
+      ]
+    },
+    {
+      "name": "Florida State Fence - Ocala",
+      "phone": "(352) 644-9444",
+      "trades": [
+        "Fencing"
+      ]
+    },
+    {
+      "name": "FMB Lawn Care And Landscaping",
+      "phone": "(352) 361-9300",
+      "trades": [
+        "Lawn & Landscaping"
+      ]
+    },
+    {
+      "name": "Frank's Painting & Carpentry",
+      "phone": "(914) 494-8693",
+      "trades": [
+        "Painting"
+      ]
+    },
+    {
+      "name": "G2 Gutters and More",
+      "phone": "(352) 812-9115",
+      "trades": [
+        "Gutters"
+      ]
+    },
+    {
+      "name": "Gatorland Gutters",
+      "phone": "(352) 456-8060",
+      "trades": [
+        "Gutters"
+      ]
+    },
+    {
+      "name": "GenerX Generators Ocala | Generac Dealer",
+      "phone": "(352) 581-7008",
+      "trades": [
+        "Generator Installation"
+      ]
+    },
+    {
+      "name": "Glass Doctor of Ocala",
+      "phone": "(352) 414-5306",
+      "trades": [
+        "Glass, Mirrors & Shower Doors"
+      ]
+    },
+    {
+      "name": "Gold Key Roofing",
+      "phone": "(352) 492-0042",
+      "trades": [
+        "Roofing"
+      ]
+    },
+    {
+      "name": "Good Guys Power Washing & Paver Sealing",
+      "phone": "(352) 327-4437",
+      "trades": [
+        "Pavers, Concrete & Paver Sealing"
+      ]
+    },
+    {
+      "name": "Grand View Blinds and Shutters LLC",
+      "phone": "(352) 484-5129",
+      "trades": [
+        "Blinds, Shades & Shutters"
+      ]
+    },
+    {
+      "name": "Great JobPro",
+      "phone": "(407) 928-2738",
+      "trades": [
+        "House Cleaning & Maids"
+      ]
+    },
+    {
+      "name": "Green Buffalo Attic Insulation",
+      "phone": "(352) 360-5543",
+      "trades": [
+        "Insulation"
+      ]
+    },
+    {
+      "name": "Grimm Appliance Repair LLC",
+      "phone": "(352) 502-1057",
+      "trades": [
+        "Appliance Repair"
+      ]
+    },
+    {
+      "name": "Gutter Flow Pros",
+      "phone": "(352) 286-1658",
+      "trades": [
+        "Gutters"
+      ]
+    },
+    {
+      "name": "H2O Exteriors",
+      "phone": "(352) 433-7454",
+      "trades": [
+        "Pressure Washing & Soft Washing"
+      ]
+    },
+    {
+      "name": "Handyman Express On The Go",
+      "phone": "(352) 890-0063",
+      "trades": [
+        "Handyman Services"
+      ]
+    },
+    {
+      "name": "Hartman's Appliance Repair",
+      "phone": "(352) 508-4775",
+      "trades": [
+        "Appliance Repair"
+      ]
+    },
+    {
+      "name": "Heart Plumbing",
+      "phone": "(352) 718-0588",
+      "trades": [
+        "Plumbing"
+      ]
+    },
+    {
+      "name": "Hefner Plumbing Company Inc.",
+      "phone": "(352) 620-2883",
+      "trades": [
+        "Plumbing"
+      ]
+    },
+    {
+      "name": "Helping Hand Moving Services",
+      "phone": "(352) 502-1171",
+      "trades": [
+        "Movers"
+      ]
+    },
+    {
+      "name": "Highland Grove Landscaping & Nursery",
+      "phone": "(352) 394-3318",
+      "trades": [
+        "Lawn & Landscaping"
+      ]
+    },
+    {
+      "name": "Hill's Seamless Gutters",
+      "phone": "(352) 245-7462",
+      "trades": [
+        "Gutters"
+      ]
+    },
+    {
+      "name": "Home Innovation Kitchen and Bath",
+      "phone": "(352) 613-7682",
+      "trades": [
+        "Kitchen & Bath Remodeling"
+      ]
+    },
+    {
+      "name": "House Comfort Solutions LLC",
+      "phone": "(352) 421-5976",
+      "trades": [
+        "AC Repair & HVAC"
+      ]
+    },
+    {
+      "name": "HR Glass & Mirror",
+      "phone": "(786) 973-2990",
+      "trades": [
+        "Glass, Mirrors & Shower Doors"
+      ]
+    },
+    {
+      "name": "Hunny Junk It LLC",
+      "phone": "(352) 818-2103",
+      "trades": [
+        "Junk Removal"
+      ]
+    },
+    {
+      "name": "Impressive Irrigation and Landscapes Inc",
+      "phone": "(352) 512-5586",
+      "trades": [
+        "Irrigation & Sprinkler Repair"
+      ]
+    },
+    {
+      "name": "In Charge Electric, Inc",
+      "phone": "(352) 350-7878",
+      "trades": [
+        "Electrical"
+      ]
+    },
+    {
+      "name": "IN THE ZONE IRRIGATION LLC",
+      "phone": "(352) 422-7857",
+      "trades": [
+        "Irrigation & Sprinkler Repair"
+      ]
+    },
+    {
+      "name": "Innovative Concrete Coatings FL",
+      "phone": "(352) 913-1547",
+      "trades": [
+        "Garage Floor Coatings (Epoxy)",
+        "Pavers, Concrete & Paver Sealing"
+      ]
+    },
+    {
+      "name": "Integrity Air Solutions",
+      "phone": "(352) 677-9039",
+      "trades": [
+        "AC Repair & HVAC"
+      ]
+    },
+    {
+      "name": "Iron Shield Heating & Air LLC",
+      "phone": "(352) 247-7848",
+      "trades": [
+        "Dryer Vent & Air Duct Cleaning"
+      ]
+    },
+    {
+      "name": "J n' C Pressure Washing L.L.C.",
+      "phone": "(620) 302-8246",
+      "trades": [
+        "Pressure Washing & Soft Washing"
+      ]
+    },
+    {
+      "name": "J.Bowman Enterprises LLC",
+      "phone": "(352) 619-7471",
+      "trades": [
+        "Handyman Services"
+      ]
+    },
+    {
+      "name": "J&P HOME INSPECTIONS, LLC",
+      "phone": "(603) 978-9074",
+      "trades": [
+        "Home Inspection"
+      ]
+    },
+    {
+      "name": "Jade's Hauling and Junk Removal",
+      "phone": "(352) 525-0196",
+      "trades": [
+        "Junk Removal"
+      ]
+    },
+    {
+      "name": "Jason Schmidt Landscaping Professionals",
+      "phone": "(352) 425-6361",
+      "trades": [
+        "Lawn & Landscaping"
+      ]
+    },
+    {
+      "name": "JNS Pressure Washing LLC",
+      "phone": "(352) 812-3299",
+      "trades": [
+        "Pressure Washing & Soft Washing"
+      ]
+    },
+    {
+      "name": "Joe's Tree Service",
+      "phone": "(352) 777-0827",
+      "trades": [
+        "Tree Service"
+      ]
+    },
+    {
+      "name": "Johnson Brothers Plumbing",
+      "phone": "(352) 615-1250",
+      "trades": [
+        "Plumbing"
+      ]
+    },
+    {
+      "name": "Jonathan's Appliance Services",
+      "phone": "(352) 568-5629",
+      "trades": [
+        "Appliance Repair"
+      ]
+    },
+    {
+      "name": "Junk Star Hauling",
+      "phone": "(352) 613-1552",
+      "trades": [
+        "Junk Removal"
+      ]
+    },
+    {
+      "name": "Just Better Pest Control Services and Dryer Vent & Air Duct Cleaning Services LLC Of FL",
+      "phone": "(239) 251-2482",
+      "trades": [
+        "Dryer Vent & Air Duct Cleaning"
+      ]
+    },
+    {
+      "name": "Just Call Mark Cleaning Co.",
+      "phone": "(561) 358-7550",
+      "trades": [
+        "Carpet, Tile & Grout Cleaning"
+      ]
+    },
+    {
+      "name": "Just Dump.LLC",
+      "phone": "(352) 659-7267",
+      "trades": [
+        "Junk Removal"
+      ]
+    },
+    {
+      "name": "Just K's Junk Removal & Dumpster Rental - Marion",
+      "phone": "(386) 951-9525",
+      "trades": [
+        "Junk Removal"
+      ]
+    },
+    {
+      "name": "Just Like Moms Housecleaning",
+      "phone": "(352) 818-5609",
+      "trades": [
+        "House Cleaning & Maids"
+      ]
+    },
+    {
+      "name": "Keith's Lawn Care",
+      "phone": "(352) 239-3363",
+      "trades": [
+        "Lawn & Landscaping"
+      ]
+    },
+    {
+      "name": "Kenny Berry Shower Doors",
+      "phone": "(352) 266-2484",
+      "trades": [
+        "Glass, Mirrors & Shower Doors"
+      ]
+    },
+    {
+      "name": "King’s Water Solutions",
+      "phone": "(407) 697-4482",
+      "trades": [
+        "Water Treatment & Softeners"
+      ]
+    },
+    {
+      "name": "Knighton Custom Kitchen and Bath LLC",
+      "phone": "(352) 219-9773",
+      "trades": [
+        "Cabinets & Countertops"
+      ]
+    },
+    {
+      "name": "Koah Pools",
+      "phone": "(352) 642-8010",
+      "trades": [
+        "Pool Builders"
+      ]
+    },
+    {
+      "name": "Kryptonite Kleaning",
+      "phone": "(352) 233-3751",
+      "trades": [
+        "Carpet, Tile & Grout Cleaning"
+      ]
+    },
+    {
+      "name": "L & B Brick Pavers & Hardscapes LLC",
+      "phone": "(352) 465-4768",
+      "trades": [
+        "Pavers, Concrete & Paver Sealing"
+      ]
+    },
+    {
+      "name": "Lake Glass & Mirror, Inc.",
+      "phone": "(352) 787-4700",
+      "trades": [
+        "Glass, Mirrors & Shower Doors"
+      ]
+    },
+    {
+      "name": "Lane's Preferred Drywall LLC",
+      "phone": "(352) 693-8205",
+      "trades": [
+        "Drywall & Popcorn Ceiling Removal"
+      ]
+    },
+    {
+      "name": "Larson's Steam Clean",
+      "phone": "(352) 816-5879",
+      "trades": [
+        "Carpet, Tile & Grout Cleaning"
+      ]
+    },
+    {
+      "name": "Laser Action Plus",
+      "phone": "(352) 622-1786",
+      "trades": [
+        "Tech Help & TV Mounting"
+      ]
+    },
+    {
+      "name": "Layfield Roofing & Construction",
+      "phone": "(352) 274-5889",
+      "trades": [
+        "Handyman Services",
+        "Roofing"
+      ]
+    },
+    {
+      "name": "Leesburg Septic",
+      "phone": "(352) 787-5435",
+      "trades": [
+        "Septic Services"
+      ]
+    },
+    {
+      "name": "Lenhart Electric",
+      "phone": "(352) 748-5818",
+      "trades": [
+        "Electrical"
+      ]
+    },
+    {
+      "name": "Leprechaun Softwash",
+      "phone": "(352) 751-2325",
+      "trades": [
+        "Pressure Washing & Soft Washing"
+      ]
+    },
+    {
+      "name": "Lighthouse Movers of Ocala, LLC",
+      "phone": "(352) 426-3743",
+      "trades": [
+        "Movers"
+      ]
+    },
+    {
+      "name": "Lint Dragon - Dryer Vent Cleaning",
+      "phone": "(352) 638-0630",
+      "trades": [
+        "Dryer Vent & Air Duct Cleaning"
+      ]
+    },
+    {
+      "name": "Local Golf Carts & EV LLC",
+      "phone": "(352) 804-9064",
+      "trades": [
+        "Golf Cart Repair & Service"
+      ]
+    },
+    {
+      "name": "Lock It Up, Inc.",
+      "phone": "(352) 360-0300",
+      "trades": [
+        "Locksmith"
+      ]
+    },
+    {
+      "name": "Locksmith Enforcement",
+      "phone": "(352) 230-1659",
+      "trades": [
+        "Locksmith"
+      ]
+    },
+    {
+      "name": "Lot Patrols Lawn Care",
+      "phone": "(352) 644-9429",
+      "trades": [
+        "Lawn & Landscaping"
+      ]
+    },
+    {
+      "name": "Louver Shop Shutters of Ocala & The Villages",
+      "phone": "(352) 999-4876",
+      "trades": [
+        "Blinds, Shades & Shutters"
+      ]
+    },
+    {
+      "name": "LTC Technology Systems",
+      "phone": "(855) 582-7875",
+      "trades": [
+        "Tech Help & TV Mounting"
+      ]
+    },
+    {
+      "name": "Lucaya Pools",
+      "phone": "(352) 843-3644",
+      "trades": [
+        "Pool Builders"
+      ]
+    },
+    {
+      "name": "M & J Verticals Inc",
+      "phone": "(352) 365-1342",
+      "trades": [
+        "Blinds, Shades & Shutters"
+      ]
+    },
+    {
+      "name": "Make It Happen Painting",
+      "phone": "(352) 839-3988",
+      "trades": [
+        "Painting"
+      ]
+    },
+    {
+      "name": "Mansfield Landscaping LLC",
+      "phone": "(352) 324-2640",
+      "trades": [
+        "Lawn & Landscaping"
+      ]
+    },
+    {
+      "name": "Marion Cleaning Co.",
+      "phone": "(352) 844-0801",
+      "trades": [
+        "Window Cleaning"
+      ]
+    },
+    {
+      "name": "Marion Precision Lawn & Landscape",
+      "phone": "(352) 572-7695",
+      "trades": [
+        "Lawn & Landscaping"
+      ]
+    },
+    {
+      "name": "Marion Pumpers",
+      "phone": "(352) 245-1669",
+      "trades": [
+        "Septic Services"
+      ]
+    },
+    {
+      "name": "Mark's Miracle Plumbing",
+      "phone": "(352) 687-0047",
+      "trades": [
+        "Plumbing"
+      ]
+    },
+    {
+      "name": "Mary's Pro Cleaning",
+      "phone": "(352) 231-0983",
+      "trades": [
+        "House Cleaning & Maids"
+      ]
+    },
+    {
+      "name": "Master Granite Kitchen & Bath",
+      "phone": "(352) 207-4481",
+      "trades": [
+        "Cabinets & Countertops"
+      ]
+    },
+    {
+      "name": "Masters Golf Cars",
+      "phone": "(352) 307-0111",
+      "trades": [
+        "Golf Cart Repair & Service"
+      ]
+    },
+    {
+      "name": "Maynard's Stump Grinding and Tree Service LLC",
+      "phone": "(352) 702-2667",
+      "trades": [
+        "Tree Service"
+      ]
+    },
+    {
+      "name": "McCall Pest & Wildlife - Ocala",
+      "phone": "(352) 703-5520",
+      "trades": [
+        "Pest Control"
+      ]
+    },
+    {
+      "name": "McGovern's Landscape Nursery LLC.",
+      "phone": "(352) 342-3804",
+      "trades": [
+        "Lawn & Landscaping"
+      ]
+    },
+    {
+      "name": "MCP Flooring",
+      "phone": "(352) 425-6387",
+      "trades": [
+        "Flooring"
+      ]
+    },
+    {
+      "name": "McWilliams Painting",
+      "phone": "(352) 820-4334",
+      "trades": [
+        "Painting"
+      ]
+    },
+    {
+      "name": "Merry Maids of Ocala",
+      "phone": "(352) 280-5053",
+      "trades": [
+        "House Cleaning & Maids"
+      ]
+    },
+    {
+      "name": "Meryl's Pest Control",
+      "phone": "(352) 789-3832",
+      "trades": [
+        "Pest Control"
+      ]
+    },
+    {
+      "name": "Mid State Electric of Ocala, LLC",
+      "phone": "(352) 622-3208",
+      "trades": [
+        "Electrical",
+        "Generator Installation"
+      ]
+    },
+    {
+      "name": "Mid-Fla Water",
+      "phone": "(352) 362-9177",
+      "trades": [
+        "Water Treatment & Softeners"
+      ]
+    },
+    {
+      "name": "Miller and Sons Plumbing Inc",
+      "phone": "(352) 433-6525",
+      "trades": [
+        "Plumbing"
+      ]
+    },
+    {
+      "name": "MJ's Window Cleaning",
+      "phone": "(352) 897-7703",
+      "trades": [
+        "Window Cleaning"
+      ]
+    },
+    {
+      "name": "Mk Cleaning Solutions",
+      "phone": "(321) 430-5530",
+      "trades": [
+        "House Cleaning & Maids"
+      ]
+    },
+    {
+      "name": "Mobility Express",
+      "phone": "(352) 433-4613",
+      "trades": [
+        "Mobility & Bath Safety"
+      ]
+    },
+    {
+      "name": "Mobility Monkey",
+      "phone": "(352) 347-2211",
+      "trades": [
+        "Mobility & Bath Safety"
+      ]
+    },
+    {
+      "name": "Modern Septic and Plumbing",
+      "phone": "(352) 433-6704",
+      "trades": [
+        "Septic Services"
+      ]
+    },
+    {
+      "name": "Mr. & Mrs. Blindmaster",
+      "phone": "(352) 245-0341",
+      "trades": [
+        "Blinds, Shades & Shutters"
+      ]
+    },
+    {
+      "name": "Mr. Electric of Ocala",
+      "phone": "(352) 231-8735",
+      "trades": [
+        "Electrical"
+      ]
+    },
+    {
+      "name": "Munn's Sales & Service, Inc.",
+      "phone": "(352) 787-7741",
+      "trades": [
+        "AC Repair & HVAC"
+      ]
+    },
+    {
+      "name": "MVB Appliance LLC",
+      "phone": "(352) 816-1544",
+      "trades": [
+        "Appliance Repair"
+      ]
+    },
+    {
+      "name": "National HomeCraft",
+      "phone": "(352) 622-7051",
+      "trades": [
+        "Mobility & Bath Safety"
+      ]
+    },
+    {
+      "name": "Native Florida Services, LLC",
+      "phone": "(352) 233-5674",
+      "trades": [
+        "Lawn & Landscaping"
+      ]
+    },
+    {
+      "name": "Natural Water Solutions",
+      "phone": "(386) 319-2337",
+      "trades": [
+        "Water Treatment & Softeners"
+      ]
+    },
+    {
+      "name": "Neighborhood Fencing LLC",
+      "phone": "(352) 342-8600",
+      "trades": [
+        "Fencing"
+      ]
+    },
+    {
+      "name": "New Image Irrigation",
+      "phone": "(352) 268-1755",
+      "trades": [
+        "Irrigation & Sprinkler Repair"
+      ]
+    },
+    {
+      "name": "Next Dimension Construction & Roofing",
+      "phone": "(352) 857-1469",
+      "trades": [
+        "Roofing",
+        "Solar Installation"
+      ]
+    },
+    {
+      "name": "Next Level Appliance Repair",
+      "phone": "(352) 566-4157",
+      "trades": [
+        "Appliance Repair"
+      ]
+    },
+    {
+      "name": "Nixon Granite Installation Services & More, LLC",
+      "phone": "(352) 694-2995",
+      "trades": [
+        "Cabinets & Countertops"
+      ]
+    },
+    {
+      "name": "O7 Garage Doors",
+      "phone": "(352) 552-5535",
+      "trades": [
+        "Garage Doors"
+      ]
+    },
+    {
+      "name": "Ocala Baths, LLC",
+      "phone": "(352) 405-6550",
+      "trades": [
+        "Mobility & Bath Safety"
+      ]
+    },
+    {
+      "name": "Ocala Blinds",
+      "phone": "(352) 789-8779",
+      "trades": [
+        "Blinds, Shades & Shutters"
+      ]
+    },
+    {
+      "name": "Ocala Carpet & Tile",
+      "phone": "(352) 351-4223",
+      "trades": [
+        "Flooring"
+      ]
+    },
+    {
+      "name": "Ocala Cleanout Specialists",
+      "phone": "(352) 644-9050",
+      "trades": [
+        "Junk Removal"
+      ]
+    },
+    {
+      "name": "Ocala Computer Clinic +",
+      "phone": "(352) 643-5000",
+      "trades": [
+        "Tech Help & TV Mounting"
+      ]
+    },
+    {
+      "name": "Ocala Drymaster LLC",
+      "phone": "(352) 426-2616",
+      "trades": [
+        "Dryer Vent & Air Duct Cleaning"
+      ]
+    },
+    {
+      "name": "Ocala Drywall Inc",
+      "phone": "(352) 299-1496",
+      "trades": [
+        "Drywall & Popcorn Ceiling Removal"
+      ]
+    },
+    {
+      "name": "Ocala Fence LLC",
+      "phone": "(352) 274-0823",
+      "trades": [
+        "Fencing"
+      ]
+    },
+    {
+      "name": "Ocala Flooring",
+      "phone": "(352) 857-8097",
+      "trades": [
+        "Flooring"
+      ]
+    },
+    {
+      "name": "Ocala Heating & Air Conditioning, LLC",
+      "phone": "(352) 629-3731",
+      "trades": [
+        "AC Repair & HVAC",
+        "Dryer Vent & Air Duct Cleaning"
+      ]
+    },
+    {
+      "name": "Ocala Paver Sealing Solutions",
+      "phone": "(352) 306-6372",
+      "trades": [
+        "Pavers, Concrete & Paver Sealing"
+      ]
+    },
+    {
+      "name": "Ocala Pavers and Landscaping",
+      "phone": "(352) 732-0112",
+      "trades": [
+        "Lawn & Landscaping",
+        "Pavers, Concrete & Paver Sealing"
+      ]
+    },
+    {
+      "name": "Ocala Plumbing Services",
+      "phone": "(352) 477-1800",
+      "trades": [
+        "Plumbing"
+      ]
+    },
+    {
+      "name": "Ocala Pool Boys",
+      "phone": "(352) 622-3827",
+      "trades": [
+        "Pool Service & Repair"
+      ]
+    },
+    {
+      "name": "Ocala Roofing Inc.",
+      "phone": "(352) 622-5235",
+      "trades": [
+        "Roofing"
+      ]
+    },
+    {
+      "name": "Ocala TLC Cleaning LLC",
+      "phone": "(352) 425-3794",
+      "trades": [
+        "House Cleaning & Maids"
+      ]
+    },
+    {
+      "name": "Ocala Tree Service",
+      "phone": "(352) 292-8887",
+      "trades": [
+        "Tree Service"
+      ]
+    },
+    {
+      "name": "Omega",
+      "phone": "(352) 620-8830",
+      "trades": [
+        "Garage Doors"
+      ]
+    },
+    {
+      "name": "One Hour Air Conditioning & Heating, Ocala",
+      "phone": "(352) 629-5202",
+      "trades": [
+        "Dryer Vent & Air Duct Cleaning"
+      ]
+    },
+    {
+      "name": "Outback Pools FL",
+      "phone": "(352) 789-8628",
+      "trades": [
+        "Pool Builders"
+      ]
+    },
+    {
+      "name": "Outdoor Solutions of Central Florida, LLC",
+      "phone": "(352) 355-5904",
+      "trades": [
+        "Tree Service"
+      ]
+    },
+    {
+      "name": "Over The Top Cleaning, Inc.",
+      "phone": "(352) 502-1230",
+      "trades": [
+        "Carpet, Tile & Grout Cleaning"
+      ]
+    },
+    {
+      "name": "Overhead Door Company of Ocala™",
+      "phone": "(352) 622-3581",
+      "trades": [
+        "Garage Doors"
+      ]
+    },
+    {
+      "name": "Oxford Lawn",
+      "phone": "(352) 446-3497",
+      "trades": [
+        "Lawn & Landscaping"
+      ]
+    },
+    {
+      "name": "P&G Cleaning Solutions",
+      "phone": "(407) 796-1649",
+      "trades": [
+        "Window Cleaning"
+      ]
+    },
+    {
+      "name": "Palma Cleaning",
+      "phone": "(352) 764-4747",
+      "trades": [
+        "House Cleaning & Maids"
+      ]
+    },
+    {
+      "name": "Parker's Tree Service",
+      "phone": "(352) 857-6309",
+      "trades": [
+        "Tree Service"
+      ]
+    },
+    {
+      "name": "Pat Myers Electric",
+      "phone": "(352) 816-4221",
+      "trades": [
+        "Electrical"
+      ]
+    },
+    {
+      "name": "Paver Restoration Of Florida",
+      "phone": "(352) 282-2886",
+      "trades": [
+        "Pavers, Concrete & Paver Sealing"
+      ]
+    },
+    {
+      "name": "Peniel Painting Inc.",
+      "phone": "(352) 480-8783",
+      "trades": [
+        "Drywall & Popcorn Ceiling Removal"
+      ]
+    },
+    {
+      "name": "Perimeter Pros Fencing",
+      "phone": "(352) 644-1204",
+      "trades": [
+        "Fencing"
+      ]
+    },
+    {
+      "name": "Pike's Electric",
+      "phone": "(352) 748-6251",
+      "trades": [
+        "Electrical"
+      ]
+    },
+    {
+      "name": "Ponthier & Son Ocala Pressure Washing LLC",
+      "phone": "(352) 320-5275",
+      "trades": [
+        "Pressure Washing & Soft Washing"
+      ]
+    },
+    {
+      "name": "Pool & Spa Store of Ocala",
+      "phone": "(352) 693-3860",
+      "trades": [
+        "Pool Service & Repair"
+      ]
+    },
+    {
+      "name": "Preferred Marble & Granite, Inc - Ocala",
+      "phone": "(352) 236-6884",
+      "trades": [
+        "Cabinets & Countertops"
+      ]
+    },
+    {
+      "name": "Premium Painting, Inc.",
+      "phone": "(352) 776-9599",
+      "trades": [
+        "Painting"
+      ]
+    },
+    {
+      "name": "Pritchards Window Cleaning",
+      "phone": "(352) 216-7301",
+      "trades": [
+        "Window Cleaning"
+      ]
+    },
+    {
+      "name": "Pro Tech Solutions",
+      "phone": "(352) 657-1222",
+      "trades": [
+        "Tech Help & TV Mounting"
+      ]
+    },
+    {
+      "name": "Prodigy Home Solutions LLC",
+      "phone": "(352) 647-9316",
+      "trades": [
+        "Kitchen & Bath Remodeling"
+      ]
+    },
+    {
+      "name": "Prodigy Painting Services -We LOVE to paint!",
+      "phone": "(352) 216-8501",
+      "trades": [
+        "Painting"
+      ]
+    },
+    {
+      "name": "ProSource of Ocala",
+      "phone": "(352) 254-8507",
+      "trades": [
+        "Cabinets & Countertops"
+      ]
+    },
+    {
+      "name": "Quality Safe Water of Florida LLC",
+      "phone": "(352) 460-0345",
+      "trades": [
+        "Water Treatment & Softeners"
+      ]
+    },
+    {
+      "name": "Quality Stones - Ocala | Marble & Granite Supply",
+      "phone": "(352) 401-9282",
+      "trades": [
+        "Cabinets & Countertops"
+      ]
+    },
+    {
+      "name": "Quality Tint",
+      "phone": "(352) 626-3981",
+      "trades": [
+        "Window Tinting"
+      ]
+    },
+    {
+      "name": "R C Windows & Doors",
+      "phone": "(352) 620-1111",
+      "trades": [
+        "Glass, Mirrors & Shower Doors"
+      ]
+    },
+    {
+      "name": "R&R Seamless Gutters, LLC",
+      "phone": "(352) 207-9612",
+      "trades": [
+        "Gutters"
+      ]
+    },
+    {
+      "name": "Rafael's Flooring Inc",
+      "phone": "(352) 748-9663",
+      "trades": [
+        "Flooring"
+      ]
+    },
+    {
+      "name": "RC Home Pros, LLC",
+      "phone": "(352) 667-1515",
+      "trades": [
+        "Plumbing"
+      ]
+    },
+    {
+      "name": "RED RHINO Leak Detection",
+      "phone": "(352) 829-2239",
+      "trades": [
+        "Pool Service & Repair"
+      ]
+    },
+    {
+      "name": "Redefined Gutters LLC",
+      "phone": "(352) 581-0581",
+      "trades": [
+        "Gutters"
+      ]
+    },
+    {
+      "name": "Remodity LLC",
+      "phone": "(816) 716-8209",
+      "trades": [
+        "Kitchen & Bath Remodeling"
+      ]
+    },
+    {
+      "name": "Renew Kitchen & Bath LLC",
+      "phone": "(352) 877-0766",
+      "trades": [
+        "Cabinets & Countertops",
+        "Mobility & Bath Safety"
+      ]
+    },
+    {
+      "name": "Renu Carpet & Tile Cleaning",
+      "phone": "(352) 216-9636",
+      "trades": [
+        "Carpet, Tile & Grout Cleaning"
+      ]
+    },
+    {
+      "name": "Repairful Appliance",
+      "phone": "(352) 399-8247",
+      "trades": [
+        "Appliance Repair"
+      ]
+    },
+    {
+      "name": "Revive Garage Door Service",
+      "phone": "(352) 512-2030",
+      "trades": [
+        "Garage Doors"
+      ]
+    },
+    {
+      "name": "Ricky's Gutters",
+      "phone": "(407) 790-5019",
+      "trades": [
+        "Gutters"
+      ]
+    },
+    {
+      "name": "Rightway Fence",
+      "phone": "(352) 401-9286",
+      "trades": [
+        "Fencing"
+      ]
+    },
+    {
+      "name": "RiteRug Flooring & Carpet - Ocala & The Villages",
+      "phone": "(352) 703-0179",
+      "trades": [
+        "Flooring"
+      ]
+    },
+    {
+      "name": "Roam Electric Inc",
+      "phone": "(352) 327-4434",
+      "trades": [
+        "Electrical",
+        "Generator Installation"
+      ]
+    },
+    {
+      "name": "Roaring Rinse Pressure Washing LLC",
+      "phone": "(352) 843-7132",
+      "trades": [
+        "Window Cleaning"
+      ]
+    },
+    {
+      "name": "Roberto's Floors, Kitchen & Bath",
+      "phone": "(352) 561-4028",
+      "trades": [
+        "Flooring"
+      ]
+    },
+    {
+      "name": "Roberts Home Services",
+      "phone": "(352) 321-7033",
+      "trades": [
+        "Pressure Washing & Soft Washing"
+      ]
+    },
+    {
+      "name": "Rock-It Stone Inc",
+      "phone": "(352) 480-7933",
+      "trades": [
+        "Cabinets & Countertops"
+      ]
+    },
+    {
+      "name": "Rons House Washing",
+      "phone": "(352) 280-7444",
+      "trades": [
+        "Pressure Washing & Soft Washing"
+      ]
+    },
+    {
+      "name": "Roofing Pros USA",
+      "phone": "(352) 581-7333",
+      "trades": [
+        "Roofing"
+      ]
+    },
+    {
+      "name": "Ross Plumbing",
+      "phone": "(352) 728-6053",
+      "trades": [
+        "Plumbing"
+      ]
+    },
+    {
+      "name": "Royal Sowings Professional Lawn Care & Landscaping",
+      "phone": "(352) 433-8214",
+      "trades": [
+        "Lawn & Landscaping"
+      ]
+    },
+    {
+      "name": "Safe Locksmith Services LLC",
+      "phone": "(352) 230-9822",
+      "trades": [
+        "Locksmith"
+      ]
+    },
+    {
+      "name": "Safeguard Soft Wash",
+      "phone": "(352) 400-6256",
+      "trades": [
+        "Pressure Washing & Soft Washing"
+      ]
+    },
+    {
+      "name": "SafeStreets Home Security Orlando",
+      "phone": "(407) 349-4558",
+      "trades": [
+        "Home Security & Cameras"
+      ]
+    },
+    {
+      "name": "Same Day Appliance Repair Ocala FL LLC",
+      "phone": "(352) 790-5272",
+      "trades": [
+        "Appliance Repair"
+      ]
+    },
+    {
+      "name": "Scotties Pro Pest Control LLC",
+      "phone": "(352) 644-8003",
+      "trades": [
+        "Pest Control"
+      ]
+    },
+    {
+      "name": "Screen Kings Restorations, LLC",
+      "phone": "(352) 299-5696",
+      "trades": [
+        "Screen Enclosures & Lanai"
+      ]
+    },
+    {
+      "name": "Seabra Handyman Services LLC",
+      "phone": "(352) 888-1780",
+      "trades": [
+        "Handyman Services"
+      ]
+    },
+    {
+      "name": "SERVPRO of Ocala",
+      "phone": "(352) 745-3049",
+      "trades": [
+        "Dryer Vent & Air Duct Cleaning"
+      ]
+    },
+    {
+      "name": "Shade Brothers The Villages",
+      "phone": "(352) 431-3181",
+      "trades": [
+        "Blinds, Shades & Shutters"
+      ]
+    },
+    {
+      "name": "Shade Masters USA: The Villages' Shade Experts",
+      "phone": "(352) 801-1586",
+      "trades": [
+        "Blinds, Shades & Shutters"
+      ]
+    },
+    {
+      "name": "Shine Shield Window Cleaning",
+      "phone": "(352) 820-4266",
+      "trades": [
+        "Window Cleaning"
+      ]
+    },
+    {
+      "name": "Silver Springs Computer",
+      "phone": "(352) 351-4330",
+      "trades": [
+        "Tech Help & TV Mounting"
+      ]
+    },
+    {
+      "name": "Silverback Insulation LLC",
+      "phone": "(352) 759-4822",
+      "trades": [
+        "Insulation"
+      ]
+    },
+    {
+      "name": "Simmons Painting Contractors",
+      "phone": "(352) 212-1417",
+      "trades": [
+        "Painting"
+      ]
+    },
+    {
+      "name": "Simply IT",
+      "phone": "(352) 723-5003",
+      "trades": [
+        "Tech Help & TV Mounting"
+      ]
+    },
+    {
+      "name": "Skye Moving",
+      "phone": "(352) 761-7347",
+      "trades": [
+        "Movers"
+      ]
+    },
+    {
+      "name": "Smokey's Pump Service & Well Drilling, LLC.",
+      "phone": "(352) 732-5570",
+      "trades": [
+        "Well & Pump Service"
+      ]
+    },
+    {
+      "name": "Sofia's H&E Full Shine cleaning LLC",
+      "phone": "(321) 900-9957",
+      "trades": [
+        "House Cleaning & Maids"
+      ]
+    },
+    {
+      "name": "SouthBound Fencing LLC",
+      "phone": "(352) 445-7225",
+      "trades": [
+        "Fencing"
+      ]
+    },
+    {
+      "name": "Southern Pro Fence & Gate",
+      "phone": "(352) 245-1775",
+      "trades": [
+        "Fencing"
+      ]
+    },
+    {
+      "name": "Southern Pro Roofing, LLC",
+      "phone": "(352) 245-1775",
+      "trades": [
+        "Roofing"
+      ]
+    },
+    {
+      "name": "Southern Solutions Home Inspections, LLC",
+      "phone": "(352) 239-4560",
+      "trades": [
+        "Home Inspection"
+      ]
+    },
+    {
+      "name": "Sparkling OrganiClean - Eco-Friendly House Cleaning Ocala",
+      "phone": "(352) 509-5002",
+      "trades": [
+        "House Cleaning & Maids"
+      ]
+    },
+    {
+      "name": "Spotless Gutter Cleaning",
+      "phone": "(352) 389-1438",
+      "trades": [
+        "Window Cleaning"
+      ]
+    },
+    {
+      "name": "Sr. Screen, Inc.",
+      "phone": "(352) 257-7999",
+      "trades": [
+        "Screen Enclosures & Lanai"
+      ]
+    },
+    {
+      "name": "Stack's Junk Removal LLC",
+      "phone": "(352) 844-2640",
+      "trades": [
+        "Junk Removal"
+      ]
+    },
+    {
+      "name": "Standley Pest Control LLC",
+      "phone": "(352) 451-6831",
+      "trades": [
+        "Pest Control"
+      ]
+    },
+    {
+      "name": "Stanley Steemer",
+      "phone": "(352) 622-5885",
+      "trades": [
+        "Dryer Vent & Air Duct Cleaning"
+      ]
+    },
+    {
+      "name": "Steve’s Home Inspection Services",
+      "phone": "(352) 414-4401",
+      "trades": [
+        "Home Inspection"
+      ]
+    },
+    {
+      "name": "STONE WORLD SURFACES",
+      "phone": "(352) 216-4209",
+      "trades": [
+        "Cabinets & Countertops"
+      ]
+    },
+    {
+      "name": "Stonebridge Kitchen and Bath LLC",
+      "phone": "(352) 286-7925",
+      "trades": [
+        "Kitchen & Bath Remodeling"
+      ]
+    },
+    {
+      "name": "Straight Line Construction - Kitchen & Bath Remodel (Ocala)",
+      "phone": "(352) 453-9609",
+      "trades": [
+        "Handyman Services",
+        "Kitchen & Bath Remodeling"
+      ]
+    },
+    {
+      "name": "Sun Kool Air Conditioning, Inc.",
+      "phone": "(352) 330-1067",
+      "trades": [
+        "Dryer Vent & Air Duct Cleaning"
+      ]
+    },
+    {
+      "name": "Sun State Power LLC",
+      "phone": "(352) 561-3621",
+      "trades": [
+        "Electrical",
+        "Generator Installation"
+      ]
+    },
+    {
+      "name": "Sun-X of Ocala LLC",
+      "phone": "(352) 231-0650",
+      "trades": [
+        "Window Tinting"
+      ]
+    },
+    {
+      "name": "SunVena Solar",
+      "phone": "(844) 786-8362",
+      "trades": [
+        "Solar Installation"
+      ]
+    },
+    {
+      "name": "Superior Aluminum and Design",
+      "phone": "(352) 817-8058",
+      "trades": [
+        "Screen Enclosures & Lanai"
+      ]
+    },
+    {
+      "name": "SynergySoftwash",
+      "phone": "(352) 804-5785",
+      "trades": [
+        "Pressure Washing & Soft Washing",
+        "Window Cleaning"
+      ]
+    },
+    {
+      "name": "Tanner Drywall & Painting LLC.",
+      "phone": "(352) 572-2580",
+      "trades": [
+        "Drywall & Popcorn Ceiling Removal"
+      ]
+    },
+    {
+      "name": "The Floor Shoppe Inc.",
+      "phone": "(352) 748-4811",
+      "trades": [
+        "Flooring"
+      ]
+    },
+    {
+      "name": "The Guru Gutter Guys",
+      "phone": "(352) 205-4204",
+      "trades": [
+        "Gutters"
+      ]
+    },
+    {
+      "name": "The Junk Sharks Dumpster Rental - Ocala",
+      "phone": "(352) 581-2576",
+      "trades": [
+        "Junk Removal"
+      ]
+    },
+    {
+      "name": "The Tint Spot LLC",
+      "phone": "(352) 789-3943",
+      "trades": [
+        "Window Tinting"
+      ]
+    },
+    {
+      "name": "The Village Home Inspector",
+      "phone": "(352) 299-3127",
+      "trades": [
+        "Home Inspection"
+      ]
+    },
+    {
+      "name": "Thermal Solutions Insulation of Ocala",
+      "phone": "(352) 515-3226",
+      "trades": [
+        "Insulation"
+      ]
+    },
+    {
+      "name": "Think Technologies Group",
+      "phone": "(352) 789-6043",
+      "trades": [
+        "Tech Help & TV Mounting"
+      ]
+    },
+    {
+      "name": "Thomas Roofing of Central Florida - Ocala Roofing Contractor",
+      "phone": "(352) 625-7663",
+      "trades": [
+        "Roofing"
+      ]
+    },
+    {
+      "name": "Tindale Pest Control",
+      "phone": "(352) 368-5981",
+      "trades": [
+        "Pest Control"
+      ]
+    },
+    {
+      "name": "Tint Solutions",
+      "phone": "(352) 369-5829",
+      "trades": [
+        "Window Tinting"
+      ]
+    },
+    {
+      "name": "Titan Seamless Gutters & Screen",
+      "phone": "(352) 844-5909",
+      "trades": [
+        "Gutters"
+      ]
+    },
+    {
+      "name": "Tricorn Appliance Repair LLC",
+      "phone": "(352) 657-9307",
+      "trades": [
+        "Appliance Repair"
+      ]
+    },
+    {
+      "name": "Trident Pool Solutions",
+      "phone": "(352) 566-1585",
+      "trades": [
+        "Pool Builders",
+        "Pool Service & Repair"
+      ]
+    },
+    {
+      "name": "Triple Star Property Maintenance LLC",
+      "phone": "(352) 561-8777",
+      "trades": [
+        "Lawn & Landscaping"
+      ]
+    },
+    {
+      "name": "Ultimate Granite & Quartz the Villages",
+      "phone": "(352) 748-1133",
+      "trades": [
+        "Cabinets & Countertops"
+      ]
+    },
+    {
+      "name": "Ultimate Quartz & Granite",
+      "phone": "(352) 861-8200",
+      "trades": [
+        "Cabinets & Countertops"
+      ]
+    },
+    {
+      "name": "Unique Quality Furniture, Moving & Delivery",
+      "phone": "(352) 433-3088",
+      "trades": [
+        "Movers"
+      ]
+    },
+    {
+      "name": "Village Cleaning Co.",
+      "phone": "(352) 525-2775",
+      "trades": [
+        "House Cleaning & Maids"
+      ]
+    },
+    {
+      "name": "Village Concrete Coatings LLC",
+      "phone": "(352) 459-8926",
+      "trades": [
+        "Garage Floor Coatings (Epoxy)",
+        "Pavers, Concrete & Paver Sealing"
+      ]
+    },
+    {
+      "name": "Village Elite Decorative Concrete",
+      "phone": "(352) 781-9011",
+      "trades": [
+        "Garage Floor Coatings (Epoxy)"
+      ]
+    },
+    {
+      "name": "Village Mover",
+      "phone": "(352) 751-2750",
+      "trades": [
+        "Movers"
+      ]
+    },
+    {
+      "name": "Village Plumber, LLC.",
+      "phone": "(352) 205-5262",
+      "trades": [
+        "Plumbing"
+      ]
+    },
+    {
+      "name": "VOLTHOM ELECTRIC, INC.",
+      "phone": "(352) 789-2454",
+      "trades": [
+        "Electrical",
+        "Generator Installation"
+      ]
+    },
+    {
+      "name": "Warren's Power Washing L.L.C",
+      "phone": "(352) 489-3339",
+      "trades": [
+        "Pressure Washing & Soft Washing"
+      ]
+    },
+    {
+      "name": "West Shore Home",
+      "phone": "(352) 306-5441",
+      "trades": [
+        "Kitchen & Bath Remodeling",
+        "Mobility & Bath Safety"
+      ]
+    },
+    {
+      "name": "Wholesome House Cleaning Services of Ocala",
+      "phone": "(352) 436-8551",
+      "trades": [
+        "House Cleaning & Maids"
+      ]
+    },
+    {
+      "name": "Wildlife Works of Central Florida LLC",
+      "phone": "(352) 717-8727",
+      "trades": [
+        "Pest Control"
+      ]
+    },
+    {
+      "name": "WJ Pool Construction",
+      "phone": "(352) 779-7277",
+      "trades": [
+        "Pool Builders"
+      ]
+    },
+    {
+      "name": "Your Cabinet Source, Inc.",
+      "phone": "(352) 268-4007",
+      "trades": [
+        "Cabinets & Countertops"
+      ]
+    },
+    {
+      "name": "Yumad Locksmith Inc.",
+      "phone": "(352) 462-3313",
+      "trades": [
+        "Locksmith"
+      ]
+    }
+  ]
+}
