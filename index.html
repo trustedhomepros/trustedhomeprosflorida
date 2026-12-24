@@ -1315,7 +1315,7 @@
       {
         name: "Spa Kingdom Inc",
         featured: true,
-        logo: "images/featured/spa-kingdom-inc/logo.jpg",
+        logo: "images/featured/spa-kingdom-inc/logo.png",
         website: "http://www.spakingdom.com/",
         quote: "https://www.spakingdom.com/contact-us/",
         category: "Pool Service & Repair",
@@ -1329,7 +1329,6 @@
         name: "McCall Pest & Wildlife - Ocala",
         featured: true,
         logo: "images/featured/mccall-pest-wildlife-ocala/logo.png",
-        logoBg: "#0A524A",
         website: "https://www.mccallservice.com/our-service-areas/ocala-pest-control/",
         quote: "https://www.mccallservice.com/contact-us/",
         category: "Pest Control",
@@ -1356,7 +1355,7 @@
         name: "O7 Garage Doors",
         featured: true,
         logo: "images/featured/o7-garage-doors/logo.png",
-        logoBg: "#0A524A",
+        logoBg: "#111827",
         website: "https://o7garagedoors.com/",
         category: "Garage Doors",
         desc: "Garage door repair & installation • BBB A+",
@@ -1381,7 +1380,7 @@
       {
         name: "Browning's Aluminum and Screen Repair / Seamless Gutters.",
         featured: true,
-        logo: "images/featured/browning-s-aluminum-and-screen-repair-seamless-gutters/logo.jpg",
+        logo: "images/featured/browning-s-aluminum-and-screen-repair-seamless-gutters/logo.png",
         website: "https://www.browningsaluminum.com/",
         quote: "https://www.browningsaluminum.com/contact-us/",
         category: "Gutters",
@@ -1432,7 +1431,7 @@
       {
         name: "Browning's Aluminum and Screen Repair / Seamless Gutters.",
         featured: true,
-        logo: "images/featured/browning-s-aluminum-and-screen-repair-seamless-gutters/logo.jpg",
+        logo: "images/featured/browning-s-aluminum-and-screen-repair-seamless-gutters/logo.png",
         website: "https://www.browningsaluminum.com/",
         quote: "https://www.browningsaluminum.com/contact-us/",
         category: "Screen Enclosures & Lanai",
@@ -1446,6 +1445,7 @@
         name: "Florida Legacy Construction LLC",
         featured: true,
         logo: "images/featured/florida-legacy-construction-llc/logo.jpg",
+        logoBg: "#F7F7F7",
         website: "https://floridalegacyconstruction.com/",
         quote: "https://floridalegacyconstruction.com/contact/",
         category: "Kitchen & Bath Remodeling",
@@ -1677,6 +1677,7 @@
         name: "352 Movers LLC",
         featured: true,
         logo: "images/featured/352-movers-llc/logo.png",
+        logoBg: "#A91114",
         website: "https://352movers.com/",
         quote: "https://352movers.com/contact-us/",
         category: "Movers",
@@ -1727,7 +1728,7 @@
       {
         name: "Awesome TV Mounting Ocala",
         featured: true,
-        logo: "images/featured/awesome-tv-mounting-ocala/logo.jpg",
+        logo: "images/featured/awesome-tv-mounting-ocala/logo.png",
         website: "https://awesometvmounting.com/ocala-tv-mounting",
         category: "Tech Help & TV Mounting",
         desc: "Tech help • TV mounting",
@@ -3670,7 +3671,7 @@
         div.dataset.featured = 'true';
         const initials = l.name.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
         const logoBox = l.logo
-          ? `<span class="inline-flex h-16 w-28 items-center justify-center overflow-hidden rounded-xl p-2 ring-1 ring-[#E4DCC8]" style="background:${l.logoBg || '#FFFFFF'}">${logoPicture(l.logo, l.name, 'h-16 w-28 object-contain')}</span>`
+          ? `<span class="inline-flex h-20 w-36 shrink-0 items-center justify-center overflow-hidden rounded-xl p-2 ring-1 ring-[#E4DCC8]" style="background:${l.logoBg || '#FFFFFF'}">${logoPicture(l.logo, l.name, 'h-full w-full object-contain')}</span>`
           : `<div class="h-16 w-16 rounded-2xl bg-[#F3EEE3] ring-1 ring-[#C8B48A] flex flex-col items-center justify-center text-[#0A524A]" title="Logo or photo"><span class="text-xl font-extrabold">${esc(initials)}</span><span class="text-[10px] uppercase tracking-wide">Logo</span></div>`;
         const callBtn = `<a href="tel:${l.phone}" data-click-type="call" data-link-url="tel:${l.phone}"
             class="block w-full text-center bg-[#0A524A] hover:bg-[#063C36] text-white font-bold py-2.5 rounded-2xl text-base"><svg class="thp-call-ico" aria-hidden="true" focusable="false" viewBox="0 0 512 512" fill="currentColor"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg> Call ${esc(l.phone)}</a>`;
@@ -3883,7 +3884,7 @@
           // ── Featured Pro (paid) card ──
           const initials = l.name.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
           const logoBox = l.logo
-            ? `<span class="inline-flex h-24 w-36 items-center justify-center overflow-hidden rounded-xl p-2 ring-1 ring-[#E4DCC8]" style="background:${l.logoBg || '#FFFFFF'}">${logoPicture(l.logo, l.name, 'h-24 w-36 object-contain')}</span>`
+            ? `<span class="inline-flex h-24 w-40 shrink-0 items-center justify-center overflow-hidden rounded-xl p-2 ring-1 ring-[#E4DCC8]" style="background:${l.logoBg || '#FFFFFF'}">${logoPicture(l.logo, l.name, 'h-full w-full object-contain')}</span>`
             : `<div class="h-20 w-20 rounded-2xl bg-[#F3EEE3] ring-1 ring-[#C8B48A] flex flex-col items-center justify-center text-[#0A524A]" title="Logo or photo"><span class="text-2xl font-extrabold">${esc(initials)}</span><span class="text-[10px] uppercase tracking-wide">Logo</span></div>`;
           const linkBtn = (href, label, type) => href
             ? `<a href="${esc(href)}" target="_blank" rel="noopener" data-click-type="${type}" data-link-url="${esc(href)}"
