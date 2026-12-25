@@ -47,6 +47,12 @@
     .hamburger-menu { display: none; position: fixed; inset: 0; background: #0A524A; z-index: 100; padding: 2rem; flex-direction: column; justify-content: center; align-items: center; gap: 1.5rem; overflow-y: auto; }
     .hamburger-menu.open { display: flex; }
 </style>
+  <style id="thp6-home">
+  #howWeVet{padding-top:1.25rem;padding-bottom:1.25rem}
+  .thp6-title{color:#0A524A;font-weight:800;font-size:1.6rem;line-height:1.2;margin:0 0 .35rem}
+  .thp6-sub{color:#2B2E2A;font-size:1rem;line-height:1.5;margin:0 auto .9rem;max-width:36rem}
+  @media (min-width:640px){.thp6-title{font-size:1.9rem}}
+</style>
 </head>
 <body class="bg-white text-[#2B2E2A]" data-pwa-banner="on">
   <div class="hamburger-menu" id="mobileMenu">
@@ -107,6 +113,16 @@
     </div>
     <div id="searchResultsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </section>
+
+  <!-- how-we-vet:start (6-Point Vetting System) -->
+  <section id="howWeVet" class="bg-white" aria-label="Our 6-Point Vetting System">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="thp6-title">Our 6-Point Vetting System</h2>
+      <p class="thp6-sub">Every business listed here, free or paid, is checked against the same six points, so you don&rsquo;t have to do the homework yourself.</p>
+      <a href="/our-standards.html" class="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-[#0A524A] hover:bg-[#063C36] text-white font-bold text-lg shadow-md">See how we vet &rsaquo;</a>
+    </div>
+  </section>
+  <!-- how-we-vet:end -->
 
   <section id="featuredSection" class="max-w-6xl mx-auto px-4 py-10">
     <div class="flex flex-wrap items-end justify-between gap-3 mb-2">
