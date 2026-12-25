@@ -25,6 +25,14 @@
     @media (max-width:767px){.thp-specials-btn{padding:.48rem .85rem;font-size:.88rem}}
     .hamburger-menu { display: none; position: fixed; inset: 0; background: #0A524A; z-index: 100; padding: 2rem; flex-direction: column; justify-content: center; align-items: center; gap: 1.5rem; overflow-y: auto; }
     .hamburger-menu.open { display: flex; }
+    /* Plans grid: match The Villages 4-card layout; 2x2 on iPad, 1 column on phones */
+    .plans-grid { padding-top: 0.75rem; }
+    .plan-cta { margin-top: auto; padding-top: 0.5rem; }
+    .plan-cta-notes { min-height: 6.75rem; }
+    .plan-btn { white-space: nowrap; }
+    .plan-popular, .plan-popular * { white-space: nowrap; }
+    .plans-grid .featured-badge.thp-seal-badge, .plans-grid .featured-badge.thp-seal-badge > span { white-space: nowrap; }
+    @media (max-width: 767px) { .plan-cta-notes { min-height: 0; } .plan-cta-notes:empty { display: none; } }
 </style>
 </head>
 <body class="bg-[#F8F5EE] text-[#2B2E2A]">
@@ -55,50 +63,121 @@
       </div>
     </div>
   </nav>
-  <main class="max-w-5xl mx-auto px-4 py-12">
-    <div class="text-center max-w-3xl mx-auto mb-10">
+  <main>
+  <section class="max-w-6xl mx-auto px-4 pt-12">
+    <div class="text-center max-w-3xl mx-auto">
       <p class="text-sm font-bold uppercase tracking-widest text-[#0A524A]">Ocala and surrounding areas</p>
       <h1 class="text-4xl font-extrabold text-[#0A524A] mt-1">Get Listed on Trusted Home Pros</h1>
       <p class="text-lg text-[#555555] mt-3">Every listed business passes our 6-Point Vetting System first. No pay-per-lead charges, no long-term contracts, cancel anytime.</p>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-white border border-[#E4DCC8] rounded-3xl p-6 shadow-sm flex flex-col">
-        <h2 class="text-2xl font-bold text-[#0A524A]">Free Vetted Listing</h2>
-        <p class="text-3xl font-extrabold text-[#063C36] mt-2">$0<span class="text-base font-normal text-[#555555]">/mo</span></p>
-        <ul class="mt-4 space-y-2 text-[#2B2E2A] text-base flex-1">
+  </section>
+
+  <!-- Plans -->
+  <section class="max-w-6xl mx-auto px-4 pt-12 pb-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 plans-grid">
+
+      <!-- Free Plan -->
+      <div class="bg-white shadow-md rounded-3xl p-6 border border-[#E4DCC8] flex flex-col">
+        <h2 class="text-2xl font-bold text-[#0A524A] mb-2">Free Vetted Listing</h2>
+        <p class="text-5xl font-bold text-[#2B2E2A] mb-2">$0<span class="text-xl font-normal">/mo</span></p>
+        <p class="text-[#555555] text-sm mb-6">Great way to get started</p>
+        <ul class="space-y-3 text-[#2B2E2A] text-base mb-6 flex-1">
           <li>&#10003; Direct Call button</li>
           <li>&#10003; Google rating &amp; See Google reviews link</li>
           <li>&#10003; Trade, city, license &amp; BBB standing</li>
         </ul>
-        <a href="/ocala/apply.html?plan=free" class="mt-6 block text-center bg-[#F3EEE3] hover:bg-[#E8E0CC] text-[#0A524A] font-bold py-3 rounded-2xl text-lg">Apply for Free Listing</a>
+        <div class="plan-cta">
+        <a href="/ocala/apply.html?plan=free" class="plan-btn block w-full text-center bg-[#F3EEE3] hover:bg-[#E8E0CC] text-[#0A524A] font-bold py-4 rounded-2xl text-lg">Apply for Free Listing</a>
+        <div class="mt-3 text-[#555555] text-sm text-center plan-cta-notes" aria-hidden="true"></div>
+        </div>
       </div>
-      <div class="featured-card rounded-3xl p-6 shadow-lg flex flex-col">
-        <span class="featured-badge thp-seal-badge"><svg class="thp-seal" viewBox="0 0 100 100" width="36" height="36" role="img" aria-label="Featured"><defs><linearGradient id="thpGoldMetal" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset="0.22" stop-color="#FFD54A"/><stop offset="0.5" stop-color="#F2BE2E"/><stop offset="0.78" stop-color="#D4A017"/><stop offset="1" stop-color="#B8860B"/></linearGradient><radialGradient id="thpGoldFace" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#FFF6C2"/><stop offset="0.45" stop-color="#FFD84F"/><stop offset="1" stop-color="#E0AC1B"/></radialGradient></defs><polygon points="50.00,1.00 55.55,7.86 62.68,2.67 66.26,10.74 74.50,7.56 75.87,16.28 84.65,15.35 83.72,24.13 92.44,25.50 89.26,33.74 97.33,37.32 92.14,44.45 99.00,50.00 92.14,55.55 97.33,62.68 89.26,66.26 92.44,74.50 83.72,75.87 84.65,84.65 75.87,83.72 74.50,92.44 66.26,89.26 62.68,97.33 55.55,92.14 50.00,99.00 44.45,92.14 37.32,97.33 33.74,89.26 25.50,92.44 24.13,83.72 15.35,84.65 16.28,75.87 7.56,74.50 10.74,66.26 2.67,62.68 7.86,55.55 1.00,50.00 7.86,44.45 2.67,37.32 10.74,33.74 7.56,25.50 16.28,24.13 15.35,15.35 24.13,16.28 25.50,7.56 33.74,10.74 37.32,2.67 44.45,7.86" fill="url(#thpGoldMetal)" stroke="#A87B0C" stroke-width="1" stroke-linejoin="round"/><circle cx="50" cy="50" r="39" fill="url(#thpGoldFace)" stroke="#B8860B" stroke-width="1.6"/><circle cx="50" cy="50" r="35" fill="none" stroke="#FFF3B0" stroke-width="1.2" opacity="0.9"/><g transform="translate(50 50) scale(0.098) translate(-499.5 -516)" fill="#063C36"><rect x="294" y="268" width="411" height="103"/><rect x="440" y="371" width="120" height="393"/></g></svg><span>Most Popular</span></span>
-        <h2 class="text-2xl font-bold text-[#0A524A] mt-2">Featured Pro &bull; 1 Trade</h2>
-        <p class="text-3xl font-extrabold text-[#063C36] mt-2">$129<span class="text-base font-normal text-[#555555]">/mo</span></p>
-        <ul class="mt-4 space-y-2 text-[#2B2E2A] text-base flex-1">
+
+      <!-- Featured 1 Trade -->
+      <!-- All paid-plan buttons go to /ocala/apply.html so trades are checked before payment. -->
+      <div class="featured-card shadow-lg rounded-3xl p-6 relative flex flex-col">
+        <div class="plan-popular absolute -top-4 left-1/2 -translate-x-1/2 bg-[#0A524A] text-white font-bold px-6 py-1 rounded-full text-sm whitespace-nowrap"><svg class="thp-seal" viewBox="0 0 100 100" width="18" height="18" style="display:inline-block;vertical-align:-4px;margin-right:4px" role="img" aria-label="Featured"><defs><linearGradient id="thpGoldMetal" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset="0.22" stop-color="#FFD54A"/><stop offset="0.5" stop-color="#F2BE2E"/><stop offset="0.78" stop-color="#D4A017"/><stop offset="1" stop-color="#B8860B"/></linearGradient><radialGradient id="thpGoldFace" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#FFF6C2"/><stop offset="0.45" stop-color="#FFD84F"/><stop offset="1" stop-color="#E0AC1B"/></radialGradient></defs><polygon points="50.00,1.00 55.55,7.86 62.68,2.67 66.26,10.74 74.50,7.56 75.87,16.28 84.65,15.35 83.72,24.13 92.44,25.50 89.26,33.74 97.33,37.32 92.14,44.45 99.00,50.00 92.14,55.55 97.33,62.68 89.26,66.26 92.44,74.50 83.72,75.87 84.65,84.65 75.87,83.72 74.50,92.44 66.26,89.26 62.68,97.33 55.55,92.14 50.00,99.00 44.45,92.14 37.32,97.33 33.74,89.26 25.50,92.44 24.13,83.72 15.35,84.65 16.28,75.87 7.56,74.50 10.74,66.26 2.67,62.68 7.86,55.55 1.00,50.00 7.86,44.45 2.67,37.32 10.74,33.74 7.56,25.50 16.28,24.13 15.35,15.35 24.13,16.28 25.50,7.56 33.74,10.74 37.32,2.67 44.45,7.86" fill="url(#thpGoldMetal)" stroke="#A87B0C" stroke-width="1" stroke-linejoin="round"/><circle cx="50" cy="50" r="39" fill="url(#thpGoldFace)" stroke="#B8860B" stroke-width="1.6"/><circle cx="50" cy="50" r="35" fill="none" stroke="#FFF3B0" stroke-width="1.2" opacity="0.9"/><g transform="translate(50 50) scale(0.098) translate(-499.5 -516)" fill="#063C36"><rect x="294" y="268" width="411" height="103"/><rect x="440" y="371" width="120" height="393"/></g></svg> MOST POPULAR</div>
+        <div class="mb-2"><span class="featured-badge thp-seal-badge" style="margin-left:0"><svg class="thp-seal" viewBox="0 0 100 100" width="36" height="36" role="img" aria-label="Featured"><defs><linearGradient id="thpGoldMetal" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset="0.22" stop-color="#FFD54A"/><stop offset="0.5" stop-color="#F2BE2E"/><stop offset="0.78" stop-color="#D4A017"/><stop offset="1" stop-color="#B8860B"/></linearGradient><radialGradient id="thpGoldFace" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#FFF6C2"/><stop offset="0.45" stop-color="#FFD84F"/><stop offset="1" stop-color="#E0AC1B"/></radialGradient></defs><polygon points="50.00,1.00 55.55,7.86 62.68,2.67 66.26,10.74 74.50,7.56 75.87,16.28 84.65,15.35 83.72,24.13 92.44,25.50 89.26,33.74 97.33,37.32 92.14,44.45 99.00,50.00 92.14,55.55 97.33,62.68 89.26,66.26 92.44,74.50 83.72,75.87 84.65,84.65 75.87,83.72 74.50,92.44 66.26,89.26 62.68,97.33 55.55,92.14 50.00,99.00 44.45,92.14 37.32,97.33 33.74,89.26 25.50,92.44 24.13,83.72 15.35,84.65 16.28,75.87 7.56,74.50 10.74,66.26 2.67,62.68 7.86,55.55 1.00,50.00 7.86,44.45 2.67,37.32 10.74,33.74 7.56,25.50 16.28,24.13 15.35,15.35 24.13,16.28 25.50,7.56 33.74,10.74 37.32,2.67 44.45,7.86" fill="url(#thpGoldMetal)" stroke="#A87B0C" stroke-width="1" stroke-linejoin="round"/><circle cx="50" cy="50" r="39" fill="url(#thpGoldFace)" stroke="#B8860B" stroke-width="1.6"/><circle cx="50" cy="50" r="35" fill="none" stroke="#FFF3B0" stroke-width="1.2" opacity="0.9"/><g transform="translate(50 50) scale(0.098) translate(-499.5 -516)" fill="#063C36"><rect x="294" y="268" width="411" height="103"/><rect x="440" y="371" width="120" height="393"/></g></svg><span>Featured</span></span></div>
+        <h2 class="text-2xl font-bold text-[#0A524A] mb-2">Featured: 1 Trade</h2>
+        <p class="text-5xl font-bold text-[#0A524A] mb-2">$129<span class="text-xl font-normal text-[#2B2E2A]">/mo</span></p>
+        <p class="text-[#555555] text-sm mb-6">Featured in one Ocala trade</p>
+        <ul class="space-y-3 text-[#2B2E2A] text-base mb-6 flex-1">
           <li>&#10003; Top placement in your Ocala trade</li>
           <li>&#10003; Official logo, gold border &amp; Featured seal</li>
           <li>&#10003; Website button, Get a Quote &amp; social links</li>
           <li>&#10003; Public Google review summary box</li>
           <li>&#10003; Rotating homepage Featured placement</li>
         </ul>
-        <a href="/ocala/apply.html?plan=1trade" class="mt-6 block text-center bg-[#0A524A] hover:bg-[#063C36] text-white font-bold py-3 rounded-2xl text-lg">Apply for 1-Trade Featured</a>
+        <div class="plan-cta">
+        <a href="/ocala/apply.html?plan=1trade" class="plan-btn block w-full text-center bg-[#0A524A] hover:bg-[#063C36] text-white font-bold py-4 rounded-2xl text-lg">Upgrade</a>
+        <div class="mt-3 text-[#555555] text-sm text-center plan-cta-notes">
+          <p>You&rsquo;ll choose your trades next. If they match your current listing, you can pay right away.</p>
+        </div>
+        </div>
       </div>
-      <div class="bg-white border-2 border-[#0A524A] rounded-3xl p-6 shadow-sm flex flex-col">
-        <h2 class="text-2xl font-bold text-[#0A524A]">Multi-Trade Featured</h2>
-        <p class="text-3xl font-extrabold text-[#063C36] mt-2">$179<span class="text-base font-normal text-[#555555]">/mo (2 trades)</span></p>
-        <p class="text-sm text-[#555555] mt-1">3+ trades: $199/mo (approval first)</p>
-        <p class="text-sm mt-1"><a href="/ocala/apply.html?plan=3plus" class="text-[#0A524A] underline font-semibold">Request approval for 3+ trades</a></p>
-        <ul class="mt-4 space-y-2 text-[#2B2E2A] text-base flex-1">
-          <li>&#10003; Everything in Featured Pro across multiple trades</li>
+
+      <!-- Featured 2 Trades -->
+      <div class="featured-card shadow-lg rounded-3xl p-6 relative flex flex-col">
+        <div class="mb-2"><span class="featured-badge thp-seal-badge" style="margin-left:0"><svg class="thp-seal" viewBox="0 0 100 100" width="36" height="36" role="img" aria-label="Featured"><defs><linearGradient id="thpGoldMetal" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset="0.22" stop-color="#FFD54A"/><stop offset="0.5" stop-color="#F2BE2E"/><stop offset="0.78" stop-color="#D4A017"/><stop offset="1" stop-color="#B8860B"/></linearGradient><radialGradient id="thpGoldFace" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#FFF6C2"/><stop offset="0.45" stop-color="#FFD84F"/><stop offset="1" stop-color="#E0AC1B"/></radialGradient></defs><polygon points="50.00,1.00 55.55,7.86 62.68,2.67 66.26,10.74 74.50,7.56 75.87,16.28 84.65,15.35 83.72,24.13 92.44,25.50 89.26,33.74 97.33,37.32 92.14,44.45 99.00,50.00 92.14,55.55 97.33,62.68 89.26,66.26 92.44,74.50 83.72,75.87 84.65,84.65 75.87,83.72 74.50,92.44 66.26,89.26 62.68,97.33 55.55,92.14 50.00,99.00 44.45,92.14 37.32,97.33 33.74,89.26 25.50,92.44 24.13,83.72 15.35,84.65 16.28,75.87 7.56,74.50 10.74,66.26 2.67,62.68 7.86,55.55 1.00,50.00 7.86,44.45 2.67,37.32 10.74,33.74 7.56,25.50 16.28,24.13 15.35,15.35 24.13,16.28 25.50,7.56 33.74,10.74 37.32,2.67 44.45,7.86" fill="url(#thpGoldMetal)" stroke="#A87B0C" stroke-width="1" stroke-linejoin="round"/><circle cx="50" cy="50" r="39" fill="url(#thpGoldFace)" stroke="#B8860B" stroke-width="1.6"/><circle cx="50" cy="50" r="35" fill="none" stroke="#FFF3B0" stroke-width="1.2" opacity="0.9"/><g transform="translate(50 50) scale(0.098) translate(-499.5 -516)" fill="#063C36"><rect x="294" y="268" width="411" height="103"/><rect x="440" y="371" width="120" height="393"/></g></svg><span>Featured</span></span></div>
+        <h2 class="text-2xl font-bold text-[#0A524A] mb-2">Featured: 2 Trades</h2>
+        <p class="text-5xl font-bold text-[#0A524A] mb-2">$179<span class="text-xl font-normal text-[#2B2E2A]">/mo</span></p>
+        <p class="text-[#555555] text-sm mb-6">Featured in two Ocala trades</p>
+        <ul class="space-y-3 text-[#2B2E2A] text-base mb-6 flex-1">
+          <li>&#10003; Everything in Featured: 1 Trade</li>
+          <li>&#10003; Featured in 2 Ocala trades</li>
+          <li>&#10003; Top placement in both trades</li>
           <li>&#10003; Each trade vetted individually</li>
           <li>&#10003; Month-to-month, cancel anytime</li>
         </ul>
-        <a href="/ocala/apply.html?plan=2trades" class="mt-6 block text-center bg-[#F0BE2C] hover:bg-[#E0AC1B] text-[#063C36] font-bold py-3 rounded-2xl text-lg">Apply for Multi-Trade</a>
+        <div class="plan-cta">
+        <a href="/ocala/apply.html?plan=2trades" class="plan-btn block w-full text-center bg-[#0A524A] hover:bg-[#063C36] text-white font-bold py-4 rounded-2xl text-lg">Upgrade</a>
+        <div class="mt-3 text-[#555555] text-sm text-center plan-cta-notes">
+          <p>You&rsquo;ll choose your trades next. If they match your current listing, you can pay right away.</p>
+        </div>
+        </div>
+      </div>
+
+      <!-- Featured 3+ Trades -->
+      <div class="featured-card shadow-lg rounded-3xl p-6 relative flex flex-col">
+        <div class="mb-2"><span class="featured-badge thp-seal-badge" style="margin-left:0"><svg class="thp-seal" viewBox="0 0 100 100" width="36" height="36" role="img" aria-label="Featured"><defs><linearGradient id="thpGoldMetal" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset="0.22" stop-color="#FFD54A"/><stop offset="0.5" stop-color="#F2BE2E"/><stop offset="0.78" stop-color="#D4A017"/><stop offset="1" stop-color="#B8860B"/></linearGradient><radialGradient id="thpGoldFace" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#FFF6C2"/><stop offset="0.45" stop-color="#FFD84F"/><stop offset="1" stop-color="#E0AC1B"/></radialGradient></defs><polygon points="50.00,1.00 55.55,7.86 62.68,2.67 66.26,10.74 74.50,7.56 75.87,16.28 84.65,15.35 83.72,24.13 92.44,25.50 89.26,33.74 97.33,37.32 92.14,44.45 99.00,50.00 92.14,55.55 97.33,62.68 89.26,66.26 92.44,74.50 83.72,75.87 84.65,84.65 75.87,83.72 74.50,92.44 66.26,89.26 62.68,97.33 55.55,92.14 50.00,99.00 44.45,92.14 37.32,97.33 33.74,89.26 25.50,92.44 24.13,83.72 15.35,84.65 16.28,75.87 7.56,74.50 10.74,66.26 2.67,62.68 7.86,55.55 1.00,50.00 7.86,44.45 2.67,37.32 10.74,33.74 7.56,25.50 16.28,24.13 15.35,15.35 24.13,16.28 25.50,7.56 33.74,10.74 37.32,2.67 44.45,7.86" fill="url(#thpGoldMetal)" stroke="#A87B0C" stroke-width="1" stroke-linejoin="round"/><circle cx="50" cy="50" r="39" fill="url(#thpGoldFace)" stroke="#B8860B" stroke-width="1.6"/><circle cx="50" cy="50" r="35" fill="none" stroke="#FFF3B0" stroke-width="1.2" opacity="0.9"/><g transform="translate(50 50) scale(0.098) translate(-499.5 -516)" fill="#063C36"><rect x="294" y="268" width="411" height="103"/><rect x="440" y="371" width="120" height="393"/></g></svg><span>Featured</span></span></div>
+        <h2 class="text-2xl font-bold text-[#0A524A] mb-2">Featured: 3+ Trades</h2>
+        <p class="text-5xl font-bold text-[#0A524A] mb-2">$199<span class="text-xl font-normal text-[#2B2E2A]">/mo</span></p>
+        <p class="text-[#555555] text-sm mb-6">Featured in three or more Ocala trades</p>
+        <ul class="space-y-3 text-[#2B2E2A] text-base mb-6 flex-1">
+          <li>&#10003; Everything in Featured: 2 Trades</li>
+          <li>&#10003; Featured in 3+ Ocala trades</li>
+          <li>&#10003; Top placement in every trade you serve</li>
+          <li>&#10003; Each trade vetted individually</li>
+          <li>&#10003; Month-to-month, cancel anytime</li>
+        </ul>
+        <div class="plan-cta">
+        <a href="/ocala/apply.html?plan=3plus" class="plan-btn block w-full text-center bg-[#0A524A] hover:bg-[#063C36] text-white font-bold py-4 rounded-2xl text-lg">Request Approval</a>
+        <div class="mt-3 text-[#555555] text-sm text-center plan-cta-notes">
+          <p>You&rsquo;ll choose your trades next. This plan is subject to approval. We&rsquo;ll review your request before any payment is taken.</p>
+        </div>
+        </div>
+      </div>
+
+    </div>
+    <p class="mt-8 max-w-3xl mx-auto text-center text-[#2B2E2A] text-base bg-[#FBF0D3] border border-[#C8B48A] rounded-2xl px-5 py-3"><svg class="thp-seal" viewBox="0 0 100 100" width="18" height="18" style="display:inline-block;vertical-align:-4px;margin-right:4px" role="img" aria-label="Featured"><defs><linearGradient id="thpGoldMetal" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset="0.22" stop-color="#FFD54A"/><stop offset="0.5" stop-color="#F2BE2E"/><stop offset="0.78" stop-color="#D4A017"/><stop offset="1" stop-color="#B8860B"/></linearGradient><radialGradient id="thpGoldFace" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#FFF6C2"/><stop offset="0.45" stop-color="#FFD84F"/><stop offset="1" stop-color="#E0AC1B"/></radialGradient></defs><polygon points="50.00,1.00 55.55,7.86 62.68,2.67 66.26,10.74 74.50,7.56 75.87,16.28 84.65,15.35 83.72,24.13 92.44,25.50 89.26,33.74 97.33,37.32 92.14,44.45 99.00,50.00 92.14,55.55 97.33,62.68 89.26,66.26 92.44,74.50 83.72,75.87 84.65,84.65 75.87,83.72 74.50,92.44 66.26,89.26 62.68,97.33 55.55,92.14 50.00,99.00 44.45,92.14 37.32,97.33 33.74,89.26 25.50,92.44 24.13,83.72 15.35,84.65 16.28,75.87 7.56,74.50 10.74,66.26 2.67,62.68 7.86,55.55 1.00,50.00 7.86,44.45 2.67,37.32 10.74,33.74 7.56,25.50 16.28,24.13 15.35,15.35 24.13,16.28 25.50,7.56 33.74,10.74 37.32,2.67 44.45,7.86" fill="url(#thpGoldMetal)" stroke="#A87B0C" stroke-width="1" stroke-linejoin="round"/><circle cx="50" cy="50" r="39" fill="url(#thpGoldFace)" stroke="#B8860B" stroke-width="1.6"/><circle cx="50" cy="50" r="35" fill="none" stroke="#FFF3B0" stroke-width="1.2" opacity="0.9"/><g transform="translate(50 50) scale(0.098) translate(-499.5 -516)" fill="#063C36"><rect x="294" y="268" width="411" height="103"/><rect x="440" y="371" width="120" height="393"/></g></svg> <strong>Fair placement:</strong> When more than one Featured Pro serves a trade, we shuffle their order on every visit so every partner gets equal time at the top. They also take turns in the homepage showcase, a fresh group every visit.</p>
+    <p class="mt-4 max-w-3xl mx-auto text-center text-[#2B2E2A] text-base bg-white border border-[#C9BFA8] rounded-2xl px-5 py-3">We only list a company under trades its business name makes clear, so homeowners aren&rsquo;t confused.</p>
+  </section>
+
+  <!-- Listing Standards / Apply -->
+  <section class="max-w-3xl mx-auto px-4 pb-12">
+    <div class="bg-white border border-[#E4DCC8] rounded-3xl p-8 text-center">
+      <h2 class="text-3xl font-bold mb-3 text-[#0A524A]">Every business is reviewed</h2>
+      <p class="text-[#2B2E2A] text-lg mb-3">To be listed, free or paid, every business is checked against our <a href="/our-standards.html" class="text-[#0A524A] underline font-semibold">Listing Standards</a> with our 6-Point Vetting System: Florida business registration, state license checks for licensed trades, BBB standing and complaints, local service area and phone, customer review track record, and ongoing re-checks. Newer or smaller local businesses with only a few reviews can still qualify if they meet the other standards. Listings are checked regularly and may be removed if standards lapse.</p>
+      <p class="text-[#2B2E2A] text-lg mb-6">New to the directory? Send us an application and we&rsquo;ll review it before approving your listing.</p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <a href="/ocala/apply.html" class="inline-block bg-[#0A524A] hover:bg-[#063C36] text-white font-bold px-8 py-4 rounded-2xl text-lg">&#128221; Apply to be listed</a>
+        <a href="/our-standards.html" class="inline-block bg-white hover:bg-[#F3EEE3] text-[#0A524A] border-2 border-[#0A524A] font-bold px-8 py-4 rounded-2xl text-lg">View Listing Standards</a>
       </div>
     </div>
-    <p class="text-center text-sm text-[#555555] mt-8">Questions? Call <a href="tel:(352) 825-6754" class="underline text-[#0A524A] font-semibold">(352) 825-6754</a> or email <a href="mailto:info@trustedhomeprosflorida.com" class="underline text-[#0A524A] font-semibold">info@trustedhomeprosflorida.com</a>.</p>
+  </section>
+
+  <section class="max-w-3xl mx-auto px-4 pb-16 text-center">
+    <p class="text-[#555555] text-lg">Questions? Call <a href="tel:(352) 825-6754" class="underline text-[#0A524A] font-semibold">(352) 825-6754</a> or email <a href="mailto:info@trustedhomeprosflorida.com" class="underline text-[#0A524A] font-semibold">info@trustedhomeprosflorida.com</a>.</p>
+  </section>
   </main>
 <footer class="text-center text-white bg-[#0A524A] pt-10 pb-[max(4rem,calc(2.5rem+env(safe-area-inset-bottom)))] text-base px-4">
     <div class="max-w-5xl mx-auto mb-6">
