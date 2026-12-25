@@ -103,8 +103,7 @@
 </style>
   <style>
     #prosGrid[hidden], #sectionTitle[hidden], #findYourPro[hidden] { display: none !important; }
-    /* Homepage trim: 4 Featured Pros on phones, 6 (3x2) on tablet/desktop */
-    @media (max-width: 767px) { #featuredShowcase > :nth-child(n+5) { display: none !important; } }
+    /* Homepage Featured showcase: exactly 4 cards (2x2 on tablet/desktop, 1 column on phones) */
     #findTradeLinks a { display:flex; align-items:center; justify-content:flex-start; text-align:left; }
     @media (max-width: 640px) {
       #findTradeLinks a { min-height:48px; }
@@ -198,7 +197,7 @@
   <section id="featuredShowcaseSection" class="max-w-6xl mx-auto px-4 pt-10 pb-2" style="visibility:hidden">
     <h3 class="text-3xl font-bold mb-2 text-center text-[#0A524A]">Featured Pros</h3>
     <p class="text-center text-[#555555] text-base mb-8">A fresh group every visit. <a href="specials.html" class="text-[#0A524A] font-semibold underline whitespace-nowrap">🏷️ This Month&rsquo;s Specials</a></p>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="featuredShowcase"></div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="featuredShowcase"></div>
   </section>
   <noscript><style>#featuredShowcaseSection{visibility:visible!important}</style></noscript>
 
@@ -3652,7 +3651,7 @@
       const sec = document.getElementById('featuredShowcaseSection');
       if (!grid || !sec || !window.THPRotate) return;
       const companies = featuredCompanies();
-      const slice = THPRotate.showcaseSlice(companies, now, 6);
+      const slice = THPRotate.showcaseSlice(companies, now, 4);
       grid.innerHTML = '';
       slice.forEach(l => {
         const div = document.createElement('div');
@@ -3668,6 +3667,10 @@
         }
         const cats = (l.categories && l.categories.length) ? l.categories : (l.category ? [l.category] : []);
         const catPills = cats.map(c => `<span class="text-sm bg-[#F3EEE3] text-[#0A524A] px-3 py-1 rounded-full">${esc(c)}</span>`).join('');
+        // Verified Google review summary, same box as the Featured cards on trade pages and search results.
+        const summary = rv && rv.summary
+          ? `<p class="text-[#2B2E2A] text-sm mt-3 bg-[#F8F5EE] rounded-2xl p-3">“${esc(rv.summary)}” <span class="block text-xs text-[#666666] mt-1">Summary of public Google reviews, updated ${esc(rv.updated_label || REVIEWS_UPDATED)}</span></p>`
+          : '';
         div.dataset.contractorName = l.name;
         div.dataset.contractorCategory = cats.join('|');
         div.dataset.featured = 'true';
@@ -3694,6 +3697,7 @@
           ${ratingLine}
           <div class="flex items-center flex-wrap gap-1 mt-3">${catPills}</div>
           <p class="text-[#555555] text-sm mt-2 break-words">📍 ${esc(l.location || '')}</p>
+          ${summary}
           <div class="mt-auto pt-4 min-w-0">
             <div class="grid grid-cols-1 gap-2">${callBtn}${quoteBtn}${siteBtn}</div>
             ${profileBlocks(l, rv, { compact: true })}

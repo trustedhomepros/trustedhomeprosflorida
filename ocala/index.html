@@ -116,10 +116,7 @@
       </div>
       <a href="/our-standards.html" class="text-[#0A524A] font-semibold underline text-sm">🛡️ How we vet</a>
     </div>
-    <div id="featuredGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-5"></div>
-    <div class="text-center mt-6">
-      <button id="showAllFeaturedBtn" type="button" class="inline-block bg-[#F3EEE3] hover:bg-[#E8E0CC] text-[#0A524A] font-bold px-6 py-3 rounded-2xl text-base border border-[#C9BFA8]">Show more Featured pros</button>
-    </div>
+    <div id="featuredGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-5"></div>
   </section>
 
   <section id="findTradeLinks" class="bg-[#FBF9F4] border-y border-[#E4DCC8] py-12 px-4">
@@ -352,19 +349,17 @@
         [allFeatured[i], allFeatured[j]] = [allFeatured[j], allFeatured[i]];
       }
     }
-    let showingAllFeat = false;
+    // Homepage Featured showcase: exactly 4 Featured pros, a fresh group on every
+    // visit (same rotation as The Villages homepage). Search results are not capped.
+    const FEATURED_SHOWCASE_SIZE = 4;
     function renderFeatured() {
       const grid = document.getElementById('featuredGrid');
-      const slice = showingAllFeat ? allFeatured : allFeatured.slice(0, 9);
+      const slice = (window.THPRotate && typeof THPRotate.showcaseSlice === 'function')
+        ? THPRotate.showcaseSlice(allFeatured, undefined, FEATURED_SHOWCASE_SIZE)
+        : allFeatured.slice(0, FEATURED_SHOWCASE_SIZE);
       grid.innerHTML = slice.map(renderCard).join('');
-      const btn = document.getElementById('showAllFeaturedBtn');
-      if (btn) btn.style.display = showingAllFeat || allFeatured.length <= 9 ? 'none' : 'inline-block';
     }
     renderFeatured();
-    document.getElementById('showAllFeaturedBtn')?.addEventListener('click', function () {
-      showingAllFeat = true;
-      renderFeatured();
-    });
 
     function runSearch() {
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
