@@ -1,6 +1,6 @@
 # Trusted Home Pros
 
-> Trusted Home Pros is an independent directory of vetted local home service pros serving homeowners in The Villages and surrounding areas in Florida.
+> Trusted Home Pros is an independent directory of vetted local home service pros serving homeowners in The Villages and surrounding areas and in Ocala and surrounding areas in Florida.
 
 Every business listed, free or paid, is checked with our 6-Point Vetting System: Florida business registration, state license checks for licensed trades, BBB standing and complaints, local service area and phone, customer review track record, and ongoing re-checks. If a business has a BBB profile, it must have a BBB grade of B or better with no more than 2 BBB complaints in the past 12 months. As part of the customer review track record, a business needs a Google rating of 4.5 stars or higher. Listings are checked regularly. Meeting the standards is a basic screen, not a guarantee or endorsement of any business. Trusted Home Pros is not affiliated with, endorsed by, or sponsored by The Villages or the Holding Company of The Villages, Inc.
 
@@ -12,6 +12,13 @@ Every business listed, free or paid, is checked with our 6-Point Vetting System:
 - [Get Listed](https://trustedhomeprosflorida.com/get-listed.html): listing information for businesses
 - [Hurricane Prep Checklist](https://trustedhomeprosflorida.com/hurricane-prep-checklist.html): free hurricane season checklist for local homeowners, including free sandbag sites and storm alerts
 - [New to The Villages Home Guide](https://trustedhomeprosflorida.com/new-to-the-villages-home-guide.html): home services new homeowners around The Villages usually need in the first few months
+
+## Homeowner guides
+
+- [Homeowner Guides](https://trustedhomeprosflorida.com/guides/): free local guides for homeowners in The Villages and surrounding areas and in Ocala and surrounding areas
+- [How to Check a Contractor License in Florida](https://trustedhomeprosflorida.com/guides/check-contractor-license-florida/): how to verify a Florida contractor license on the DBPR license search, certified vs registered licenses, Sunbiz, and warning signs before hiring
+- [Do You Need a Permit to Replace Your Roof?](https://trustedhomeprosflorida.com/guides/roof-replacement-permit-the-villages-ocala/): roof replacement permit rules for Sumter, Lake, and Marion counties, Lady Lake, and the City of Ocala, plus Villages architectural rules for roofs
+- [Building Permits in The Villages and Ocala](https://trustedhomeprosflorida.com/guides/building-permits-the-villages-ocala/): which building department handles permits for your address, which projects need a permit, and when Villages architectural approval applies
 
 ## Trade pages
 
