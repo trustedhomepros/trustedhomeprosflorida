@@ -109,3 +109,24 @@ body .hamburger-menu>a{text-align:center}
 /* ---------- Rating stars: crisp inline SVG (full stars + half-filled 5th star for 4.5-4.9) ---------- */
 .thp-stars{display:inline-flex;align-items:center;gap:.08em;vertical-align:-.14em;white-space:nowrap}
 .thp-star{display:block;width:.95em;height:.95em;flex:none;overflow:visible}
+
+/* ---------- Featured card fit (Dec 24, 2026): keep the FEATURED label on one line and stop card buttons breaking mid word ---------- */
+.featured-badge.thp-seal-badge,
+.featured-badge.thp-seal-badge>span{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.featured-card .featured-badge.thp-seal-badge{flex:none;flex-shrink:0;min-width:max-content}
+.featured-card>div.flex:has(>.featured-badge){flex-wrap:wrap;align-items:center}
+/* Trade pages: on narrow phones the logo box leaves too little room beside it, so stack the name block under the logo */
+@media (max-width:420px){
+  .featured-card>div.flex:has(>div>.featured-badge){flex-wrap:wrap}
+  .featured-card>div.flex>div:has(>.featured-badge){flex:1 1 100%;min-width:0}
+}
+.featured-card .flex>a[data-click-type="website"],
+.featured-card .flex>a[data-click-type="reviews"],
+.featured-card .flex>a[data-click-type="social"],
+.featured-card .grid>a[data-click-type="website"],
+.featured-card .grid>a[data-click-type="reviews"],
+.featured-card .grid>a[data-click-type="social"]{min-width:min-content;overflow-wrap:normal;word-break:normal;hyphens:manual}
+/* iPad and small laptop widths (1024px to 1279px): two wider Featured columns instead of three narrow ones */
+@media (min-width:1024px) and (max-width:1279px){
+  #featuredGrid,#featuredShowcase,#searchResultsGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
