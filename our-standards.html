@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://trustedhomeprosflorida.com/og-image.png">
   <!-- /brand:head -->
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="thp-brand.css?v=20261224fit">
+  <link rel="stylesheet" href="thp-brand.css?v=20261225logo">
   <link rel="stylesheet" href="thp-tw.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
@@ -78,6 +78,7 @@
 }
 </style>
 <style id="thp6-standards">
+  .thp6-card[id]{scroll-margin-top:170px}
   .thp6-list{display:grid;gap:1rem;margin:1.5rem 0}
   .thp6-card{display:flex;gap:1rem;align-items:flex-start;background:#F8F5EE;border:1px solid #E4DCC8;border-radius:1rem;padding:1.1rem 1.15rem}
   .thp6-num{flex:0 0 auto;width:2.5rem;height:2.5rem;border-radius:9999px;background:#0A524A;color:#fff;font-weight:800;font-size:1.2rem;display:flex;align-items:center;justify-content:center;margin-top:.1rem}
@@ -135,12 +136,12 @@
     <h2 id="listing-bar">Our 6-Point Vetting System</h2>
     <p>Every business, whether it has a free listing or a paid one, is checked against the same six points and must keep meeting our standards to stay listed.</p>
     <div class="thp6-list">
-      <div class="thp6-card"><div class="thp6-num" aria-hidden="true">1</div><div><h3>Florida business registration</h3><p>We look up each business on Sunbiz, Florida&rsquo;s official business registry, to see whether it has an active Florida registration, including under its legal or registered business name when that differs from the name on the listing.</p></div></div>
-      <div class="thp6-card"><div class="thp6-num" aria-hidden="true">2</div><div><h3>State license check</h3><p>For trades licensed by the State of Florida, we look up the business&rsquo;s license in the state&rsquo;s license records (DBPR) to see that it is current and active.</p></div></div>
-      <div class="thp6-card"><div class="thp6-num" aria-hidden="true">3</div><div><h3>BBB standing &amp; complaint screen</h3><p>If a business has a Better Business Bureau profile, it must have a <strong>grade of B or better</strong> and <strong>no more than 2 BBB complaints in the past 12 months</strong>. Not every business has a BBB profile, and that alone does not count against it.</p></div></div>
-      <div class="thp6-card"><div class="thp6-num" aria-hidden="true">4</div><div><h3>Local service area &amp; phone</h3><p>Every listing shows a phone number and the area the business serves, so you can see it serves The Villages&reg; and surrounding areas.</p></div></div>
-      <div class="thp6-card"><div class="thp6-num" aria-hidden="true">5</div><div><h3>Customer review track record</h3><p>We look at each business&rsquo;s Google reviews from real homeowners, including its star rating and number of reviews. A Google rating of <strong>4.5 stars or higher</strong> is part of this review. There is no minimum number of reviews, so newer or smaller local businesses can still qualify if they meet the other standards.</p></div></div>
-      <div class="thp6-card"><div class="thp6-num" aria-hidden="true">6</div><div><h3>Regular re-checks &amp; homeowner feedback</h3><p>Getting listed is not the end of it. We recheck listings regularly against public sources: Google reviews, Florida license records, Sunbiz registrations, BBB records, and local news reports. If you ever have a problem with a business you found here, you can tell us anytime using our private <a href="report.html">Report a concern</a> form. A listing, free or paid, may be removed, suspended, or stepped down at any time if these standards lapse or if we become aware of concerns. Paying for a listing never exempts a business from these standards. Businesses must tell us promptly if their license, registration, or rating changes. Refund terms are in Section 12 of the <a href="terms.html">Terms</a>.</p></div></div>
+      <div class="thp6-card" id="vet-step-1"><div class="thp6-num" aria-hidden="true">1</div><div><h3>Florida business registration</h3><p>We look up each business on Sunbiz, Florida&rsquo;s official business registry, to see whether it has an active Florida registration, including under its legal or registered business name when that differs from the name on the listing.</p></div></div>
+      <div class="thp6-card" id="vet-step-2"><div class="thp6-num" aria-hidden="true">2</div><div><h3>State license check</h3><p>For trades licensed by the State of Florida, we look up the business&rsquo;s license in the state&rsquo;s license records (DBPR) to see that it is current and active.</p></div></div>
+      <div class="thp6-card" id="vet-step-3"><div class="thp6-num" aria-hidden="true">3</div><div><h3>BBB standing &amp; complaint screen</h3><p>If a business has a Better Business Bureau profile, it must have a <strong>grade of B or better</strong> and <strong>no more than 2 BBB complaints in the past 12 months</strong>. Not every business has a BBB profile, and that alone does not count against it.</p></div></div>
+      <div class="thp6-card" id="vet-step-4"><div class="thp6-num" aria-hidden="true">4</div><div><h3>Local service area &amp; phone</h3><p>Every listing shows a phone number and the area the business serves, so you can see it serves The Villages&reg; and surrounding areas.</p></div></div>
+      <div class="thp6-card" id="vet-step-5"><div class="thp6-num" aria-hidden="true">5</div><div><h3>Customer review track record</h3><p>We look at each business&rsquo;s Google reviews from real homeowners, including its star rating and number of reviews. A Google rating of <strong>4.5 stars or higher</strong> is part of this review. There is no minimum number of reviews, so newer or smaller local businesses can still qualify if they meet the other standards.</p></div></div>
+      <div class="thp6-card" id="vet-step-6"><div class="thp6-num" aria-hidden="true">6</div><div><h3>Regular re-checks &amp; homeowner feedback</h3><p>Getting listed is not the end of it. We recheck listings regularly against public sources: Google reviews, Florida license records, Sunbiz registrations, BBB records, and local news reports. If you ever have a problem with a business you found here, you can tell us anytime using our private <a href="report.html">Report a concern</a> form. A listing, free or paid, may be removed, suspended, or stepped down at any time if these standards lapse or if we become aware of concerns. Paying for a listing never exempts a business from these standards. Businesses must tell us promptly if their license, registration, or rating changes. Refund terms are in Section 12 of the <a href="terms.html">Terms</a>.</p></div></div>
     </div>
 
     <p class="thp-guide-links"><strong>Want to check a contractor yourself?</strong> <a href="/guides/check-contractor-license-florida/" style="color:#0B57D0;text-decoration:underline">How to Check a Contractor License in Florida</a>. See all of our <a href="/guides/" style="color:#0B57D0;text-decoration:underline">Homeowner Guides</a>.</p>

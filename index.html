@@ -34,7 +34,7 @@
   <!-- /brand:head -->
   <script src="rotate.js"></script>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="thp-brand.css?v=20261224fit">
+  <link rel="stylesheet" href="thp-brand.css?v=20261225logo">
   <link rel="stylesheet" href="thp-tw.css">
   <link rel="stylesheet" href="thp-phone-layout.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -96,6 +96,12 @@
   .thp6-sub{color:#2B2E2A;font-size:1rem;line-height:1.5;margin:0 auto 1rem;max-width:36rem}
   .thp6-grid{list-style:none;padding:0;margin:0 auto 1.25rem;display:grid;grid-template-columns:1fr;gap:.5rem;max-width:44rem;text-align:left;counter-reset:thp6}
   .thp6-grid li{counter-increment:thp6;display:flex;align-items:center;gap:.6rem;background:#F8F5EE;border:1px solid #E4DCC8;border-radius:.85rem;padding:.6rem .8rem;color:#2B2E2A;font-weight:600;font-size:.98rem;line-height:1.3}
+  .thp6-grid li{position:relative;transition:border-color .15s,box-shadow .15s,background-color .15s;cursor:pointer}
+  .thp6-grid li:hover,.thp6-grid li:focus-within{border-color:#0A524A;box-shadow:0 1px 3px rgba(6,60,54,.18);background:#F3EEE3}
+  .thp6-link{color:inherit;text-decoration:none;flex:1;min-width:0}
+  .thp6-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
+  .thp6-link:focus-visible{outline:none}
+  .thp6-grid li:has(.thp6-link:focus-visible){outline:2px solid #0A524A;outline-offset:2px}
   .thp6-grid li::before{content:counter(thp6);flex:0 0 auto;width:1.7rem;height:1.7rem;border-radius:9999px;background:#0A524A;color:#fff;font-weight:800;font-size:.9rem;display:inline-flex;align-items:center;justify-content:center}
   .thp6-chk{display:none}
   @media (min-width:640px){.thp6-title{font-size:1.9rem}.thp6-grid{grid-template-columns:1fr 1fr;gap:.65rem}.thp6-grid li{font-size:1.02rem;padding:.7rem .9rem}}
@@ -182,12 +188,12 @@
       <h2 class="thp6-title">Our 6-Point Vetting System</h2>
       <p class="thp6-sub">Every business listed here, free or paid, is checked against the same six points, so you don&rsquo;t have to do the homework yourself.</p>
       <ol class="thp6-grid">
-        <li><span class="thp6-chk" aria-hidden="true">&#10003;</span><span>Florida business registration</span></li>
-        <li><span class="thp6-chk" aria-hidden="true">&#10003;</span><span>State license check</span></li>
-        <li><span class="thp6-chk" aria-hidden="true">&#10003;</span><span>BBB standing &amp; complaints</span></li>
-        <li><span class="thp6-chk" aria-hidden="true">&#10003;</span><span>Local service area &amp; phone</span></li>
-        <li><span class="thp6-chk" aria-hidden="true">&#10003;</span><span>Customer review track record</span></li>
-        <li><span class="thp6-chk" aria-hidden="true">&#10003;</span><span>Regular re-checks &amp; homeowner feedback</span></li>
+        <li><a class="thp6-link" href="/our-standards.html#vet-step-1"><span class="thp6-chk" aria-hidden="true">&#10003;</span><span>Florida business registration</span></a></li>
+        <li><a class="thp6-link" href="/our-standards.html#vet-step-2"><span class="thp6-chk" aria-hidden="true">&#10003;</span><span>State license check</span></a></li>
+        <li><a class="thp6-link" href="/our-standards.html#vet-step-3"><span class="thp6-chk" aria-hidden="true">&#10003;</span><span>BBB standing &amp; complaints</span></a></li>
+        <li><a class="thp6-link" href="/our-standards.html#vet-step-4"><span class="thp6-chk" aria-hidden="true">&#10003;</span><span>Local service area &amp; phone</span></a></li>
+        <li><a class="thp6-link" href="/our-standards.html#vet-step-5"><span class="thp6-chk" aria-hidden="true">&#10003;</span><span>Customer review track record</span></a></li>
+        <li><a class="thp6-link" href="/our-standards.html#vet-step-6"><span class="thp6-chk" aria-hidden="true">&#10003;</span><span>Regular re-checks &amp; homeowner feedback</span></a></li>
       </ol>
       <a href="our-standards.html" class="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-[#0A524A] hover:bg-[#063C36] text-white font-bold text-lg shadow-md">See how we vet &rsaquo;</a>
     </div>
@@ -3676,7 +3682,7 @@
         div.dataset.featured = 'true';
         const initials = l.name.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
         const logoBox = l.logo
-          ? `<span class="inline-flex h-20 w-36 shrink-0 items-center justify-center overflow-hidden rounded-xl p-2 ring-1 ring-[#E4DCC8]" style="background:${l.logoBg || '#FFFFFF'}">${logoPicture(l.logo, l.name, 'h-full w-full object-contain')}</span>`
+          ? `<span class="thp-logo-box flex h-20 w-36 shrink-0 items-center justify-center overflow-hidden rounded-xl p-2 ring-1 ring-[#E4DCC8]" style="width:144px;height:80px;padding:8px;box-sizing:border-box;background:${l.logoBg || '#FFFFFF'}">${logoPicture(l.logo, l.name, 'h-full w-full object-contain')}</span>`
           : `<div class="h-16 w-16 rounded-2xl bg-[#F3EEE3] ring-1 ring-[#C8B48A] flex flex-col items-center justify-center text-[#0A524A]" title="Logo or photo"><span class="text-xl font-extrabold">${esc(initials)}</span><span class="text-[10px] uppercase tracking-wide">Logo</span></div>`;
         const callBtn = `<a href="tel:${l.phone}" data-click-type="call" data-link-url="tel:${l.phone}"
             class="block w-full text-center bg-[#0A524A] hover:bg-[#063C36] text-white font-bold py-2.5 rounded-2xl text-base"><svg class="thp-call-ico" aria-hidden="true" focusable="false" viewBox="0 0 512 512" fill="currentColor"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg> Call ${esc(l.phone)}</a>`;
@@ -3803,9 +3809,10 @@
       const alt = esc(name) + ' logo';
       const isSvg = /\.svg$/i.test(logo);
       const webp = logo.replace(/\.(png|jpe?g)$/i, '-320.webp');
-      const img = `<img src="${src}" alt="${alt}" loading="lazy" width="144" height="96" decoding="async" class="${imgClass}">`;
+      // Explicit containment: a bare <picture> does not pass height:100% to its <img> in Safari/iPadOS, so tall or square logos overflowed and were clipped.
+      const img = `<img src="${src}" alt="${alt}" loading="lazy" width="144" height="96" decoding="async" class="thp-logo-img ${imgClass}" style="max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block">`;
       if (isSvg || webp === logo) return img;
-      return `<picture><source type="image/webp" srcset="${esc(webp)}">${img}</picture>`;
+      return `<picture class="thp-logo-pic" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0"><source type="image/webp" srcset="${esc(webp)}">${img}</picture>`;
     }
     function loadReviews() {
       return fetch('reviews.json', { cache: 'no-cache' })
@@ -3890,7 +3897,7 @@
           // ── Featured Pro (paid) card ──
           const initials = l.name.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
           const logoBox = l.logo
-            ? `<span class="inline-flex h-24 w-40 shrink-0 items-center justify-center overflow-hidden rounded-xl p-2 ring-1 ring-[#E4DCC8]" style="background:${l.logoBg || '#FFFFFF'}">${logoPicture(l.logo, l.name, 'h-full w-full object-contain')}</span>`
+            ? `<span class="thp-logo-box flex h-24 w-40 shrink-0 items-center justify-center overflow-hidden rounded-xl p-2 ring-1 ring-[#E4DCC8]" style="width:160px;height:96px;padding:8px;box-sizing:border-box;background:${l.logoBg || '#FFFFFF'}">${logoPicture(l.logo, l.name, 'h-full w-full object-contain')}</span>`
             : `<div class="h-20 w-20 rounded-2xl bg-[#F3EEE3] ring-1 ring-[#C8B48A] flex flex-col items-center justify-center text-[#0A524A]" title="Logo or photo"><span class="text-2xl font-extrabold">${esc(initials)}</span><span class="text-[10px] uppercase tracking-wide">Logo</span></div>`;
           const linkBtn = (href, label, type) => href
             ? `<a href="${esc(href)}" target="_blank" rel="noopener" data-click-type="${type}" data-link-url="${esc(href)}"
