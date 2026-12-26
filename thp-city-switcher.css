@@ -31,3 +31,8 @@
 @media (max-width:767px){
   nav .thp-specials-btn{position:static !important;margin-left:0 !important}
 }
+
+.thp-loc-pop.thp-loc-align-right{left:auto;right:0}
+.thp-loc-pop.thp-loc-align-right:before{left:auto;right:28px}
+
+.thp-loc-pop.thp-loc-placed:before{left:var(--thp-loc-arrow, 28px);right:auto}

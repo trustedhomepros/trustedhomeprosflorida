@@ -1263,7 +1263,7 @@
         location: "Ocala, FL",
         phone: "(352) 355-8755",
         rating: 5.0,
-        keywords: ["plumber","plumbing","pipe","pipes","leak","drain","water heater","toilet","faucet","sewer","repipe","clog"]
+        keywords: ["plumber", "plumbing", "pipe", "pipes", "leak", "drain", "water heater", "toilet", "faucet", "sewer", "repipe", "clog", "clogged", "clogged drain"]
       },
       {
         name: "Pat Myers Electric",
@@ -1842,7 +1842,7 @@
         location: "Belleview, FL",
         phone: "(352) 598-2557",
         rating: 4.9,
-        keywords: ["plumber","plumbing","pipe","pipes","leak","drain","water heater","toilet","faucet","sewer","repipe","clog"]
+        keywords: ["plumber", "plumbing", "pipe", "pipes", "leak", "drain", "water heater", "toilet", "faucet", "sewer", "repipe", "clog", "clogged", "clogged drain"]
       },
       {
         name: "Miller and Sons Plumbing Inc",
@@ -1851,7 +1851,7 @@
         location: "Ocala, FL",
         phone: "(352) 433-6525",
         rating: 4.9,
-        keywords: ["plumber","plumbing","pipe","pipes","leak","drain","water heater","toilet","faucet","sewer","repipe","clog"]
+        keywords: ["plumber", "plumbing", "pipe", "pipes", "leak", "drain", "water heater", "toilet", "faucet", "sewer", "repipe", "clog", "clogged", "clogged drain"]
       },
       {
         name: "Ross Plumbing",
@@ -1860,7 +1860,7 @@
         location: "Leesburg, FL",
         phone: "(352) 728-6053",
         rating: 4.9,
-        keywords: ["plumber","plumbing","pipe","pipes","leak","drain","water heater","toilet","faucet","sewer","repipe","clog"]
+        keywords: ["plumber", "plumbing", "pipe", "pipes", "leak", "drain", "water heater", "toilet", "faucet", "sewer", "repipe", "clog", "clogged", "clogged drain"]
       },
       {
         name: "Village Plumber LLC",
@@ -1869,7 +1869,7 @@
         location: "The Villages, FL",
         phone: "(352) 205-5262",
         rating: 4.9,
-        keywords: ["plumber","plumbing","pipe","pipes","leak","drain","water heater","toilet","faucet","sewer","repipe","clog","backflow"]
+        keywords: ["plumber", "plumbing", "pipe", "pipes", "leak", "drain", "water heater", "toilet", "faucet", "sewer", "repipe", "clog", "backflow", "clogged", "clogged drain"]
       },
       {
         name: "Dunstan & Son Plumbing",
@@ -1878,7 +1878,7 @@
         location: "Leesburg, FL",
         phone: "(352) 787-4771",
         rating: 4.7,
-        keywords: ["plumber","plumbing","pipe","pipes","leak","drain","water heater","toilet","faucet","sewer","repipe","clog"]
+        keywords: ["plumber", "plumbing", "pipe", "pipes", "leak", "drain", "water heater", "toilet", "faucet", "sewer", "repipe", "clog", "clogged", "clogged drain"]
       },
       {
         name: "RC Home Pros, LLC",
@@ -1887,7 +1887,7 @@
         location: "Belleview, FL",
         phone: "(352) 667-1515",
         rating: 4.6,
-        keywords: ["plumber","plumbing","pipe","pipes","leak","drain","water heater","toilet","faucet","sewer","repipe","clog"]
+        keywords: ["plumber", "plumbing", "pipe", "pipes", "leak", "drain", "water heater", "toilet", "faucet", "sewer", "repipe", "clog", "clogged", "clogged drain"]
       },
 
       // ── ELECTRICAL ──────────────────────────────────────────────────
@@ -3768,6 +3768,8 @@
     }
 
     const SEARCH_SYNONYMS = {
+      "clogged": ["clog", "drain", "plumbing"],
+      "clog": ["clog", "drain", "plumbing"],
       "plumber": ["plumbing", "plumber"],
       "plumbers": ["plumbing", "plumber"],
       "plumbing": ["plumbing", "plumber"],
@@ -3872,7 +3874,8 @@
     function escapeRegex(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
 
     function matchesSearch(l, rawTerm) {
-      const q = rawTerm.toLowerCase().trim();
+      let q = rawTerm.toLowerCase().trim();
+      if (q === "air conditioning" || q === "air conditioner" || q === "a/c") q = "ac";
       if (!q) return true;
       const searchable = [
         l.name,

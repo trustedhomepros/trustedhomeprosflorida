@@ -6,9 +6,32 @@
     var btn = wrap.querySelector('.thp-loc-pill');
     var pop = wrap.querySelector('.thp-loc-pop');
     if (!btn || !pop) return;
+    function placePop(){
+      pop.classList.remove('thp-loc-align-right');
+      pop.style.left = '0px';
+      pop.style.right = 'auto';
+      pop.style.maxWidth = '';
+      var vw = document.documentElement.clientWidth || window.innerWidth;
+      pop.style.maxWidth = Math.max(180, vw - 16) + 'px';
+      var wrapRect = wrap.getBoundingClientRect();
+      var btnRect = btn.getBoundingClientRect();
+      var r = pop.getBoundingClientRect();
+      var width = r.width;
+      var desired = btnRect.left;
+      if (desired + width > vw - 8) desired = vw - 8 - width;
+      if (desired < 8) desired = 8;
+      pop.style.left = Math.round(desired - wrapRect.left) + 'px';
+      pop.style.right = 'auto';
+      var after = pop.getBoundingClientRect();
+      var arrow = Math.round(btnRect.left + btnRect.width / 2 - after.left - 6);
+      arrow = Math.max(16, Math.min(arrow, Math.round(after.width - 28)));
+      pop.style.setProperty('--thp-loc-arrow', arrow + 'px');
+      pop.classList.add('thp-loc-placed');
+    }
     function setOpen(open){
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       pop.classList.toggle('open', open);
+      if (open) placePop();
     }
     btn.addEventListener('click', function(e){
       e.preventDefault();
@@ -21,6 +44,7 @@
     document.addEventListener('keydown', function(e){
       if (e.key === 'Escape') setOpen(false);
     });
+    window.addEventListener('resize', function(){ if (pop.classList.contains('open')) placePop(); });
     var opts = pop.querySelectorAll('.thp-loc-opt[data-city]');
     opts.forEach(function(a){
       a.addEventListener('click', function(){
