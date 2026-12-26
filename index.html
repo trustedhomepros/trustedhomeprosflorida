@@ -98,7 +98,9 @@
   @media (min-width:640px){.thp6-title{font-size:1.9rem}}
 </style>
   <style>
-    #prosGrid[hidden], #sectionTitle[hidden], #findYourPro[hidden] { display: none !important; }
+    #prosGrid[hidden], #sectionTitle[hidden], #findYourPro[hidden], #findTradeLinks[hidden], #findBrowseRow[hidden], #clearSearchRow[hidden] { display: none !important; }
+    #sectionTitle, #findYourPro, #findTradeLinks { scroll-margin-top: 230px; }
+    @media (min-width: 768px) { #sectionTitle, #findYourPro, #findTradeLinks { scroll-margin-top: 110px; } }
     /* Homepage Featured showcase: exactly 4 cards (2x2 on tablet/desktop, 1 column on phones) */
     #findTradeLinks a { display:flex; align-items:center; justify-content:flex-start; text-align:left; }
     @media (max-width: 640px) {
@@ -158,7 +160,7 @@
       <div class="max-w-md mx-auto flex gap-2 thp-search-row">
         <span class="thp-search-wrap">
         <svg class="thp-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="searchInput" type="text"
+        <input id="searchInput" type="text" autocapitalize="sentences"
           placeholder="Search a trade" aria-label="Search plumbers, AC, roofers"
           class="flex-1 min-w-0 p-4 rounded-2xl bg-white text-[#2B2E2A] border border-[#C8B48A] text-lg placeholder-[#6B6B6B] focus:outline-none focus:ring-2 focus:ring-[#C8B48A]">
         </span>
@@ -195,13 +197,14 @@
       <h3 id="findYourProTitle" class="text-3xl font-bold text-[#0A524A] mb-2">Find Your Pro by Trade</h3>
       <p class="text-[#555555] text-base sm:text-lg mb-5">Search every vetted local pro, or tap your trade below to see its full list.</p>
       <div class="max-w-xl mx-auto flex gap-2">
-        <input id="findSearchInput" type="search" autocomplete="off"
+        <input id="findSearchInput" type="search" autocomplete="off" autocapitalize="sentences"
           placeholder="Search by trade or company name (e.g. plumber, HVAC, roof)&hellip;" aria-label="Search by trade or company name"
           class="flex-1 min-w-0 p-4 rounded-2xl bg-white text-[#2B2E2A] border border-[#C8B48A] text-lg placeholder-[#6B6B6B] focus:outline-none focus:ring-2 focus:ring-[#C8B48A]">
         <button type="button" id="findSearchBtn"
           class="shrink-0 bg-[#0A524A] hover:bg-[#063C36] text-white font-bold px-5 sm:px-8 rounded-2xl text-lg">Search</button>
       </div>
-      <div class="flex items-center justify-center gap-4 mt-6 mb-4">
+      <div id="clearSearchRow" hidden class="mt-4"><button type="button" id="clearSearchBtn" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#F3EEE3] hover:bg-[#E8E0CC] text-[#0A524A] font-semibold text-base">&larr; Clear search &amp; browse all trades</button></div>
+      <div id="findBrowseRow" class="flex items-center justify-center gap-4 mt-6 mb-4">
         <h4 class="text-xl font-bold text-[#0A524A]">Browse All 43 Trades</h4>
         <button type="button" id="showAllProsBtn" class="text-[#0A524A] font-semibold underline text-base">Show all pros</button>
       </div>
@@ -3711,57 +3714,217 @@
 
     // Homepage trim: default load shows Featured Pros + "Find Your Pro by Trade"
     // instead of every company. The static no-JS list stays in the HTML for crawlers.
+    function capitalizeFirstLetter(str) {
+      if (!str) return str;
+      return str.replace(/^(\s*)(\S)/, function (_, ws, ch) { return ws + ch.toUpperCase(); });
+    }
+    function applyCapitalizeInput(el) {
+      if (!el || !el.value) return;
+      const next = capitalizeFirstLetter(el.value);
+      if (next !== el.value) {
+        const start = el.selectionStart;
+        const end = el.selectionEnd;
+        el.value = next;
+        try {
+          if (typeof start === "number" && typeof end === "number") {
+            el.setSelectionRange(start, end);
+          }
+        } catch (_) {}
+      }
+    }
     function syncFindSearch(v) {
-      const f = document.getElementById('findSearchInput');
+      const f = document.getElementById("findSearchInput");
       if (f && f.value !== v) f.value = v;
     }
-    function setBrowseMode(on) {
-      const panel = document.getElementById('findYourPro');
-      const grid = document.getElementById('prosGrid');
-      const title = document.getElementById('sectionTitle');
-      const count = document.getElementById('resultsCount');
+    function scrollToResults() {
+      const target = document.getElementById("sectionTitle") || document.getElementById("prosGrid");
+      if (!target || target.hidden) return;
+      const nav = document.querySelector("nav");
+      const navH = nav ? nav.getBoundingClientRect().height : 0;
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - navH - 16);
+      window.scrollTo({ top: top, behavior: "smooth" });
+    }
+    function setBrowseMode(on, isSearching) {
+      const panel = document.getElementById("findYourPro");
+      const grid = document.getElementById("prosGrid");
+      const title = document.getElementById("sectionTitle");
+      const count = document.getElementById("resultsCount");
+      const trades = document.getElementById("findTradeLinks");
+      const browseRow = document.getElementById("findBrowseRow");
+      const clearRow = document.getElementById("clearSearchRow");
       if (panel) panel.hidden = false;
-      if (grid) {
-        if (on) { grid.hidden = true; } else { grid.hidden = false; }
-      }
+      if (grid) grid.hidden = !!on;
       if (title) title.hidden = !!on;
-      if (on && count) count.textContent = '';
-      if (grid && !on) grid.style.visibility = 'visible';
+      if (on && count) count.textContent = "";
+      if (grid && !on) grid.style.visibility = "visible";
+      const hideTrades = (!on && !!isSearching);
+      if (trades) trades.hidden = hideTrades;
+      if (browseRow) browseRow.hidden = hideTrades;
+      if (clearRow) clearRow.hidden = !hideTrades;
     }
     function showBrowseHome() {
-      setBrowseMode(true);
+      setBrowseMode(true, false);
       setShowcaseVisible(true);
     }
 
-    function performSearch(term) {
-      const userSearch = (term === undefined);   // true for Search button / Enter, false for chips and "Show All"
-      if (userSearch) term = document.getElementById('searchInput').value;
-      term = term.toLowerCase().trim();
-      document.getElementById('searchInput').value = term;
-      syncFindSearch(document.getElementById('searchInput').value);
+    const SEARCH_SYNONYMS = {
+      "plumber": ["plumbing", "plumber"],
+      "plumbers": ["plumbing", "plumber"],
+      "plumbing": ["plumbing", "plumber"],
+      "roofer": ["roofing", "roof"],
+      "roofers": ["roofing", "roof"],
+      "roof": ["roofing", "roof"],
+      "roofing": ["roofing", "roof"],
+      "electrician": ["electrical", "electric"],
+      "electricians": ["electrical", "electric"],
+      "electric": ["electrical", "electric"],
+      "electrical": ["electrical", "electric"],
+      "painter": ["painting", "paint"],
+      "painters": ["painting", "paint"],
+      "paint": ["painting", "paint"],
+      "painting": ["painting", "paint"],
+      "ac": ["ac repair & hvac", "hvac", "air conditioning", "heating"],
+      "a/c": ["ac repair & hvac", "hvac", "air conditioning", "heating"],
+      "hvac": ["ac repair & hvac", "hvac", "air conditioning", "heating"],
+      "air": ["ac repair & hvac", "hvac", "air conditioning", "air duct"],
+      "cooling": ["ac repair & hvac", "hvac", "air conditioning"],
+      "heating": ["ac repair & hvac", "hvac", "heating"],
+      "cleaner": ["cleaning", "clean"],
+      "cleaners": ["cleaning", "clean"],
+      "cleaning": ["cleaning", "clean"],
+      "maid": ["house cleaning", "cleaning"],
+      "maids": ["house cleaning", "cleaning"],
+      "landscaper": ["lawn", "landscaping"],
+      "landscapers": ["lawn", "landscaping"],
+      "landscaping": ["lawn", "landscaping"],
+      "yard": ["lawn", "landscaping"],
+      "mowing": ["lawn", "landscaping"],
+      "mover": ["movers", "moving"],
+      "movers": ["movers", "moving"],
+      "moving": ["movers", "moving"],
+      "fences": ["fencing", "fence"],
+      "fence": ["fencing", "fence"],
+      "fencing": ["fencing", "fence"],
+      "gutter": ["gutters", "gutter"],
+      "gutters": ["gutters", "gutter"],
+      "tint": ["window tinting", "tint"],
+      "tinting": ["window tinting", "tint"],
+      "exterminator": ["pest control", "pest"],
+      "bugs": ["pest control", "pest"],
+      "termites": ["pest control", "pest"],
+      "sprinkler": ["irrigation", "sprinkler"],
+      "sprinklers": ["irrigation", "sprinkler"],
+      "powerwash": ["pressure washing"],
+      "lock": ["locksmith"],
+      "locks": ["locksmith"],
+      "keys": ["locksmith"],
+      "locksmiths": ["locksmith"],
+      "blinds": ["blinds", "shades", "shutters"],
+      "blind": ["blinds", "shades", "shutters"],
+      "shades": ["blinds", "shades", "shutters"],
+      "shutters": ["blinds", "shades", "shutters"],
+      "cabinet": ["cabinets", "countertops"],
+      "cabinets": ["cabinets", "countertops"],
+      "countertop": ["cabinets", "countertops"],
+      "countertops": ["cabinets", "countertops"],
+      "lanai": ["screen", "lanai"],
+      "cage": ["screen", "lanai"],
+      "screens": ["screen", "lanai"],
+      "paver": ["pavers", "concrete"],
+      "pavers": ["pavers", "concrete"],
+      "driveway": ["pavers", "concrete"],
+      "handymen": ["handyman"],
+      "popcorn": ["drywall", "popcorn"],
+      "drainfield": ["septic"],
+      "pools": ["pool"],
+      "trees": ["tree"],
+      "stump": ["tree", "stump"],
+      "remodel": ["remodeling", "remodel", "kitchen", "bath"],
+      "remodeling": ["remodeling", "remodel", "kitchen", "bath"],
+      "bathroom": ["bath", "remodeling"],
+      "floors": ["flooring", "floor"],
+      "floor": ["flooring", "floor"],
+      "windows": ["window"],
+      "doors": ["door"],
+      "hauling": ["junk removal", "junk"],
+      "trash": ["junk removal", "junk"],
+      "generators": ["generator"],
+      "mirrors": ["glass", "mirror"],
+      "mirror": ["glass", "mirror"],
+      "shower": ["glass", "shower", "bath"],
+      "alarm": ["security"],
+      "camera": ["security", "camera"],
+      "cameras": ["security", "camera"],
+      "tv": ["tech help", "tv mounting"],
+      "wifi": ["tech help", "computer"],
+      "closets": ["closet"],
+      "duct": ["air duct", "dryer vent", "hvac"],
+      "ducts": ["air duct", "dryer vent", "hvac"],
+      "softener": ["water treatment", "softeners"],
+      "filtration": ["water treatment", "softeners"],
+      "appliances": ["appliance"],
+      "fridge": ["appliance"],
+      "washer": ["appliance"],
+      "dryer": ["appliance", "dryer vent"],
+      "oven": ["appliance"]
+    };
 
-      if (!term) {
+    function escapeRegex(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+    function matchesSearch(l, rawTerm) {
+      const q = rawTerm.toLowerCase().trim();
+      if (!q) return true;
+      const searchable = [
+        l.name,
+        ...(l.categories || [l.category]),
+        l.location || "",
+        l.desc,
+        ...Object.values(l.descByCategory || {}),
+        ...(l.keywords || [])
+      ].join(" ").toLowerCase();
+      const words = q.split(/\s+/).filter(Boolean);
+      return words.every(function (word) {
+        const syns = SEARCH_SYNONYMS[word];
+        if (syns) {
+          return syns.some(function (s) {
+            if (s.length <= 2) return new RegExp("\\b" + escapeRegex(s) + "\\b").test(searchable);
+            return searchable.includes(s);
+          });
+        }
+        if (word.length === 2) {
+          return new RegExp("\\b" + escapeRegex(word) + "\\b").test(searchable);
+        }
+        if (searchable.includes(word)) return true;
+        if (word.length > 3 && word.endsWith("s") && searchable.includes(word.slice(0, -1))) return true;
+        return false;
+      });
+    }
+
+    function performSearch(term, opts) {
+      const userSearch = (term === undefined);   // true for Search button / Enter, false for chips and "Show All"
+      if (userSearch) term = document.getElementById("searchInput").value;
+      const displayTerm = capitalizeFirstLetter((term || "").trim());
+      const normTerm = displayTerm.toLowerCase();
+      document.getElementById("searchInput").value = displayTerm;
+      syncFindSearch(displayTerm);
+
+      if (!normTerm) {
         updateSectionTitle("All Home Service Pros");
         showBrowseHome();
         return;
       }
 
-      const filtered = uniqueListings.filter(l => {
-        const searchable = [
-          l.name,
-          ...(l.categories || [l.category]),
-          l.desc,
-          ...Object.values(l.descByCategory || {}),
-          ...(l.keywords || [])
-        ].join(' ').toLowerCase();
-        return term.split(' ').every(word => searchable.includes(word));
-      });
+      const filtered = uniqueListings.filter(function (l) { return matchesSearch(l, normTerm); });
 
-      if (userSearch) trackEvent('search', { search_term: term.slice(0, 100), results_count: filtered.length });
-      updateSectionTitle(filtered.length > 0 ? `Results for "${term}"` : `No results for "${term}"`);
-      setBrowseMode(false);
+      if (userSearch) trackEvent("search", { search_term: normTerm.slice(0, 100), results_count: filtered.length });
+      updateSectionTitle(filtered.length > 0 ? ("Results for \"" + displayTerm + "\"") : ("No results for \"" + displayTerm + "\""));
+      setBrowseMode(false, true);
       renderListings(filtered);
       setShowcaseVisible(false);
+      if (userSearch && !(opts && opts.noScroll)) {
+        if (document.activeElement && typeof document.activeElement.blur === "function") document.activeElement.blur();
+        requestAnimationFrame(scrollToResults);
+      }
     }
 
     function updateSectionTitle(text) {
@@ -3812,7 +3975,11 @@
       if (!p) return '';
       const compact = !!(opts && opts.compact);
       const links = ['facebook', 'instagram', 'yelp'].filter(k => p[k]).map(k => [k, p[k]]);
-      if (rv && rv.url) links.push(['google', rv.url]);
+      if (rv && rv.url) {
+        const gbpM = /[?&]placeid=([^&]+)/i.exec(rv.url);
+        const gbpUrl = gbpM ? ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(l.name) + '&query_place_id=' + encodeURIComponent(gbpM[1])) : rv.url;
+        if (gbpUrl && (compact || gbpUrl !== rv.url)) links.push(['google', gbpUrl]);
+      }
       const social = links.length
         ? `<div class="mt-3 min-w-0" data-thp-socials><p class="text-sm font-semibold text-[#0A524A] mb-2">Find them online</p><div class="flex flex-wrap gap-2">${links.map(([k, u]) =>
             `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(l.name)} on ${SOCIAL_ICONS[k][1]} (opens in a new tab)" data-click-type="${k}" data-link-url="${esc(u)}" class="${SOCIAL_PILL}"><i class="fa-brands ${SOCIAL_ICONS[k][0]}" aria-hidden="true"></i><span>${SOCIAL_ICONS[k][1]}</span></a>`).join('')}</div></div>`
@@ -4027,43 +4194,52 @@ const links = siteBtn + linkBtn(rv && rv.url, '⭐ Google Reviews', 'reviews');
     }, true);
 
     (function () {
-      const hero = document.getElementById('searchInput');
-      const find = document.getElementById('findSearchInput');
-      const btn = document.getElementById('findSearchBtn');
-      const all = document.getElementById('showAllProsBtn');
-      function liveFrom(el) {
+      const hero = document.getElementById("searchInput");
+      const find = document.getElementById("findSearchInput");
+      const btn = document.getElementById("findSearchBtn");
+      const all = document.getElementById("showAllProsBtn");
+      const clearBtn = document.getElementById("clearSearchBtn");
+      function liveFrom(el, shouldScroll) {
+        applyCapitalizeInput(el);
         const v = el.value;
-        if (hero !== el) hero.value = v;
+        if (hero && hero !== el) hero.value = v;
         if (find && find !== el) find.value = v;
-        const t = v.toLowerCase().trim();
+        const displayTerm = capitalizeFirstLetter(v.trim());
+        const t = displayTerm.toLowerCase();
         if (!t) { showBrowseHome(); updateSectionTitle("All Home Service Pros"); return; }
-        const filtered = uniqueListings.filter(l => {
-          const searchable = [l.name, ...(l.categories || [l.category]), l.location || '', l.desc,
-            ...Object.values(l.descByCategory || {}), ...(l.keywords || [])].join(' ').toLowerCase();
-          return t.split(' ').every(word => searchable.includes(word));
-        });
-        updateSectionTitle(filtered.length > 0 ? `Results for "${t}"` : `No results for "${t}"`);
-        setBrowseMode(false);
+        const filtered = uniqueListings.filter(function (l) { return matchesSearch(l, t); });
+        updateSectionTitle(filtered.length > 0 ? ("Results for \"" + displayTerm + "\"") : ("No results for \"" + displayTerm + "\""));
+        setBrowseMode(false, true);
         renderListings(filtered);
         setShowcaseVisible(false);
+        if (shouldScroll) {
+          if (document.activeElement && typeof document.activeElement.blur === "function") document.activeElement.blur();
+          requestAnimationFrame(scrollToResults);
+        }
       }
       if (find) {
-        find.addEventListener('input', function () { liveFrom(find); });
-        find.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); liveFrom(find); } });
+        find.addEventListener("input", function (e) { if (!e.isComposing) liveFrom(find, false); });
+        find.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); liveFrom(find, true); } });
       }
-      if (btn && find) btn.addEventListener('click', function () {
-        liveFrom(find);
-        if (find.value.trim()) trackEvent('search', { search_term: find.value.toLowerCase().trim().slice(0, 100) });
+      if (btn && find) btn.addEventListener("click", function () {
+        liveFrom(find, true);
+        if (find.value.trim()) trackEvent("search", { search_term: find.value.toLowerCase().trim().slice(0, 100) });
       });
-      if (hero) hero.addEventListener('input', function () { liveFrom(hero); });
-      if (all) all.addEventListener('click', function () {
-        if (hero) hero.value = '';
-        if (find) find.value = '';
-        setBrowseMode(false);
+      if (hero) hero.addEventListener("input", function (e) { if (!e.isComposing) liveFrom(hero, false); });
+      if (clearBtn) clearBtn.addEventListener("click", function () {
+        if (hero) hero.value = "";
+        if (find) find.value = "";
+        showBrowseHome();
+        updateSectionTitle("All Home Service Pros");
+      });
+      if (all) all.addEventListener("click", function () {
+        if (hero) hero.value = "";
+        if (find) find.value = "";
+        setBrowseMode(false, false);
         updateSectionTitle("All Home Service Pros");
         renderListings(allDirectoryListings());
         setShowcaseVisible(true);
-        const t = document.getElementById('sectionTitle'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        requestAnimationFrame(scrollToResults);
       });
     })();
 
