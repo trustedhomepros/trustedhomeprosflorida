@@ -26,14 +26,13 @@
     if (typeof gtag === 'function') gtag('event', 'chat_offline_message');
   };
 
-  // On phones, hide tawk.to's automatic greeting preview so it cannot cover cards or buttons.
+  // On every screen size, hide tawk.to's automatic greeting preview and its suggested
+  // replies so they cannot cover cards or buttons (phones Dec 25, iPad and desktop Dec 26, 2026).
   // The corner chat button stays visible and still opens the chat.
   (function hideMobileChatGreeting(){
     if (window.__thpHideChatGreeting) return;
     window.__thpHideChatGreeting = true;
-    function isPhone(){ return window.matchMedia('(max-width: 767px)').matches; }
     function hideGreetingFrames(){
-      if (!isPhone()) return;
       var frames = document.querySelectorAll('iframe[title="Chat widget"]');
       for (var i = 0; i < frames.length; i++) {
         var f = frames[i];
@@ -51,7 +50,7 @@
     obs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
     window.addEventListener('resize', hideGreetingFrames);
   })();
-  // On phones, keep the floating chat button from covering page content (Dec 26, 2026).
+  // On every screen size, keep the floating chat button from covering page content (Dec 26, 2026).
   // The button hides while the page is scrolling and whenever it would sit on top of
   // text, links, buttons, images, or form fields. Chat stays reachable from a
   // "Chat with us" button in the menu and the footer, and the floating button
@@ -150,7 +149,7 @@
       pending = false;
       var phoneNow = phoneQuery.matches;
       attentionBubbles().forEach(function (f) {
-        if (phoneNow) {
+        if (true) {
           if (f.getAttribute('data-thp-attention-hidden') !== '1' || getComputedStyle(f).visibility !== 'hidden') {
             f.style.setProperty('visibility', 'hidden', 'important');
             f.style.setProperty('pointer-events', 'none', 'important');
@@ -168,7 +167,7 @@
       var open = chatWindowOpen();
       for (var i = 0; i < list.length; i++) {
         var f = list[i];
-        if (!phone || open) { setLauncherHidden(f, false); continue; }
+        if (open) { setLauncherHidden(f, false); continue; }
         if (scrolling) { setLauncherHidden(f, true); continue; }
         setLauncherHidden(f, coversContent(f.getBoundingClientRect()));
       }
@@ -180,7 +179,6 @@
       (window.requestAnimationFrame || function (cb) { setTimeout(cb, 16); })(update);
     }
     function onScroll(){
-      if (!phoneQuery.matches) return;
       scrolling = true;
       schedule();
       clearTimeout(scrollTimer);
@@ -245,8 +243,7 @@
       '@media (max-height:860px){.thp-chat-access-menu{font-size:1.5rem;line-height:1.3}}' +
       '.thp-chat-access-footer{display:none;margin:1rem 0 0}' +
       '.thp-chat-access-footer .thp-chat-access{color:#F3EEE3;font-size:.95rem}' +
-      '@media (max-width:767px){.thp-chat-access-footer{display:block}}' +
-      '@media (min-width:768px){#mobileMenu .thp-chat-access-menu{display:none}}';
+      '.thp-chat-access-footer{display:block}';
     function init(){
       if (!document.getElementById('thp-chat-access-css')) document.head.appendChild(css);
       addAccess();
