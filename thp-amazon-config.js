@@ -1,11 +1,11 @@
 /* Single source of truth for Trusted Home Pros Amazon Associates Tracking ID.
-   Leave THP_AMAZON_TAG empty until an official Amazon Associates Store ID / Tracking ID
-   is issued for Trusted Home Pros. Once issued, set it here (for example: 'yourtag-20')
-   and every product link on the site will automatically include ?tag=... */
+   The product links in the static HTML already include ?tag=trustedhomepr-20, so they
+   work without JavaScript. This script keeps every product link consistent with the
+   Tracking ID below (or with window.THP_AMAZON_TAG if a page sets it). */
 (function () {
   var tag = (typeof window.THP_AMAZON_TAG === 'string' && window.THP_AMAZON_TAG)
     ? window.THP_AMAZON_TAG
-    : '';
+    : 'trustedhomepr-20';
   window.THP_AMAZON_TAG = tag;
 
   function applyAmazonTag() {
