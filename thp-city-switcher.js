@@ -1,5 +1,29 @@
 /* Trusted Home Pros — City Switcher dropdown & subtle city preference hint (never auto-redirects bots or users) */
 (function(){
+  /* Remember the latest explicit city visit so shared pages (Our Standards, Terms, etc.)
+     show the same city in every tab. City pages record their own city; shared pages are handled
+     by thp-shared-city.js. The area switcher records the chosen city when clicked. */
+  var SHARED = ['our-standards.html', 'terms.html', 'hurricane-prep-checklist.html', 'specials.html',
+    'privacy.html', 'add-to-home-screen.html', 'submit-special.html', 'submit-special-thanks.html'];
+  function cityOfThisPage(){
+    var p = location.pathname;
+    var parts = p.split('/');
+    if (parts.length === 2 && SHARED.indexOf(parts[1]) !== -1) return '';
+    if (p === '/ocala' || p.indexOf('/ocala/') === 0) return 'ocala';
+    if (p === '/' || p === '/index.html') return 'villages';
+    if (p.indexOf('/guides/') === 0) return '';
+    if (/-the-villages-fl\/?$/.test(p)) return 'villages';
+    if (parts.length === 2 && /^(get-listed|apply|report|report-thanks|thanks|new-to-the-villages-home-guide)\.html$/.test(parts[1])) return 'villages';
+    return '';
+  }
+  function remember(city){
+    if (city !== 'ocala' && city !== 'villages') return;
+    try { localStorage.setItem('thp_last_city', city); } catch(_){}
+    try { sessionStorage.setItem('thp_shared_city', city); } catch(_){}
+  }
+  function rememberThisPage(){ remember(cityOfThisPage()); }
+  rememberThisPage();
+  window.addEventListener('pageshow', function(e){ if (e.persisted) rememberThisPage(); });
   function init(){
     var wrap = document.querySelector('.thp-loc-wrap');
     if (!wrap) return;
@@ -49,6 +73,7 @@
     opts.forEach(function(a){
       a.addEventListener('click', function(){
         try { localStorage.setItem('thp_city_pref', a.getAttribute('data-city')); } catch(_){}
+        remember(a.getAttribute('data-city'));
       });
     });
     // Subtle non-intrusive hint ONLY if returning human user previously selected the other city
