@@ -116,10 +116,13 @@ body .hamburger-menu>a{text-align:center}
 .featured-card .featured-badge.thp-seal-badge{flex:none;flex-shrink:0;min-width:max-content}
 .featured-card>div.flex:has(>.featured-badge){flex-wrap:wrap;align-items:center}
 /* Trade pages: on narrow phones the logo box leaves too little room beside it, so stack the name block under the logo */
-@media (max-width:420px){
+/* Phones, including large iPhones up to 480px: stack the name block under the logo so long names get the full card width */
+@media (max-width:480px){
   .featured-card>div.flex:has(>div>.featured-badge){flex-wrap:wrap}
   .featured-card>div.flex>div:has(>.featured-badge){flex:1 1 100%;min-width:0}
 }
+/* Contractor names wrap only between whole words */
+.card :is(h2,h3,h4){overflow-wrap:normal;word-break:normal;hyphens:manual}
 .featured-card .flex>a[data-click-type="website"],
 .featured-card .flex>a[data-click-type="reviews"],
 .featured-card .flex>a[data-click-type="social"],

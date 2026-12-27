@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="/thp-defer-third-party.js" defer></script>
+  <script src="/thp-defer-third-party.js?v=20261226chat" defer></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Find vetted local home service pros serving Ocala and surrounding areas in Florida. Multi-step vetting, checked regularly, and zero lead-selling spam.">
@@ -34,7 +34,7 @@
   <!-- /brand:head -->
   <script src="/rotate.js"></script>
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/thp-brand.css?v=20261225logo">
+  <link rel="stylesheet" href="/thp-brand.css?v=20261226chat">
   <link rel="stylesheet" href="/thp-tw.css">
   <link rel="stylesheet" href="/thp-phone-layout.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -11357,6 +11357,241 @@
 
     function escapeRegex(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
 
+
+    // ── Search relevance (Dec 26, 2026) ─────────────────────────────
+    // Trade and worker words map to the trades that actually do that work.
+    // A listing matches a trade search only when it is listed in that trade,
+    // or its business name clearly says it does that work (for example an AC
+    // company listed under Dryer Vent). Loose keyword or substring hits, such
+    // as "electric bill" on a solar listing or "Spring Hill" for "spring",
+    // no longer pull in unrelated trades. Featured status only orders
+    // contractors inside the same relevance tier.
+    const TRADE_WORDS = {
+      "Plumbing": ["plumber", "plumbers", "plumbing", "plumb"],
+      "Roofing": ["roofer", "roofers", "roofing", "roof", "roofs"],
+      "Electrical": ["electrician", "electricians", "electrical", "electric"],
+      "Painting": ["painter", "painters", "painting", "paint"],
+      "AC Repair & HVAC": ["ac", "a/c", "hvac", "air conditioning", "air conditioner", "air conditioners", "heating and cooling", "heating & cooling", "heating and air", "heating & air", "cooling", "heating", "air conditioning repair", "ac repair"],
+      "Lawn & Landscaping": ["landscaper", "landscapers", "landscaping", "landscape", "lawn", "lawn care", "lawn service", "lawn mowing", "mowing"],
+      "Pest Control": ["exterminator", "exterminators", "pest", "pest control", "termite", "termites", "bug", "bugs"],
+      "Locksmith": ["locksmith", "locksmiths"],
+      "Home Inspection": ["inspector", "inspectors", "home inspector", "home inspectors", "inspection", "home inspection"],
+      "Movers": ["mover", "movers", "moving", "moving company"],
+      "Tree Service": ["arborist", "arborists", "tree", "trees", "tree service", "tree trimmer", "tree trimmers", "stump", "stump grinding"],
+      "Pool Service & Repair": ["pool", "pools", "pool service", "pool cleaning", "pool cleaner", "pool repair"],
+      "Pool Builders": ["pool builder", "pool builders"],
+      "Solar Installation": ["solar", "solar installer", "solar installation", "solar panels"],
+      "Flooring": ["flooring", "floor", "floors", "flooring installer", "flooring installers"],
+      "Garage Doors": ["garage", "garage door", "garage doors"],
+      "Gutters": ["gutter", "gutters"],
+      "Generator Installation": ["generator", "generators"],
+      "Appliance Repair": ["appliance", "appliances", "appliance repair"],
+      "Screen Enclosures & Lanai": ["screen", "screens", "screen enclosure", "lanai", "pool cage"],
+      "Kitchen & Bath Remodeling": ["remodel", "remodeling", "remodeler", "remodelers", "kitchen remodel", "bathroom remodel"],
+      "Handyman Services": ["handyman", "handymen", "carpenter", "carpenters"],
+      "Blinds, Shades & Shutters": ["blinds", "blind", "shades", "shutters"],
+      "Cabinets & Countertops": ["cabinet", "cabinets", "countertop", "countertops", "cabinet maker"],
+      "Carpet, Tile & Grout Cleaning": ["carpet cleaning", "carpet cleaner", "grout", "tile cleaning"],
+      "Closet & Garage Organization": ["closet", "closets", "organizer", "organization"],
+      "Dryer Vent & Air Duct Cleaning": ["dryer vent", "air duct", "duct cleaning", "duct"],
+      "Drywall & Popcorn Ceiling Removal": ["drywall", "drywaller", "popcorn ceiling", "popcorn"],
+      "Fencing": ["fence", "fences", "fencing"],
+      "Garage Floor Coatings (Epoxy)": ["epoxy", "garage floor", "garage floor coating"],
+      "Glass, Mirrors & Shower Doors": ["glass", "glazier", "mirror", "mirrors", "shower door", "shower doors"],
+      "Golf Cart Repair & Service": ["golf cart", "golf carts", "golf car"],
+      "Home Security & Cameras": ["security", "security camera", "security cameras", "alarm", "alarms", "cameras"],
+      "House Cleaning & Maids": ["cleaner", "cleaners", "cleaning", "maid", "maids", "house cleaning", "house cleaner", "house cleaners", "cleaning lady"],
+      "Insulation": ["insulation"],
+      "Irrigation & Sprinkler Repair": ["irrigation", "sprinkler", "sprinklers"],
+      "Junk Removal": ["junk", "junk removal", "junk hauler", "hauling"],
+      "Mobility & Bath Safety": ["mobility", "grab bars", "stair lift", "walk-in tub"],
+      "Pavers, Concrete & Paver Sealing": ["paver", "pavers", "concrete", "mason", "masonry"],
+      "Pressure Washing & Soft Washing": ["pressure washing", "pressure washer", "power washing", "soft wash", "soft washing"],
+      "Tech Help & TV Mounting": ["tv mounting", "tech help", "computer repair", "tv"],
+      "Water Treatment & Softeners": ["water softener", "water softeners", "softener", "water treatment", "water filtration"],
+      "Window Cleaning": ["window cleaning", "window cleaner", "window cleaners", "window washing"],
+      "Window Tinting": ["tint", "tinting", "window tint", "window tinting", "tinter"],
+      "Septic Services": ["septic", "septic tank", "septic pumping"],
+      "Well & Pump Service": ["well", "well pump", "well pumps", "well service"]
+    };
+    // Problem or item words that point to the trades that fix them.
+    const PROBLEM_WORDS = {
+      "water heater": ["Plumbing"], "water heaters": ["Plumbing"], "toilet": ["Plumbing"], "toilets": ["Plumbing"],
+      "faucet": ["Plumbing"], "faucets": ["Plumbing"], "clog": ["Plumbing"], "clogged": ["Plumbing"], "clogged drain": ["Plumbing"],
+      "drain": ["Plumbing", "Septic Services"], "drains": ["Plumbing", "Septic Services"], "drain cleaning": ["Plumbing"],
+      "sewer": ["Plumbing"], "pipe": ["Plumbing"], "pipes": ["Plumbing"], "repipe": ["Plumbing"],
+      "leak": ["Plumbing", "Roofing", "Pool Service & Repair"], "leaks": ["Plumbing", "Roofing", "Pool Service & Repair"],
+      "leak detection": ["Plumbing", "Pool Service & Repair"], "roof leak": ["Roofing"],
+      "spring": ["Garage Doors"], "springs": ["Garage Doors"], "garage spring": ["Garage Doors"], "garage door spring": ["Garage Doors"],
+      "ac repair": ["AC Repair & HVAC"], "heat pump": ["AC Repair & HVAC"], "mini split": ["AC Repair & HVAC"]
+    };
+    // Business name patterns that show a company does the trade even when it is listed elsewhere.
+    const NAME_TRADE_PATTERNS = {
+      "AC Repair & HVAC": /\b(heating|cooling|hvac|air conditioning|a\/c)\b|\bac\b|heating (and|&) air|\bair (&|and) heat/i,
+      "Plumbing": /plumb/i,
+      "Roofing": /roof/i,
+      "Electrical": /electric(?! bill)/i,
+      "Painting": /paint/i,
+      "Pool Service & Repair": /leak detection/i
+    };
+    const SEARCH_FILLER = new Set(["company", "companies", "guy", "guys", "near", "me", "contractor", "contractors", "service", "services", "pro", "pros", "specialist", "specialists", "expert", "experts", "technician", "technicians", "tech", "installer", "installers", "repairman", "repairmen", "local", "the", "a", "in", "for", "and", "&"]);
+
+    const SEARCH_MODIFIERS = new Set(["repair", "repairs", "repaired", "replacement", "replace", "replacing", "installation", "install", "installing", "fix", "fixing", "broken", "hot", "not", "emergency", "cleaning", "clean", "new", "my", "our", "best", "problem", "problems", "issue", "issues", "help", "need", "needs", "and", "with"]);
+    function normalizeQuery(s) {
+      return String(s || "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9&/\s-]/g, " ").replace(/\s+/g, " ").trim();
+    }
+    function editDistance(a, b) {
+      const m = a.length, n = b.length;
+      const d = [];
+      for (let i = 0; i <= m; i++) { d[i] = [i]; }
+      for (let j = 0; j <= n; j++) { d[0][j] = j; }
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+          if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+        }
+      }
+      return d[m][n];
+    }
+    const TRADE_VOCAB = (function () {
+      const set = new Set();
+      [TRADE_WORDS, PROBLEM_WORDS].forEach(function (map) {
+        Object.keys(map).forEach(function (cat) {
+          const words = Array.isArray(map[cat]) ? map[cat] : [cat];
+          cat.split(/\s+/).forEach(function (x) { if (x.length >= 4) set.add(x); });
+          words.forEach(function (w) { w.split(/\s+/).forEach(function (x) { if (x.length >= 4) set.add(x); }); });
+        });
+      });
+      Object.keys(SEARCH_SYNONYMS).forEach(function (k) { if (k.length >= 4) set.add(k); });
+      return [...set];
+    })();
+    function correctTypo(word) {
+      if (word.length < 5 || TRADE_VOCAB.includes(word)) return word;
+      const maxD = word.length >= 8 ? 2 : 1;
+      let bestD = maxD + 1;
+      const best = [];
+      for (const v of TRADE_VOCAB) {
+        if (Math.abs(v.length - word.length) > maxD) continue;
+        if (v[0] !== word[0]) continue;
+        const dist = editDistance(word, v);
+        if (dist < bestD) { bestD = dist; best.length = 0; best.push(v); }
+        else if (dist === bestD) best.push(v);
+      }
+      if (!best.length || bestD > maxD) return word;
+      if (best.length === 1) return best[0];
+      // Several equally close words are fine when they all mean the same trade.
+      const intents = best.map(function (v) { const it = lookupIntent(v); return it ? it.cats.slice().sort().join("|") : "?"; });
+      return intents.every(function (x) { return x === intents[0] && x !== "?"; }) ? best[0] : word;
+    }
+    function lookupIntent(phrase) {
+      if (PROBLEM_WORDS[phrase]) return { cats: PROBLEM_WORDS[phrase], problem: true };
+      const cats = Object.keys(TRADE_WORDS).filter(function (cat) { return TRADE_WORDS[cat].includes(phrase); });
+      if (phrase === "pool" || phrase === "pools") { if (!cats.includes("Pool Builders")) cats.push("Pool Builders"); }
+      return cats.length ? { cats: cats, problem: false } : null;
+    }
+    function resolveIntent(rawTerm) {
+      let q = normalizeQuery(rawTerm);
+      if (!q) return null;
+      let intent = lookupIntent(q);
+      if (intent) return intent;
+      const words = q.split(" ").filter(Boolean);
+      const stripped = words.filter(function (w) { return !SEARCH_FILLER.has(w); });
+      if (stripped.length && stripped.length !== words.length) {
+        intent = lookupIntent(stripped.join(" "));
+        if (intent) return intent;
+      }
+      const base = stripped.length ? stripped : words;
+      const fixed = base.map(correctTypo);
+      if (fixed.join(" ") !== base.join(" ")) {
+        intent = lookupIntent(fixed.join(" "));
+        if (intent) return intent;
+      }
+      // Longer homeowner phrases such as "hot water heater", "water heater repair",
+      // "toilet replacement", "emergency plumber", or "ac not cooling": find the
+      // longest known trade or problem phrase inside the query. It counts when every
+      // other word is a filler, a job word (repair, replacement, installation),
+      // or another word for the same trade.
+      const source = fixed.length ? fixed : base;
+      for (let len = source.length - 1; len >= 1; len--) {
+        for (let i = 0; i + len <= source.length; i++) {
+          const sub = source.slice(i, i + len).join(" ");
+          const found = lookupIntent(sub);
+          if (!found) continue;
+          const rest = source.slice(0, i).concat(source.slice(i + len));
+          const fits = rest.every(function (w) {
+            if (SEARCH_FILLER.has(w) || SEARCH_MODIFIERS.has(w)) return true;
+            const other = lookupIntent(w);
+            return !!other && other.cats.some(function (c) { return found.cats.includes(c); });
+          });
+          if (fits) return found;
+        }
+      }
+      return null;
+    }
+    function listingCategories(l) { return (l.categories && l.categories.length) ? l.categories : (l.category ? [l.category] : []); }
+    function intentScore(l, intent) {
+      const cats = listingCategories(l);
+      if (intent.cats.some(function (c) { return cats.includes(c); })) return 2;
+      const name = String(l.name || "");
+      for (const c of intent.cats) {
+        const re = NAME_TRADE_PATTERNS[c];
+        if (re && re.test(name)) return 1;
+      }
+      return 0;
+    }
+    function escapeRegex2(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+    function wholeWord(text, word) {
+      return new RegExp("(^|[^a-z0-9])" + escapeRegex2(word) + "($|[^a-z0-9])").test(text);
+    }
+    // Fallback for business names and other words: whole word matching, never the location.
+    function fallbackScore(l, rawTerm) {
+      const q = normalizeQuery(rawTerm);
+      if (!q) return 1;
+      const name = normalizeQuery(l.name);
+      const body = normalizeQuery([
+        ...(listingCategories(l)),
+        l.desc || "",
+        ...Object.values(l.descByCategory || {}),
+        ...(l.keywords || []).filter(function (k) { return !/,\s*fl$/i.test(String(k).trim()); })
+      ].join(" ").replace(/serving (ocala|the villages(&reg;|®)?) and surrounding areas/g, " ").replace(/electric bills?/g, " "));
+      const words = q.split(" ").filter(Boolean);
+      let allName = true;
+      const ok = words.every(function (word) {
+        const variants = [word];
+        const syns = SEARCH_SYNONYMS[word];
+        if (syns) syns.forEach(function (s) { variants.push(normalizeQuery(s)); });
+        if (word.length > 3 && word.endsWith("s")) variants.push(word.slice(0, -1));
+        const fixed = correctTypo(word);
+        if (fixed !== word) variants.push(fixed);
+        const hitName = variants.some(function (v) { return v && (v.includes(" ") ? name.includes(v) : wholeWord(name, v)); });
+        if (hitName) return true;
+        allName = false;
+        return variants.some(function (v) { return v && (v.includes(" ") ? body.includes(v) : wholeWord(body, v)); });
+      });
+      if (!ok) return 0;
+      return allName ? 3 : 1;
+    }
+    function searchListings(rawTerm) {
+      const intent = resolveIntent(rawTerm);
+      const scored = [];
+      uniqueListings.forEach(function (l, i) {
+        let s = 0;
+        if (intent) {
+          s = intentScore(l, intent);
+          if (!s && wholeWord(normalizeQuery(l.name), normalizeQuery(rawTerm))) s = 3;
+        } else {
+          s = fallbackScore(l, rawTerm);
+        }
+        if (s) scored.push({ l: l, s: s, i: i });
+      });
+      scored.sort(function (a, b) {
+        if (a.s !== b.s) return b.s - a.s;
+        if (!!a.l.featured !== !!b.l.featured) return a.l.featured ? -1 : 1;
+        return a.i - b.i;
+      });
+      return scored.map(function (x) { return x.l; });
+    }
     function matchesSearch(l, rawTerm) {
       let q = rawTerm.toLowerCase().trim();
       if (q === "air conditioning" || q === "air conditioner" || q === "a/c") q = "ac";
@@ -11401,7 +11636,7 @@
         return;
       }
 
-      const filtered = uniqueListings.filter(function (l) { return matchesSearch(l, normTerm); });
+      const filtered = searchListings(normTerm);
 
       if (userSearch) trackEvent("search", { search_term: normTerm.slice(0, 100), results_count: filtered.length });
       updateSectionTitle(filtered.length > 0 ? ("Results for \"" + displayTerm + "\"") : ("No results for \"" + displayTerm + "\""));
@@ -11694,7 +11929,7 @@ const links = siteBtn + linkBtn(rv && rv.url, '⭐ Google Reviews', 'reviews');
         const displayTerm = capitalizeFirstLetter(v.trim());
         const t = displayTerm.toLowerCase();
         if (!t) { showBrowseHome(); updateSectionTitle("All Home Service Pros"); return; }
-        const filtered = uniqueListings.filter(function (l) { return matchesSearch(l, t); });
+        const filtered = searchListings(t);
         updateSectionTitle(filtered.length > 0 ? ("Results for \"" + displayTerm + "\"") : ("No results for \"" + displayTerm + "\""));
         setBrowseMode(false, true);
         renderListings(filtered);
