@@ -3668,7 +3668,7 @@
         const initials = l.name.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
         const logoBox = l.logo
           ? `<span class="thp-logo-box flex h-20 w-36 shrink-0 items-center justify-center overflow-hidden rounded-xl p-2 ring-1 ring-[#E4DCC8]" style="width:144px;height:80px;padding:8px;box-sizing:border-box;background:${l.logoBg || '#FFFFFF'}">${logoPicture(l.logo, l.name, 'h-full w-full object-contain')}</span>`
-          : `<div class="h-16 w-16 rounded-2xl bg-[#F3EEE3] ring-1 ring-[#C8B48A] flex flex-col items-center justify-center text-[#0A524A]" title="Logo or photo"><span class="text-xl font-extrabold">${esc(initials)}</span><span class="text-[10px] uppercase tracking-wide">Logo</span></div>`;
+          : `<div class="h-20 w-36 shrink-0 rounded-xl ring-1 ring-[#C8B48A] flex items-center justify-center font-extrabold text-2xl tracking-wider" style="width:144px;height:80px;background:#0A524A;color:#FFD54A" aria-hidden="true">${esc(initials)}</div>`;
         const callBtn = `<a href="tel:${l.phone}" data-click-type="call" data-link-url="tel:${l.phone}"
             class="block w-full text-center bg-[#0A524A] hover:bg-[#063C36] text-white font-bold py-2.5 rounded-2xl text-base"><svg class="thp-call-ico" aria-hidden="true" focusable="false" viewBox="0 0 512 512" fill="currentColor"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg> Call ${esc(l.phone)}</a>`;
         const quoteHref = l.quote || l.website || `tel:${l.phone}`;
@@ -4285,7 +4285,7 @@
           const initials = l.name.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
           const logoBox = l.logo
             ? `<span class="thp-logo-box flex h-24 w-40 shrink-0 items-center justify-center overflow-hidden rounded-xl p-2 ring-1 ring-[#E4DCC8]" style="width:160px;height:96px;padding:8px;box-sizing:border-box;background:${l.logoBg || '#FFFFFF'}">${logoPicture(l.logo, l.name, 'h-full w-full object-contain')}</span>`
-            : `<div class="h-20 w-20 rounded-2xl bg-[#F3EEE3] ring-1 ring-[#C8B48A] flex flex-col items-center justify-center text-[#0A524A]" title="Logo or photo"><span class="text-2xl font-extrabold">${esc(initials)}</span><span class="text-[10px] uppercase tracking-wide">Logo</span></div>`;
+            : `<div class="h-24 w-40 shrink-0 rounded-xl ring-1 ring-[#C8B48A] flex items-center justify-center font-extrabold text-3xl tracking-wider" style="width:160px;height:96px;background:#0A524A;color:#FFD54A" aria-hidden="true">${esc(initials)}</div>`;
           const linkBtn = (href, label, type) => href
             ? `<a href="${esc(href)}" target="_blank" rel="noopener" data-click-type="${type}" data-link-url="${esc(href)}"
                  class="flex-1 min-w-[8.5rem] text-center bg-[#F3EEE3] hover:bg-[#E8E0CC] text-[#0A524A] font-bold py-2.5 px-3 rounded-2xl text-base">${label}</a>`
