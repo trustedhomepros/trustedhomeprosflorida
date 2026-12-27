@@ -150,7 +150,11 @@ body .hamburger-menu>a{text-align:center}
 }
 
 /* Helpful products for your home (Amazon affiliate sections) */
-.thp-products{scroll-margin-top:140px}
+.thp-products{scroll-margin-top:140px;margin-top:28px;margin-bottom:32px}
+.thp-products.thp-products-legal{margin-top:28px;margin-bottom:28px}
+@media (max-width:767px){.thp-products{scroll-margin-top:220px}}
+@media (max-width:374px){.thp-products{scroll-margin-top:272px}}
+@media (min-width:768px) and (max-width:1151px){.thp-products{scroll-margin-top:188px}}
 .thp-products-box{background:#F3F7F5;border:1px solid #D8E2DF;border-radius:14px;padding:20px 18px}
 .thp-products-title{font-size:1.35rem;line-height:1.25;font-weight:800;color:#0A524A;margin:0 0 8px}
 .thp-products-intro{font-size:1rem;line-height:1.45;color:#2B2E2A;margin:0 0 14px}
