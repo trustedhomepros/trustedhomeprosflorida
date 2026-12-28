@@ -21,7 +21,7 @@
     if (pathname.indexOf('/guides/') === 0) return '';
     if (/-the-villages-fl\/?$/.test(pathname)) return 'villages';
     var file = pathname.split('/').pop();
-    if (pathname.split('/').length === 2 && /^(get-listed|apply|report|report-thanks|thanks|new-to-the-villages-home-guide)\.html$/.test(file)) return 'villages';
+    if (pathname.split('/').length === 2 && /^(get-listed|apply|report|new-to-the-villages-home-guide)\.html$/.test(file)) return 'villages';
     return '';
   }
 
@@ -47,8 +47,15 @@
   }
 
   function queryCity() {
-    var q = new URLSearchParams(location.search).get('city');
-    return isCity(q) ? q : '';
+    var params = new URLSearchParams(location.search);
+    var q = params.get('city');
+    if (isCity(q)) return q;
+    // The Ocala application form returns to /thanks.html?market=ocala.
+    if ((location.pathname || '').split('/').pop() === 'thanks.html') {
+      var m = (params.get('market') || '').toLowerCase();
+      if (isCity(m)) return m;
+    }
+    return '';
   }
 
   function referrerCity() {
@@ -72,6 +79,7 @@
     if (missingOcalaPath()) return 'ocala';
     var q = queryCity();
     var ref = referrerCity();
+    if (q && (location.pathname || '').split('/').pop() === 'thanks.html' && (new URLSearchParams(location.search).get('market') || '').toLowerCase() === q) return q;
     if (fresh) {
       if (q) return q;
       if (ref) return ref;

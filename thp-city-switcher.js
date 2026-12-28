@@ -4,7 +4,8 @@
      show the same city in every tab. City pages record their own city; shared pages are handled
      by thp-shared-city.js. The area switcher records the chosen city when clicked. */
   var SHARED = ['our-standards.html', 'terms.html', 'hurricane-prep-checklist.html', 'specials.html',
-    'privacy.html', 'add-to-home-screen.html', 'submit-special.html', 'submit-special-thanks.html'];
+    'privacy.html', 'add-to-home-screen.html', 'submit-special.html', 'submit-special-thanks.html',
+    'report-thanks.html', 'thanks.html'];
   function cityOfThisPage(){
     var p = location.pathname;
     var parts = p.split('/');
@@ -13,7 +14,7 @@
     if (p === '/' || p === '/index.html') return 'villages';
     if (p.indexOf('/guides/') === 0) return '';
     if (/-the-villages-fl\/?$/.test(p)) return 'villages';
-    if (parts.length === 2 && /^(get-listed|apply|report|report-thanks|thanks|new-to-the-villages-home-guide)\.html$/.test(parts[1])) return 'villages';
+    if (parts.length === 2 && /^(get-listed|apply|report|new-to-the-villages-home-guide)\.html$/.test(parts[1])) return 'villages';
     return '';
   }
   function remember(city){
