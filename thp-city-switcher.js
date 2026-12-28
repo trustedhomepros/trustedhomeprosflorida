@@ -182,22 +182,50 @@
   function applyOffset(){
     document.documentElement.style.setProperty('--thp-anchor-offset', headerOffset() + 'px');
   }
+  function hashId(){
+    var raw = location.hash.slice(1);
+    try { return decodeURIComponent(raw); } catch (e) { return raw; }
+  }
   function alignHash(){
     if (!location.hash || location.hash.length < 2) return;
-    var id = decodeURIComponent(location.hash.slice(1));
+    var id = hashId();
     var el = document.getElementById(id);
     if (!el) {
       try { el = document.querySelector(location.hash); } catch (e) { el = null; }
     }
-    if (el) el.scrollIntoView();
+    if (el) {
+      el.scrollIntoView();
+      alignedY = window.scrollY;
+    }
   }
-  function refresh(realign){
+  var interacted = false;
+  var alignedY = null;
+  function noteInteraction(){ interacted = true; }
+  window.addEventListener('wheel', noteInteraction, {passive:true});
+  window.addEventListener('touchmove', noteInteraction, {passive:true});
+  window.addEventListener('pointerdown', noteInteraction, {passive:true});
+  window.addEventListener('keydown', noteInteraction);
+
+  function initialAlign(){
     applyOffset();
-    if (realign) alignHash();
+    alignHash();
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ refresh(true); });
-  else refresh(true);
-  window.addEventListener('load', function(){ refresh(true); });
-  window.addEventListener('resize', function(){ refresh(!!location.hash); });
-  window.addEventListener('hashchange', function(){ refresh(true); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialAlign);
+  else initialAlign();
+
+  window.addEventListener('load', function(){
+    applyOffset();
+    if (interacted) return;
+    if (alignedY !== null && Math.abs(window.scrollY - alignedY) > 2) return;
+    alignHash();
+  });
+  window.addEventListener('resize', function(){ applyOffset(); });
+  window.addEventListener('hashchange', function(){
+    applyOffset();
+    alignHash();
+  });
+  var nav = document.querySelector('nav.sticky');
+  if (nav && window.ResizeObserver) {
+    new ResizeObserver(function(){ applyOffset(); }).observe(nav);
+  }
 })();
