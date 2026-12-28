@@ -58,7 +58,7 @@
   (function phoneChatClearance(){
     if (window.__thpPhoneChatClearance) return;
     window.__thpPhoneChatClearance = true;
-    var phoneQuery = window.matchMedia('(max-width: 767px)');
+    var phoneQuery = window.matchMedia('(max-width: 1024px)');
     var scrolling = false;
     var scrollTimer = null;
     var pending = false;
@@ -162,11 +162,21 @@
         }
       });
       var list = launchers();
-      if (!list.length) return;
       var phone = phoneQuery.matches;
+      // Phones and tablets use the menu and footer Chat with us buttons instead of the floating bubble.
+      // If the same frame expands into the open chat window, make that window visible.
+      if (phone) {
+        Array.prototype.forEach.call(document.querySelectorAll('iframe[title="Chat widget"][data-thp-chat-hidden="1"]'), function (f) {
+          var r = f.getBoundingClientRect();
+          var st = f.getAttribute('style') || '';
+          if (st.indexOf('bottom: 90px') !== 0 && r.width > 200 && r.height > 200) setLauncherHidden(f, false);
+        });
+      }
+      if (!list.length) return;
       var open = chatWindowOpen();
       for (var i = 0; i < list.length; i++) {
         var f = list[i];
+        if (phone) { setLauncherHidden(f, true); continue; }
         if (open) { setLauncherHidden(f, false); continue; }
         if (scrolling) { setLauncherHidden(f, true); continue; }
         setLauncherHidden(f, coversContent(f.getBoundingClientRect()));

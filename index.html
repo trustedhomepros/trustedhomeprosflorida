@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="/thp-defer-third-party.js?v=20261226ipad" defer></script>
+  <script src="/thp-defer-third-party.js?v=20261228chat" defer></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Vetted local home service pros in The Villages and nearby towns. Compare listings for roofing, AC, plumbing, electrical, and more.">
@@ -3986,6 +3986,9 @@
       "rat": ["Pest Control"], "rats": ["Pest Control"], "mouse": ["Pest Control"], "mice": ["Pest Control"], "rodent": ["Pest Control"], "rodents": ["Pest Control"],
       "bee": ["Pest Control"], "bees": ["Pest Control"], "wasp": ["Pest Control"], "wasps": ["Pest Control"], "hornet": ["Pest Control"], "hornets": ["Pest Control"], "ant": ["Pest Control"], "ants": ["Pest Control"], "roach": ["Pest Control"], "roaches": ["Pest Control"],
       "refrigerator": ["Appliance Repair"], "fridge": ["Appliance Repair"], "washer": ["Appliance Repair"], "washing machine": ["Appliance Repair"], "dryer": ["Appliance Repair"], "dishwasher": ["Appliance Repair"], "oven": ["Appliance Repair"], "stove": ["Appliance Repair"], "ice maker": ["Appliance Repair"],
+      "light": ["Electrical"], "lights": ["Electrical"], "lighting": ["Electrical"],
+      "light fixture": ["Electrical"], "light fixtures": ["Electrical"], "lighting fixture": ["Electrical"], "lighting fixtures": ["Electrical"],
+      "electrical outlet": ["Electrical"], "electrical outlets": ["Electrical"], "power outlet": ["Electrical"], "power outlets": ["Electrical"],
       "outlet": ["Electrical"], "outlets": ["Electrical"], "breaker": ["Electrical"], "circuit breaker": ["Electrical"], "light switch": ["Electrical"], "ceiling fan": ["Electrical"], "wiring": ["Electrical"],
       "grab bar": ["Mobility & Bath Safety"], "grab bars": ["Mobility & Bath Safety"], "walk in tub": ["Mobility & Bath Safety"], "walk in shower": ["Mobility & Bath Safety"],
       "sprinkler head": ["Irrigation & Sprinkler Repair"], "sprinkler heads": ["Irrigation & Sprinkler Repair"],
@@ -4003,6 +4006,7 @@
     const SEARCH_FILLER = new Set(["company", "companies", "guy", "guys", "near", "me", "contractor", "contractors", "service", "services", "pro", "pros", "specialist", "specialists", "expert", "experts", "technician", "technicians", "tech", "installer", "installers", "repairman", "repairmen", "local", "the", "a", "in", "for", "and", "&"]);
 
     const SEARCH_MODIFIERS = new Set(["repair", "repairs", "repaired", "replacement", "replace", "replacing", "installation", "install", "installing", "fix", "fixing", "broken", "hot", "not", "no", "is", "are", "running", "leaking", "working", "cooling", "heating", "stopped", "wont", "emergency", "cleaning", "clean", "new", "my", "our", "best", "problem", "problems", "issue", "issues", "help", "need", "needs", "and", "with"]);
+    const IRRIGATION_PHRASE_WORDS = new Set(["sprinkler", "sprinklers", "irrigation", "leak", "leaks", "leaking", "leaked", "leaky", "leakage", "detection", "head", "heads", "line", "lines", "pipe", "pipes", "valve", "valves", "system", "systems", "timer", "timers", "controller", "controllers", "water", "lawn", "yard", "drip", "burst", "busted", "clogged", "clog", "drain", "has", "have", "of", "on", "to", "it", "troubleshooting", "troubleshoot", "maintenance", "installing", "installed", "zone", "zones", "spraying", "spray"]);
     function normalizeQuery(s) {
       return String(s || "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9&/\s-]/g, " ").replace(/\s+/g, " ").trim();
     }
@@ -4060,6 +4064,12 @@
     function resolveIntent(rawTerm) {
       let q = normalizeQuery(rawTerm);
       if (!q) return null;
+      // Sprinkler and irrigation phrases take precedence over generic words such as "leak".
+      const irrigationWords = q.replace(/-/g, " ").split(" ").filter(Boolean);
+      if (irrigationWords.some(function (w) { return w === "sprinkler" || w === "sprinklers" || w === "irrigation"; }) &&
+          irrigationWords.every(function (w) { return IRRIGATION_PHRASE_WORDS.has(w) || SEARCH_FILLER.has(w) || SEARCH_MODIFIERS.has(w); })) {
+        return { cats: ["Irrigation & Sprinkler Repair"], problem: true };
+      }
       let intent = lookupIntent(q);
       if (intent) return intent;
       const words = q.split(" ").filter(Boolean);
@@ -4123,7 +4133,9 @@
         ...(l.keywords || []).filter(function (k) { return !/,\s*fl$/i.test(String(k).trim()); })
       ].join(" ").replace(/serving (ocala|the villages(&reg;|®)?) and surrounding areas/g, " ").replace(/electric bills?/g, " "));
       const words = q.split(" ").filter(Boolean);
+      const categoryText = normalizeQuery(listingCategories(l).join(" "));
       let allName = true;
+      let allCategory = true;
       const ok = words.every(function (word) {
         const variants = [word];
         const syns = SEARCH_SYNONYMS[word];
@@ -4133,11 +4145,13 @@
         const fixed = correctTypo(word);
         if (fixed !== word) variants.push(fixed);
         const hitName = variants.some(function (v) { return v && (v.includes(" ") ? name.includes(v) : wholeWord(name, v)); });
+        if (!variants.some(function (v) { return v && (v.includes(" ") ? categoryText.includes(v) : wholeWord(categoryText, v)); })) allCategory = false;
         if (hitName) return true;
         allName = false;
         return variants.some(function (v) { return v && (v.includes(" ") ? body.includes(v) : wholeWord(body, v)); });
       });
       if (!ok) return 0;
+      if (allCategory) return 4;
       return allName ? 3 : 1;
     }
     function searchListings(rawTerm) {
@@ -4147,7 +4161,7 @@
         let s = 0;
         if (intent) {
           s = intentScore(l, intent);
-          if (!s && wholeWord(normalizeQuery(l.name), normalizeQuery(rawTerm))) s = 3;
+          if (!s && wholeWord(normalizeQuery(l.name), normalizeQuery(rawTerm))) s = 0.5;
         } else {
           s = fallbackScore(l, rawTerm);
         }
