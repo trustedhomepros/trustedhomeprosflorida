@@ -76,10 +76,11 @@
   </script>
 </head>
 <body class="bg-white text-[#2B2E2A]">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:bg-white focus:text-[#0A524A] focus:px-4 focus:py-2 focus:rounded-lg focus:font-bold focus:shadow-lg">Skip to main content</a>
 
   <!-- Hamburger Menu Overlay -->
   <div class="hamburger-menu" id="mobileMenu">
-    <button onclick="toggleMenu()" class="absolute top-6 right-6 text-white text-4xl">&times;</button>
+    <button onclick="toggleMenu()" class="absolute top-6 right-6 text-white text-4xl" aria-label="Close menu" aria-expanded="false">&times;</button>
     <a href="index.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🏠 Home</a>
     <a href="get-listed.html" onclick="toggleMenu()" class="text-3xl font-bold text-[#F3EEE3]">📋 Get Listed</a>
     <a href="our-standards.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🛡️ Our Standards</a>
@@ -103,10 +104,11 @@
            class="inline-block bg-[#F8F5EE] hover:bg-[#F3EEE3] text-[#0A524A] font-bold px-6 py-3 rounded-2xl text-lg shadow">
           ← Back to Directory
         </a>
-        <button onclick="toggleMenu()" class="text-white text-3xl ml-2">&#9776;</button>
+        <button onclick="toggleMenu()" class="text-white text-3xl ml-2" aria-label="Open menu" aria-expanded="false">&#9776;</button>
       </div>
     </div>
   </nav>
+  <main id="main-content">
 
   <!-- Hero -->
   <section class="thp-banner text-center py-14 sm:py-20"><picture><source type="image/webp" srcset="images/site/banner-lanai-1280.webp"><img src="images/site/banner-lanai-1280.jpg" alt="" width="1280" height="720" loading="eager" decoding="async"></picture><div class="thp-banner-veil"></div>
@@ -258,6 +260,7 @@
     </a>
   </section>
 
+  </main>
   <footer class="text-center text-white bg-[#0A524A] pt-10 pb-[max(4rem,calc(2.5rem+env(safe-area-inset-bottom)))] text-base px-4">
     <div class="max-w-5xl mx-auto mb-6">
       <p class="text-white font-bold mb-3">Browse trades in The Villages and surrounding areas</p>
@@ -337,9 +340,7 @@
   </footer>
 
   <script>
-    function toggleMenu() {
-      document.getElementById('mobileMenu').classList.toggle('open');
-    }
+    function toggleMenu() { var m = document.getElementById('mobileMenu'); if (!m) return; var open = m.classList.toggle('open'); document.querySelectorAll('button[onclick="toggleMenu()"]').forEach(function(b){ b.setAttribute('aria-expanded', open ? 'true' : 'false'); }); }
   </script>
 
   <script src="pwa.js" defer></script>

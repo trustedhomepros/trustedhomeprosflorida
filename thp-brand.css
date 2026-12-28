@@ -8,8 +8,8 @@
 .thp-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;z-index:-2}
 @media (max-width:640px){.thp-hero-img{object-position:50% 50%}}
 .thp-hero-veil{position:absolute;inset:0;z-index:-1;
-  background:radial-gradient(ellipse 78% 64% at 50% 47%,rgba(0,0,0,.40) 0%,rgba(0,0,0,.24) 58%,rgba(0,0,0,0) 100%)}
-@media (max-width:640px){.thp-hero-veil{background:linear-gradient(180deg,rgba(0,0,0,.36) 0%,rgba(0,0,0,.30) 62%,rgba(0,0,0,.14) 100%)}}
+  background:radial-gradient(ellipse 84% 72% at 50% 47%,rgba(0,0,0,.56) 0%,rgba(0,0,0,.38) 60%,rgba(0,0,0,.18) 100%)}
+@media (max-width:640px){.thp-hero-veil{background:linear-gradient(180deg,rgba(0,0,0,.50) 0%,rgba(0,0,0,.44) 64%,rgba(0,0,0,.26) 100%)}}
 .thp-hero-inner{width:100%;max-width:56rem;margin:0 auto;padding:3rem 1.25rem 3.25rem}
 .thp-wordmark{margin:0;line-height:1;text-shadow:0 3px 22px rgba(0,0,0,.45)}
 .thp-wordmark .t1{display:block;font-weight:700;font-size:clamp(2.6rem,11vw,5.25rem);letter-spacing:.14em;padding-left:.14em;text-transform:uppercase;color:#F8F5EE}
@@ -175,5 +175,5 @@ body .hamburger-menu>a{text-align:center}
 @media (min-width:768px){
   .thp-products-box{padding:22px 24px}
   .thp-products-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-  .thp-product-link{font-size:.875rem;white-space:nowrap}
+  .thp-product-link{font-size:.875rem;white-space:normal}
 }

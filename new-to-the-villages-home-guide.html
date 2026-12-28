@@ -50,7 +50,7 @@
     .legal ul { list-style:disc; padding-left:1.5rem; margin:0 0 1rem; }
     .legal ol { list-style:decimal; padding-left:1.5rem; margin:0 0 1rem; }
     .legal li { margin-bottom:.5rem; line-height:1.65; }
-    .legal a { color:#0A524A; text-decoration:underline; font-weight:600; }
+    .legal a { color:#0B57D0; text-decoration:underline; text-underline-offset:2px; font-weight:600; }
     .legal .callout { background:#F8F5EE; border:2px solid #0A524A; border-radius:1rem; padding:1.25rem 1.5rem; margin:1.5rem 0; }
     .legal .callout h2 { margin-top:0; }
     .legal .callout p:last-child, .legal .mb-0 { margin-bottom:0; }
@@ -80,10 +80,11 @@
 </style>
 </head>
 <body class="bg-white text-[#2B2E2A]">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:bg-white focus:text-[#0A524A] focus:px-4 focus:py-2 focus:rounded-lg focus:font-bold focus:shadow-lg">Skip to main content</a>
 
   <!-- Hamburger Menu Overlay -->
   <div class="hamburger-menu" id="mobileMenu">
-    <button onclick="toggleMenu()" class="absolute top-6 right-6 text-white text-4xl">&times;</button>
+    <button onclick="toggleMenu()" class="absolute top-6 right-6 text-white text-4xl" aria-label="Close menu" aria-expanded="false">&times;</button>
     <a href="index.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🏠 Home</a>
     <a href="get-listed.html" onclick="toggleMenu()" class="text-3xl font-bold text-[#F3EEE3]">📋 Get Listed</a>
     <a href="our-standards.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🛡️ Our Standards</a>
@@ -107,7 +108,7 @@
            class="inline-block bg-[#F8F5EE] hover:bg-[#F3EEE3] text-[#0A524A] font-bold px-6 py-3 rounded-2xl text-lg shadow">
           ← Back to Directory
         </a>
-        <button onclick="toggleMenu()" class="text-white text-3xl ml-2" aria-label="Menu">&#9776;</button>
+        <button onclick="toggleMenu()" class="text-white text-3xl ml-2" aria-label="Menu" aria-expanded="false">&#9776;</button>
       </div>
     </div>
   </nav>
@@ -120,7 +121,7 @@
   </section>
 
 
-  <main class="legal max-w-3xl mx-auto px-4 py-10">
+  <main id="main-content" class="legal max-w-3xl mx-auto px-4 py-10">
     <p>Welcome to the neighborhood. Once the boxes are unpacked, most new homeowners find a short list of things the house needs in the first few months. Here is a simple guide to the home services people around The Villages usually look for, with links to local pros for each one.</p>
 
     <nav class="toc callout" aria-label="On this page">
@@ -211,9 +212,7 @@
   </footer>
 
   <script>
-    function toggleMenu() {
-      document.getElementById('mobileMenu').classList.toggle('open');
-    }
+    function toggleMenu() { var m = document.getElementById('mobileMenu'); if (!m) return; var open = m.classList.toggle('open'); document.querySelectorAll('button[onclick="toggleMenu()"]').forEach(function(b){ b.setAttribute('aria-expanded', open ? 'true' : 'false'); }); }
   </script>
 
   <script src="pwa.js" defer></script>

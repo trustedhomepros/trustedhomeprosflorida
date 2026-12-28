@@ -61,7 +61,7 @@
     }
     form input:focus, form select:focus, form textarea:focus { outline:3px solid #0A524A33; border-color:#0A524A; }
     label.fl { display:block; font-weight:600; color:#0A524A; margin-bottom:.35rem; }
-    .legal a { overflow-wrap:anywhere; }
+    .legal a { overflow-wrap:break-word; }
   </style>
 <style id="thp-specials-preview">
 .thp-specials-btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;margin-left:auto;white-space:nowrap;
@@ -87,10 +87,11 @@
   <script src="/thp-city-switcher.js" defer></script>
 </head>
 <body class="bg-white text-[#2B2E2A]">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:bg-white focus:text-[#0A524A] focus:px-4 focus:py-2 focus:rounded-lg focus:font-bold focus:shadow-lg">Skip to main content</a>
 
   <!-- Hamburger Menu Overlay -->
   <div class="hamburger-menu" id="mobileMenu">
-    <button onclick="toggleMenu()" class="absolute top-6 right-6 text-white text-4xl">&times;</button>
+    <button onclick="toggleMenu()" class="absolute top-6 right-6 text-white text-4xl" aria-label="Close menu" aria-expanded="false">&times;</button>
     <a href="index.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🏠 Home</a>
     <a href="get-listed.html" onclick="toggleMenu()" class="text-3xl font-bold text-[#F3EEE3]">📋 Get Listed</a>
     <a href="our-standards.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🛡️ Our Standards</a>
@@ -115,7 +116,7 @@
            class="inline-block bg-[#F8F5EE] hover:bg-[#F3EEE3] text-[#0A524A] font-bold px-6 py-3 rounded-2xl text-lg shadow">
           ← Back to Directory
         </a>
-        <button onclick="toggleMenu()" class="text-white text-3xl ml-2" aria-label="Menu">&#9776;</button>
+        <button onclick="toggleMenu()" class="text-white text-3xl ml-2" aria-label="Menu" aria-expanded="false">&#9776;</button>
       </div>
     </div>
   </nav>
@@ -123,11 +124,11 @@
   <section class="thp-banner text-center py-14 sm:py-20"><picture><source type="image/webp" srcset="images/site/banner-street-1280.webp"><img src="images/site/banner-street-1280.jpg" alt="" width="1280" height="720" loading="eager" decoding="async"></picture><div class="thp-banner-veil"></div>
     <div class="max-w-3xl mx-auto px-4">
       <h1 class="text-4xl md:text-5xl font-bold mb-3 text-[#0A524A]">Privacy Policy</h1>
-      <p class="text-lg text-[#2B2E2A]">Effective December 5, 2026</p>
+      <p class="text-lg text-[#2B2E2A]">Effective December 27, 2026</p>
     </div>
   </section>
 
-  <main class="legal max-w-3xl mx-auto px-4 py-10">
+  <main id="main-content" class="legal max-w-3xl mx-auto px-4 py-10">
     <p>This Privacy Policy explains what information Trusted Home Pros (&ldquo;we,&rdquo; &ldquo;us&rdquo;) collects through trustedhomeprosflorida.com (the &ldquo;Site&rdquo;), how we use it, and the choices you have. By using the Site you agree to this Policy and our <a href="terms.html">Terms &amp; Conditions</a>.</p>
 
     <h2>1. Information we collect</h2>
@@ -135,6 +136,7 @@
     <ul>
       <li><strong>Application form (apply.html).</strong> If you apply to be listed, we collect what you enter: business name, contact name, business email, business phone, trade(s), service area, website, Google Business Profile link, Florida license number, Sunbiz name, years in business, desired plan, and any notes, plus your agreement to the Terms. We use it to evaluate your application against our <a href="our-standards.html">Listing Standards</a>, to contact you, and to create your listing.</li>
       <li><strong>Report a concern form (report.html).</strong> If you report a concern about a listed business, we collect what you enter: your name, email address, optional phone number, the company, the date of service, your description, and your consent. Reports are <strong>private</strong>: nothing you submit is posted on the Site. We use a report to review the listing against our <a href="our-standards.html">Listing Standards</a>, to follow up with you, and, if needed, to contact the listed company about the concern. We will not share your contact details with the company without your permission.</li>
+      <li><strong>Monthly special submission form (submit-special.html).</strong> If a listed business submits a monthly special, we collect what you enter: business name, contact name, business email, business phone, offer details, expiration date, and your agreement to the Terms. We use it to review and publish approved specials on the Site.</li>
       <li><strong>Email.</strong> If you email info@trustedhomeprosflorida.com, we keep the messages and your contact details so we can respond.</li>
     </ul>
     <h3>b. Payment information (Stripe)</h3>
@@ -167,12 +169,12 @@
     <h2>3. Who we share information with</h2>
     <p><strong>We do not sell your personal information.</strong> We share information only as follows:</p>
     <ul>
-      <li><strong>Service providers:</strong> Stripe (payments), Google (analytics and our business email), Meta (advertising measurement), tawk.to (website chat and AI-assisted answers), FormSubmit.co (delivery of application and concern-report form submissions to our email), and our hosting provider (GitHub Pages), each only as needed to provide their service.</li>
+      <li><strong>Service providers:</strong> Stripe (payments), Google (analytics and our business email), Meta (advertising measurement), tawk.to (website chat and AI-assisted answers), FormSubmit.co (delivery of application, monthly special, and concern-report form submissions to our email), and our hosting provider (GitHub Pages), each only as needed to provide their service.</li>
       <li><strong>Public listing information.</strong> Information about a listed business (name, phone, website, ratings, brief summaries of public Google reviews, description, logo) is shown publicly on the Site. Do not submit information in your application that you do not want used for that purpose.</li>
       <li><strong>Legal and safety:</strong> where required by law or to protect rights, safety, or property, or to respond to lawful requests.</li>
       <li><strong>Business transfers:</strong> if our business is sold or reorganized, information may transfer to the successor.</li>
     </ul>
-    <p><strong>FormSubmit.</strong> Application and concern-report form data is sent through <a href="https://formsubmit.co" target="_blank" rel="noopener">FormSubmit.co</a>, a third-party form-forwarding service, which processes it to deliver it to us by email. Its handling is governed by its own policies.</p>
+    <p><strong>FormSubmit.</strong> Application, monthly special, and concern-report form data is sent through <a href="https://formsubmit.co" target="_blank" rel="noopener">FormSubmit.co</a>, a third-party form-forwarding service, which processes it to deliver it to us by email. Its handling is governed by its own policies.</p>
 
     <h2>4. Cookies and your choices</h2>
     <ul>
@@ -241,9 +243,7 @@
   </footer>
 
   <script>
-    function toggleMenu() {
-      document.getElementById('mobileMenu').classList.toggle('open');
-    }
+    function toggleMenu() { var m = document.getElementById('mobileMenu'); if (!m) return; var open = m.classList.toggle('open'); document.querySelectorAll('button[onclick="toggleMenu()"]').forEach(function(b){ b.setAttribute('aria-expanded', open ? 'true' : 'false'); }); }
   </script>
 
   <script src="pwa.js" defer></script>
