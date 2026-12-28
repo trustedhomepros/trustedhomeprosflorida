@@ -11910,12 +11910,27 @@ const links = siteBtn + linkBtn(rv && rv.url, '⭐ Google Reviews', 'reviews');
 
     buildCategoryButtons();
     // Deep links: ?pro=<business-slug> shows one business; ?trade=<Trade name> opens a trade
+    var proDeepLinkShown = false;
+    var proDeepLinkInteracted = false;
+    function noteProDeepLinkInteraction(){ proDeepLinkInteracted = true; }
+    window.addEventListener('wheel', noteProDeepLinkInteraction, {passive:true});
+    window.addEventListener('touchmove', noteProDeepLinkInteraction, {passive:true});
+    window.addEventListener('pointerdown', noteProDeepLinkInteraction, {passive:true});
+    window.addEventListener('keydown', noteProDeepLinkInteraction);
+
     function applyDeepLink() {
       const q = new URLSearchParams(location.search);
       const pro = q.get('pro'), trade = q.get('trade');
       if (pro) {
         const hit = uniqueListings.filter(l => slugify(l.name) === pro.toLowerCase());
-        if (hit.length) { updateSectionTitle(hit[0].name); setBrowseMode(false); renderListings(hit); setShowcaseVisible(false); return true; }
+        if (hit.length) {
+          updateSectionTitle(hit[0].name);
+          setBrowseMode(false, true);
+          renderListings(hit);
+          setShowcaseVisible(false);
+          proDeepLinkShown = true;
+          return true;
+        }
       }
       if (trade) {
         const cats = [...new Set(uniqueListings.flatMap(l => l.categories || [l.category]))];
@@ -11933,6 +11948,7 @@ const links = siteBtn + linkBtn(rv && rv.url, '⭐ Google Reviews', 'reviews');
       requestAnimationFrame(() => requestAnimationFrame(() => {
         window.__thpHomeLayoutSettled = true;
         window.dispatchEvent(new Event('thp-home-layout-settled'));
+        if (proDeepLinkShown && !proDeepLinkInteracted) scrollToResults();
       }));
     });
 
