@@ -259,46 +259,177 @@
   }
 
   var paySubmitting = false;
+  var payRecordedKey = '';
+  var PAY_TIMEOUT_MS = 15000;
+
+  function formSignature(form) {
+    try {
+      var fd = new FormData(form);
+      var parts = [];
+      fd.forEach(function (value, key) {
+        if (key === '_honey' || key === '_honeypot') return;
+        parts.push(key + '=' + String(value));
+      });
+      return parts.join('&');
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function ensurePayError() {
+    var existing = document.getElementById('paySubmitError');
+    if (existing) return existing;
+    var btn = document.getElementById('payContinue');
+    var el = document.createElement('p');
+    el.id = 'paySubmitError';
+    el.tabIndex = -1;
+    el.setAttribute('role', 'alert');
+    el.setAttribute('aria-live', 'assertive');
+    el.hidden = true;
+    el.style.marginTop = '12px';
+    el.style.padding = '12px 14px';
+    el.style.border = '2px solid #8A1C1C';
+    el.style.borderRadius = '12px';
+    el.style.background = '#FDECEC';
+    el.style.color = '#6E1515';
+    el.style.fontWeight = '600';
+    if (btn && btn.parentNode) btn.parentNode.insertBefore(el, btn.nextSibling);
+    else document.getElementById('applyForm').appendChild(el);
+    return el;
+  }
+
+  function showPayError(message) {
+    var el = ensurePayError();
+    el.textContent = message;
+    el.hidden = false;
+    try { el.focus(); } catch (_) {}
+  }
+
+  function clearPayError() {
+    var el = document.getElementById('paySubmitError');
+    if (!el) return;
+    el.hidden = true;
+    el.textContent = '';
+  }
+
+  function setPayButtonBusy(busy) {
+    var btn = document.getElementById('payContinue');
+    if (!btn) return;
+    btn.disabled = !!busy;
+    if (busy) btn.setAttribute('aria-busy', 'true');
+    else btn.removeAttribute('aria-busy');
+  }
+
+  function resetPayButton() {
+    paySubmitting = false;
+    setPayButtonBusy(false);
+  }
+
+  function formSubmitSucceeded(statusOk, data) {
+    if (!statusOk || !data || typeof data !== 'object') return false;
+    return data.success === true || data.success === 'true';
+  }
+
   function onPay() {
     var form = document.getElementById('applyForm');
     if (!form.checkValidity()) { form.reportValidity(); return; }
     var ev = evaluate();
     if (ev.mode !== 'pay') return;
     var url = buildStripeUrl(ev.plan, ev.company, ev.trades);
-    if (url) {
-      if (paySubmitting) return;
-      paySubmitting = true;
-      var btn = document.getElementById('payContinue');
-      if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
-      var done = false;
-      var go = function () {
-        if (done) return;
-        done = true;
-        window.location.href = url;
-      };
-      var timer = setTimeout(go, 2500);
-      try {
-        var action = form.getAttribute('action') || '';
-        var ajaxUrl = action.indexOf('https://formsubmit.co/') === 0 && action.indexOf('/ajax/') === -1
-          ? action.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/')
-          : action;
-        if (ajaxUrl && typeof fetch === 'function') {
-          var fd = new FormData(form);
-          fetch(ajaxUrl, {
-            method: 'POST',
-            headers: { 'Accept': 'application/json' },
-            body: fd,
-            keepalive: true
-          }).then(function () { clearTimeout(timer); go(); }, function () { clearTimeout(timer); go(); });
-          return;
-        }
-      } catch (_) {}
-      clearTimeout(timer);
-      go();
+    if (!url) {
+      // REM-6 placeholder: no Stripe URL yet. Mark payment-ready and submit (no charge).
+      form.submit();
       return;
     }
-    // REM-6 placeholder: no Stripe URL yet. Mark payment-ready and submit (no charge).
-    form.submit();
+    if (paySubmitting) return;
+    var signature = formSignature(form);
+    if (!payRecordedKey) {
+      try { payRecordedKey = sessionStorage.getItem('thp_apply_recorded') || ''; } catch (_) {}
+    }
+    if (payRecordedKey && signature && payRecordedKey === signature) {
+      window.location.href = url;
+      return;
+    }
+    paySubmitting = true;
+    setPayButtonBusy(true);
+    clearPayError();
+
+    var action = form.getAttribute('action') || '';
+    var ajaxUrl = action.indexOf('https://formsubmit.co/') === 0 && action.indexOf('/ajax/') === -1
+      ? action.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/')
+      : action;
+    if (!ajaxUrl || typeof fetch !== 'function') {
+      resetPayButton();
+      showPayError('We could not send your application. Your entries are still here. Please try Continue to payment again.');
+      return;
+    }
+
+    var controller = typeof AbortController === 'function' ? new AbortController() : null;
+    var timedOut = false;
+    var timer = setTimeout(function () {
+      timedOut = true;
+      if (controller) controller.abort();
+    }, PAY_TIMEOUT_MS);
+
+    var opts = {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(form)
+    };
+    if (controller) opts.signal = controller.signal;
+
+    fetch(ajaxUrl, opts).then(function (response) {
+      return response.json().then(function (data) {
+        return { ok: response.ok, status: response.status, data: data };
+      }, function () {
+        return { ok: false, status: response.status, data: null };
+      });
+    }).then(function (result) {
+      clearTimeout(timer);
+      if (timedOut) {
+        resetPayButton();
+        showPayError('Sending your application took too long. Your entries are still here. Please try Continue to payment again.');
+        return;
+      }
+      if (!formSubmitSucceeded(result.ok, result.data)) {
+        resetPayButton();
+        showPayError('We could not record your application. Your entries are still here. Please try Continue to payment again.');
+        return;
+      }
+      payRecordedKey = signature;
+      try { sessionStorage.setItem('thp_apply_recorded', signature); } catch (_) {}
+      window.location.href = url;
+    }, function () {
+      clearTimeout(timer);
+      resetPayButton();
+      if (timedOut) {
+        showPayError('Sending your application took too long. Your entries are still here. Please try Continue to payment again.');
+      } else {
+        showPayError('We could not record your application. Your entries are still here. Please try Continue to payment again.');
+      }
+    });
+  }
+
+  window.addEventListener('pageshow', function () {
+    resetPayButton();
+    restoreTradeSelection();
+    if (typeof evaluate === 'function') evaluate();
+  });
+
+  function saveTradeSelection() {
+    try {
+      var trades = selectedTrades();
+      sessionStorage.setItem('thp_apply_trades', JSON.stringify(trades));
+    } catch (_) {}
+  }
+
+  function restoreTradeSelection() {
+    var saved = [];
+    try { saved = JSON.parse(sessionStorage.getItem('thp_apply_trades') || '[]'); } catch (_) { saved = []; }
+    if (!saved || !saved.length) return;
+    Array.prototype.forEach.call(document.querySelectorAll('#tradeGrid input[type="checkbox"]'), function (cb) {
+      if (saved.indexOf(cb.value) !== -1) cb.checked = true;
+    });
   }
 
   function renderTrades() {
@@ -310,7 +441,7 @@
       input.type = 'checkbox';
       input.value = t;
       input.id = 'trade_' + i;
-      input.addEventListener('change', evaluate);
+      input.addEventListener('change', function () { saveTradeSelection(); evaluate(); });
       var span = document.createElement('span');
       span.textContent = t;
       lab.appendChild(input);
@@ -355,10 +486,12 @@
         if (j && j.trades && j.trades.length) data.trades = j.trades;
         if (j && j.companies) data.companies = j.companies;
         renderTrades();
+        restoreTradeSelection();
         evaluate();
       })
       .catch(function () {
         renderTrades();
+        restoreTradeSelection();
         evaluate();
       });
   }
