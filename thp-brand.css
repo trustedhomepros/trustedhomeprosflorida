@@ -182,4 +182,7 @@ body .hamburger-menu>a{text-align:center}
 @media (max-height:500px){nav.sticky{position:static}}
 
 html{scroll-padding-top:var(--thp-anchor-offset,0px)}
+@media (min-width:640px) and (min-height:501px){html{--thp-anchor-offset:168px}}
+@media (min-width:768px) and (min-height:501px){html{--thp-anchor-offset:184px}}
+@media (min-width:1152px) and (min-height:501px){html{--thp-anchor-offset:100px}}
 [id]{scroll-margin-top:0 !important}

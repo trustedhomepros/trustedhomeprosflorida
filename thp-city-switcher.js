@@ -200,21 +200,110 @@
   }
   var interacted = false;
   var alignedY = null;
+  var layoutSettled = false;
+  var memoryDelta = null;
+  var memoryCleared = false;
   function noteInteraction(){ interacted = true; }
   window.addEventListener('wheel', noteInteraction, {passive:true});
   window.addEventListener('touchmove', noteInteraction, {passive:true});
   window.addEventListener('pointerdown', noteInteraction, {passive:true});
   window.addEventListener('keydown', noteInteraction);
 
+  function isHome(){
+    var p = location.pathname || '';
+    return p === '/' || p === '/index.html' || p === '/ocala/' || p === '/ocala/index.html';
+  }
+  function browseHash(){
+    return hashId() === 'findBrowseRow';
+  }
+  function queryHas(name){
+    try { return new URLSearchParams(location.search).has(name); } catch (e) { return false; }
+  }
+  function resultsShowing(){
+    var title = document.getElementById('sectionTitle');
+    var grid = document.getElementById('prosGrid');
+    if (grid && !grid.hidden && title && !title.hidden) return true;
+    var trades = document.getElementById('findTradeLinks');
+    if (trades && trades.hidden) return true;
+    return false;
+  }
+  function browseTargetY(){
+    var el = document.getElementById('findBrowseRow');
+    if (!el) return null;
+    var docTop = el.getBoundingClientRect().top + window.scrollY;
+    return Math.max(0, Math.round(docTop - headerOffset()));
+  }
+  function ownRestoration(){
+    if (!isHome()) return;
+    try {
+      if (browseHash()) history.scrollRestoration = 'manual';
+      else history.scrollRestoration = 'auto';
+    } catch (e) {}
+  }
+  function rememberBrowsePosition(){
+    if (!layoutSettled) return;
+    if (!isHome() || !browseHash()) return;
+    if (resultsShowing()) {
+      memoryDelta = null;
+      memoryCleared = true;
+      return;
+    }
+    var target = browseTargetY();
+    if (target === null) return;
+    memoryDelta = Math.round(window.scrollY - target);
+    memoryCleared = false;
+  }
+  function writeBrowsePosition(){
+    if (!isHome() || !browseHash()) return;
+    rememberBrowsePosition();
+    if (!layoutSettled && !memoryCleared && memoryDelta === null) return;
+    var state = history.state;
+    var next = {};
+    if (state && typeof state === 'object') {
+      Object.keys(state).forEach(function(k){ next[k] = state[k]; });
+    }
+    if (memoryCleared || resultsShowing()) delete next.thpBrowseDelta;
+    else if (typeof memoryDelta === 'number') next.thpBrowseDelta = memoryDelta;
+    else return;
+    try { history.replaceState(next, '', location.href); } catch (e) {}
+  }
+  function savedBrowseDelta(){
+    var state = history.state;
+    if (state && typeof state === 'object' && typeof state.thpBrowseDelta === 'number' && isFinite(state.thpBrowseDelta)) {
+      return state.thpBrowseDelta;
+    }
+    return null;
+  }
+  function restoreBrowsePosition(){
+    if (!isHome() || !browseHash()) return false;
+    if (queryHas('pro') || queryHas('trade')) return false;
+    if (resultsShowing()) return false;
+    if (interacted) return false;
+    var target = browseTargetY();
+    if (target === null) return false;
+    var delta = savedBrowseDelta();
+    var y = delta === null ? target : Math.max(0, target + delta);
+    window.scrollTo(0, y);
+    alignedY = window.scrollY;
+    return true;
+  }
+
+  ownRestoration();
+
   function initialAlign(){
     applyOffset();
     alignHash();
+    ownRestoration();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialAlign);
   else initialAlign();
 
   window.addEventListener('load', function(){
     applyOffset();
+    if (isHome() && browseHash()) {
+      if (layoutSettled) restoreBrowsePosition();
+      return;
+    }
     if (interacted) return;
     if (alignedY !== null && Math.abs(window.scrollY - alignedY) > 2) return;
     alignHash();
@@ -223,9 +312,31 @@
   window.addEventListener('hashchange', function(){
     applyOffset();
     alignHash();
+    ownRestoration();
   });
   var nav = document.querySelector('nav.sticky');
   if (nav && window.ResizeObserver) {
     new ResizeObserver(function(){ applyOffset(); }).observe(nav);
   }
+
+  window.addEventListener('scroll', function(){
+    rememberBrowsePosition();
+  }, {passive:true});
+  window.addEventListener('pagehide', writeBrowsePosition);
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (!href || href.charAt(0) === '#') return;
+    writeBrowsePosition();
+  }, true);
+
+  function onSettled(){
+    layoutSettled = true;
+    applyOffset();
+    restoreBrowsePosition();
+    rememberBrowsePosition();
+  }
+  if (window.__thpHomeLayoutSettled) onSettled();
+  else window.addEventListener('thp-home-layout-settled', onSettled);
 })();

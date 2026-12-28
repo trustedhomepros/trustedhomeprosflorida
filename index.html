@@ -4445,6 +4445,10 @@ const links = siteBtn + linkBtn(rv && rv.url, '⭐ Google Reviews', 'reviews');
         showBrowseHome();
         revealShowcase();
       }
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        window.__thpHomeLayoutSettled = true;
+        window.dispatchEvent(new Event('thp-home-layout-settled'));
+      }));
     });
 
     // ── Analytics (GA4) ─────────────────────────────────────────────
