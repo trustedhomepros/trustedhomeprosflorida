@@ -276,6 +276,19 @@
     }
   }
 
+  function sha256Hex(text) {
+    if (!text || !window.crypto || !window.crypto.subtle || typeof TextEncoder !== 'function') {
+      return Promise.resolve('');
+    }
+    return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+        return ('0' + b.toString(16)).slice(-2);
+      }).join('');
+    }, function () {
+      return '';
+    });
+  }
+
   function ensurePayError() {
     var existing = document.getElementById('paySubmitError');
     if (existing) return existing;
@@ -342,15 +355,16 @@
       return;
     }
     if (paySubmitting) return;
-    var signature = formSignature(form);
+    paySubmitting = true;
+    sha256Hex(formSignature(form)).then(function (signature) {
     if (!payRecordedKey) {
       try { payRecordedKey = sessionStorage.getItem('thp_apply_recorded') || ''; } catch (_) {}
     }
     if (payRecordedKey && signature && payRecordedKey === signature) {
+      paySubmitting = false;
       window.location.href = url;
       return;
     }
-    paySubmitting = true;
     setPayButtonBusy(true);
     clearPayError();
 
@@ -397,7 +411,9 @@
         return;
       }
       payRecordedKey = signature;
-      try { sessionStorage.setItem('thp_apply_recorded', signature); } catch (_) {}
+      if (signature) {
+        try { sessionStorage.setItem('thp_apply_recorded', signature); } catch (_) {}
+      }
       window.location.href = url;
     }, function () {
       clearTimeout(timer);
@@ -407,6 +423,10 @@
       } else {
         showPayError('We could not record your application. Your entries are still here. Please try Continue to payment again.');
       }
+    });
+    }, function () {
+      resetPayButton();
+      showPayError('We could not record your application. Your entries are still here. Please try Continue to payment again.');
     });
   }
 
