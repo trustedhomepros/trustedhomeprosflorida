@@ -178,4 +178,5 @@ body .hamburger-menu>a{text-align:center}
   .thp-product-link{font-size:.875rem;white-space:normal}
 }
 
+@media (max-width:639px){nav.sticky{position:static}}
 @media (max-height:500px){nav.sticky{position:static}}

@@ -149,6 +149,10 @@
       if (!next) return;
       a.setAttribute('href', next + url.search + url.hash);
     });
+    document.querySelectorAll('footer a[href*="new-to-the-villages-home-guide"]').forEach(function (a) {
+      if ((a.textContent || '').replace(/\s+/g, ' ').trim() !== 'New to The Villages Guide') return;
+      a.hidden = city === 'ocala';
+    });
     document.querySelectorAll('[data-thp-back]').forEach(function (a) {
       if (!a.hasAttribute('data-thp-back0')) a.setAttribute('data-thp-back0', a.getAttribute('data-thp-href0') || a.getAttribute('href'));
       a.setAttribute('href', city === 'ocala' ? '/ocala/' : a.getAttribute('data-thp-back0'));
