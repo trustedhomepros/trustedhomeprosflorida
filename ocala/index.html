@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Find vetted local home service pros serving Ocala and surrounding areas in Florida. Multi-step vetting, checked regularly, and zero lead-selling spam.">
-  <title>Trusted Home Pros | Ocala and surrounding areas</title>
+  <title>Vetted local home service pros in Ocala, FL | Trusted Home Pros</title>
   <!-- brand:head -->
   <link rel="preload" as="image" href="/images/ocala/ocala-hero-640.webp" media="(max-width: 640px)" type="image/webp">
   <link rel="preload" as="image" href="/images/ocala/ocala-hero-1280.webp" media="(min-width: 641px)" type="image/webp">
@@ -11232,7 +11232,10 @@
     // instead of every company. The static no-JS list stays in the HTML for crawlers.
     function capitalizeFirstLetter(str) {
       if (!str) return str;
-      return str.replace(/^(\s*)(\S)/, function (_, ws, ch) { return ws + ch.toUpperCase(); });
+      return str
+        .replace(/^(\s*)(\S)/, function (_, ws, ch) { return ws + ch.toUpperCase(); })
+        .replace(/\b(ac|tv|hvac)\b/gi, function (m) { return m.toUpperCase(); })
+        .replace(/(^|\s)a\/c(?=\s|$)/gi, function (_, ws) { return ws + "A/C"; });
     }
     function applyCapitalizeInput(el) {
       if (!el || !el.value) return;
@@ -11459,6 +11462,10 @@
       "running toilet": ["Plumbing"], "leaking faucet": ["Plumbing"], "no hot water": ["Plumbing"], "hot water": ["Plumbing"],
       "garbage disposal": ["Plumbing"], "disposal": ["Plumbing"],
       "golf cart battery": ["Golf Cart Repair & Service"], "golf cart batteries": ["Golf Cart Repair & Service"],
+      "cart battery": ["Golf Cart Repair & Service"], "cart batteries": ["Golf Cart Repair & Service"],
+      "thermostat": ["AC Repair & HVAC"], "thermostats": ["AC Repair & HVAC"],
+      "grass": ["Lawn & Landscaping"], "sod": ["Lawn & Landscaping"], "lawn care": ["Lawn & Landscaping"],
+      "spring cleaning": ["House Cleaning & Maids"], "deep cleaning": ["House Cleaning & Maids"],
       "rat": ["Pest Control"], "rats": ["Pest Control"], "mouse": ["Pest Control"], "mice": ["Pest Control"], "rodent": ["Pest Control"], "rodents": ["Pest Control"],
       "bee": ["Pest Control"], "bees": ["Pest Control"], "wasp": ["Pest Control"], "wasps": ["Pest Control"], "hornet": ["Pest Control"], "hornets": ["Pest Control"], "ant": ["Pest Control"], "ants": ["Pest Control"], "roach": ["Pest Control"], "roaches": ["Pest Control"],
       "refrigerator": ["Appliance Repair"], "fridge": ["Appliance Repair"], "washer": ["Appliance Repair"], "washing machine": ["Appliance Repair"], "dryer": ["Appliance Repair"], "dishwasher": ["Appliance Repair"], "oven": ["Appliance Repair"], "stove": ["Appliance Repair"], "ice maker": ["Appliance Repair"],
@@ -11522,6 +11529,7 @@
       }
       if (!best.length || bestD > maxD) return word;
       if (best.length === 1) return best[0];
+      if (best.length === 2 && (best[0] + "s" === best[1] || best[1] + "s" === best[0])) return best[0].length < best[1].length ? best[0] : best[1];
       // Several equally close words are fine when they all mean the same trade.
       const intents = best.map(function (v) { const it = lookupIntent(v); return it ? it.cats.slice().sort().join("|") : "?"; });
       return intents.every(function (x) { return x === intents[0] && x !== "?"; }) ? best[0] : word;
@@ -11604,6 +11612,7 @@
         const syns = SEARCH_SYNONYMS[word];
         if (syns) syns.forEach(function (s) { variants.push(normalizeQuery(s)); });
         if (word.length > 3 && word.endsWith("s")) variants.push(word.slice(0, -1));
+        if (word.length > 2 && !word.endsWith("s")) variants.push(word + "s");
         const fixed = correctTypo(word);
         if (fixed !== word) variants.push(fixed);
         const hitName = variants.some(function (v) { return v && (v.includes(" ") ? name.includes(v) : wholeWord(name, v)); });

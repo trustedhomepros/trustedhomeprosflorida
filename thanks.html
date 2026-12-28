@@ -135,7 +135,10 @@
     (function () {
       var params = new URLSearchParams(location.search);
       var status = params.get('status');
-      var isOcala = (params.get('market') || '').toLowerCase() === 'ocala';
+      var qMarket = (params.get('market') || '').toLowerCase();
+      var savedMarket = '';
+      try { savedMarket = (localStorage.getItem('thp_last_city') || '').toLowerCase(); } catch (_) {}
+      var isOcala = qMarket ? qMarket === 'ocala' : savedMarket === 'ocala';
       var marketKey = isOcala ? 'ocala' : 'villages';
       if (isOcala) {
         Array.prototype.forEach.call(document.querySelectorAll('[data-back-dir]'), function (a) {

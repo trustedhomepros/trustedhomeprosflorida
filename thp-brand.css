@@ -177,3 +177,5 @@ body .hamburger-menu>a{text-align:center}
   .thp-products-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   .thp-product-link{font-size:.875rem;white-space:normal}
 }
+
+@media (max-height:500px){nav.sticky{position:static}}

@@ -258,6 +258,7 @@
     return { mode: 'pay', company: found, trades: trades, plan: planEl.value };
   }
 
+  var paySubmitting = false;
   function onPay() {
     var form = document.getElementById('applyForm');
     if (!form.checkValidity()) { form.reportValidity(); return; }
@@ -265,7 +266,35 @@
     if (ev.mode !== 'pay') return;
     var url = buildStripeUrl(ev.plan, ev.company, ev.trades);
     if (url) {
-      window.location.href = url;
+      if (paySubmitting) return;
+      paySubmitting = true;
+      var btn = document.getElementById('payContinue');
+      if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
+      var done = false;
+      var go = function () {
+        if (done) return;
+        done = true;
+        window.location.href = url;
+      };
+      var timer = setTimeout(go, 2500);
+      try {
+        var action = form.getAttribute('action') || '';
+        var ajaxUrl = action.indexOf('https://formsubmit.co/') === 0 && action.indexOf('/ajax/') === -1
+          ? action.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/')
+          : action;
+        if (ajaxUrl && typeof fetch === 'function') {
+          var fd = new FormData(form);
+          fetch(ajaxUrl, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: fd,
+            keepalive: true
+          }).then(function () { clearTimeout(timer); go(); }, function () { clearTimeout(timer); go(); });
+          return;
+        }
+      } catch (_) {}
+      clearTimeout(timer);
+      go();
       return;
     }
     // REM-6 placeholder: no Stripe URL yet. Mark payment-ready and submit (no charge).

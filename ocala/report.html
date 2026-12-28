@@ -25,7 +25,18 @@
     @media (max-width:767px){.thp-specials-btn{padding:.48rem .85rem;font-size:.88rem}}
     .hamburger-menu { display: none; position: fixed; inset: 0; background: #0A524A; z-index: 100; padding: 2rem; flex-direction: column; justify-content: center; align-items: center; gap: 1.5rem; overflow-y: auto; }
     .hamburger-menu.open { display: flex; }
-</style>
+
+    .legal p { margin:0 0 1rem; line-height:1.7; }
+    .legal a { color:#0A524A; text-decoration:underline; font-weight:600; }
+    .legal .callout { background:#F8F5EE; border:2px solid #0A524A; border-radius:1rem; padding:1.25rem 1.5rem; margin:1.5rem 0; }
+    .legal .callout h2 { margin-top:0; }
+    .legal .callout p:last-child, .legal .mb-0 { margin-bottom:0; }
+    form input[type=text], form input[type=date], form input[type=email], form input[type=tel], form input[type=url], form input[type=number], form select, form textarea {
+      width:100%; border:1px solid #C9BFA8; border-radius:.75rem; padding:.75rem 1rem; font-size:1rem; background:#fff; color:#333;
+    }
+    form input:focus, form select:focus, form textarea:focus { outline:3px solid #0A524A33; border-color:#0A524A; }
+    label.fl { display:block; font-weight:600; color:#0A524A; margin-bottom:.35rem; }
+  </style>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://trustedhomeprosflorida.com/ocala/report.html#webpage", "url": "https://trustedhomeprosflorida.com/ocala/report.html", "name": "Report a Concern (Ocala)", "description": "Report a concern about a listed home service company in Ocala and surrounding areas. Trusted Home Pros reviews every report privately.", "inLanguage": "en-US", "isPartOf": {"@id": "https://trustedhomeprosflorida.com/#website"}, "publisher": {"@id": "https://trustedhomeprosflorida.com/#org"}}, {"@type": "BreadcrumbList", "@id": "https://trustedhomeprosflorida.com/ocala/report.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://trustedhomeprosflorida.com/"}, {"@type": "ListItem", "position": 2, "name": "Ocala", "item": "https://trustedhomeprosflorida.com/ocala/"}, {"@type": "ListItem", "position": 3, "name": "Report a Concern (Ocala)", "item": "https://trustedhomeprosflorida.com/ocala/report.html"}]}]}
   </script>
@@ -59,19 +70,57 @@
       </div>
     </div>
   </nav>
-  <main id="main-content" class="max-w-2xl mx-auto px-4 py-12">
-    <div class="bg-white border border-[#E4DCC8] rounded-3xl shadow-md p-6 sm:p-8">
-      <p class="text-sm font-semibold text-[#0A524A] mb-2"><a href="/ocala/" class="underline">Ocala Home</a> &rsaquo; Report a concern</p>
-      <h1 class="text-3xl font-extrabold text-[#0A524A]">Report a Concern (Ocala)</h1>
-      <p class="text-[#555555] mt-2">Have a concern about a company listed in our Ocala directory? Let us know privately so we can review the listing against our 6-Point Vetting System.</p>
-      <form action="https://formsubmit.co/info@trustedhomeprosflorida.com" method="POST" class="mt-6 space-y-4">
-        <input type="hidden" name="_subject" value="Ocala Directory Concern Report">
-        <input type="hidden" name="_next" value="https://trustedhomeprosflorida.com/report-thanks.html">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="market" value="Ocala, FL">
+  <section class="thp-banner text-center py-14 sm:py-20"><picture><source type="image/webp" srcset="/images/site/banner-lanai-1280.webp"><img src="/images/site/banner-lanai-1280.jpg" alt="" width="1280" height="720" loading="eager" decoding="async"></picture><div class="thp-banner-veil"></div>
+    <div class="max-w-3xl mx-auto px-4">
+      <h1 class="text-4xl md:text-5xl font-bold mb-3 text-[#0A524A]">Report a Concern</h1>
+      <p class="text-lg text-[#2B2E2A]">A private way to tell us about a problem with a listed company</p>
+    </div>
+  </section>
+
+  <main id="main-content" class="max-w-3xl mx-auto px-4 py-10">
+    <div class="bg-[#F8F5EE] rounded-2xl p-5 mb-8 text-[#2B2E2A]">
+      <p class="mb-2"><strong class="text-[#0A524A]">Your report is private.</strong> Nothing you submit here is posted on our site or shared publicly. We review every report carefully and respond professionally. We may contact the company to understand what happened, but we will not share your contact details with them without your permission.</p>
+      <p class="mb-2">We use reports to help keep the directory trustworthy, in line with our <a href="/our-standards.html" class="text-[#0A524A] underline font-semibold">Listing Standards</a>. We are an independent directory, not a government agency or a court, and we <strong>cannot</strong> resolve disputes, recover money, or force a company to act. For license problems you can also contact the <a href="https://www.myfloridalicense.com" target="_blank" rel="noopener" class="text-[#0A524A] underline font-semibold">Florida DBPR</a>, and for consumer-protection issues the <a href="https://www.fdacs.gov/Consumer-Resources/Consumer-Complaints" target="_blank" rel="noopener" class="text-[#0A524A] underline font-semibold">Florida Department of Agriculture &amp; Consumer Services</a>. In an emergency, call 911.</p>
+      <p class="mb-0 text-sm">Trusted Home Pros is an independent directory and is not affiliated with, endorsed by, or sponsored by The Villages&reg; or the Holding Company of The Villages, Inc.</p>
+    </div>
+
+    <form action="https://formsubmit.co/info@trustedhomeprosflorida.com" method="POST" class="space-y-5" id="reportForm">
+      <!-- FormSubmit configuration -->
+      <input type="hidden" name="_subject" value="Trusted Home Pros (Ocala): private concern report">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://trustedhomeprosflorida.com/report-thanks.html?market=ocala">
+      <input type="hidden" name="market" value="Ocala, FL">
+      <input type="hidden" name="_autoresponse" value="Thank you for contacting Trusted Home Pros. We received your private report and will review it carefully. Nothing you submitted is posted publicly. If we need more information we will email you. - Trusted Home Pros">
+      <input type="hidden" name="terms_version" value="Terms and Privacy effective 2026-12-27">
+      <!-- Honeypot: real visitors never see this; bots fill it and FormSubmit discards the submission -->
+      <input type="text" name="_honeypot" style="display:none" tabindex="-1" autocomplete="off">
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label for="companySelect" class="block font-bold text-[#0A524A] mb-1">Listed Ocala Company</label>
-          <select id="companySelect" name="company" required class="w-full p-3 rounded-xl border border-[#C9BFA8] bg-white text-[#2B2E2A]">
+          <label class="fl" for="name">Your name <span class="text-red-700">*</span></label>
+          <input type="text" id="name" name="name" required placeholder="First and last name" autocomplete="name">
+          
+        </div>
+        <div>
+          <label class="fl" for="email">Your email <span class="text-red-700">*</span></label>
+          <input type="email" id="email" name="email" required placeholder="you@example.com" autocomplete="email">
+          <p class="text-sm text-[#555555] mt-1">So we can follow up with you.</p>
+        </div>
+        <div>
+          <label class="fl" for="phone">Your phone <span class="text-[#555555] font-normal">(optional)</span></label>
+          <input type="tel" id="phone" name="phone" placeholder="(352) 555-0123" autocomplete="tel">
+          
+        </div>
+        <div>
+          <label class="fl" for="date_of_service">Date of service <span class="text-red-700">*</span></label>
+          <input type="date" id="date_of_service" name="date_of_service" required placeholder="" >
+          <p class="text-sm text-[#555555] mt-1">Approximate date is fine.</p>
+        </div>
+      </div>
+
+        <div>
+          <label class="fl" for="company">Company <span class="text-red-700">*</span></label>
+          <select id="company" name="company" required>
             <option value="">Select a company...</option>
             <option value="352 Movers LLC">352 Movers LLC</option>
             <option value="3rd Eye Surveillance">3rd Eye Surveillance</option>
@@ -446,24 +495,41 @@
             <option value="Your Cabinet Source, Inc.">Your Cabinet Source, Inc.</option>
             <option value="Yumad Locksmith Inc.">Yumad Locksmith Inc.</option>
           </select>
+          <p class="text-sm text-[#555555] mt-1">Choose the listed company your concern is about.</p>
         </div>
+
         <div>
-          <label for="reporterName" class="block font-bold text-[#0A524A] mb-1">Your Name</label>
-          <input id="reporterName" name="name" type="text" required class="w-full p-3 rounded-xl border border-[#C9BFA8]">
+          <label class="fl" for="description">What happened? <span class="text-red-700">*</span></label>
+          <textarea id="description" name="description" rows="7" required maxlength="4000" placeholder="Please describe the work, what went wrong, and anything you already tried to resolve it. Facts and dates are most helpful."></textarea>
+          <p class="text-sm text-[#555555] mt-1">Please do not include payment card numbers, passwords, or other sensitive personal information.</p>
         </div>
-        <div>
-          <label for="reporterEmail" class="block font-bold text-[#0A524A] mb-1">Your Email</label>
-          <input id="reporterEmail" name="email" type="email" required class="w-full p-3 rounded-xl border border-[#C9BFA8]">
+
+        <div class="bg-[#F8F5EE] border-2 border-[#0A524A] rounded-2xl p-5">
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" id="consent" name="consent" value="Yes - consented to private review and follow-up" required
+                   style="width:1.5rem;height:1.5rem;min-width:1.5rem;margin-top:.15rem;accent-color:#0A524A">
+            <span class="text-[#2B2E2A]"><strong>I consent</strong> to Trusted Home Pros reviewing this report privately and contacting me about it, and I confirm that what I wrote is true to the best of my knowledge. I understand my report will not be posted publicly and that Trusted Home Pros cannot resolve disputes or guarantee any outcome. See the <a href="/terms.html" target="_blank" class="text-[#0A524A] underline font-semibold">Terms &amp; Conditions</a> and <a href="/privacy.html" target="_blank" class="text-[#0A524A] underline font-semibold">Privacy Policy</a>. <span class="text-red-700">*</span></span>
+          </label>
         </div>
-        <div>
-          <label for="concernDetails" class="block font-bold text-[#0A524A] mb-1">What happened?</label>
-          <textarea id="concernDetails" name="details" rows="5" required class="w-full p-3 rounded-xl border border-[#C9BFA8]"></textarea>
-        </div>
-        <button type="submit" class="w-full bg-[#0A524A] hover:bg-[#063C36] text-white font-bold py-3.5 rounded-2xl text-lg">Submit Private Report</button>
-      </form>
-    </div>
+
+        <button type="submit"
+          style="background-color:#0A524A;color:white;padding:16px 24px;font-size:18px;font-weight:bold;border:none;border-radius:14px;cursor:pointer;width:100%;">
+          Send Private Report
+        </button>
+        <p class="text-sm text-[#555555] text-center">Fields marked <span class="text-red-700">*</span> are required. You can also email <a href="mailto:info@trustedhomeprosflorida.com" class="text-[#0A524A] underline">info@trustedhomeprosflorida.com</a></p>
+    </form>
   </main>
-<footer class="text-center text-white bg-[#0A524A] pt-10 pb-[max(4rem,calc(2.5rem+env(safe-area-inset-bottom)))] text-base px-4">
+  <script>
+    // Preselect the company when arriving from a listing's "Report a concern" link (?company=Name)
+    (function () {
+      var c = new URLSearchParams(location.search).get('company');
+      if (!c) return;
+      var sel = document.getElementById('company');
+      for (var i = 0; i < sel.options.length; i++) if (sel.options[i].text === c) { sel.selectedIndex = i; break; }
+    })();
+  </script>
+
+  <footer class="text-center text-white bg-[#0A524A] pt-10 pb-[max(4rem,calc(2.5rem+env(safe-area-inset-bottom)))] text-base px-4">
     <div class="max-w-5xl mx-auto mb-6">
       <p class="text-white font-bold mb-3">Browse trades in Ocala and surrounding areas</p>
       <div class="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm text-[#F3EEE3]">
