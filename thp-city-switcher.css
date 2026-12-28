@@ -36,3 +36,9 @@
 .thp-loc-pop.thp-loc-align-right:before{left:auto;right:28px}
 
 .thp-loc-pop.thp-loc-placed:before{left:var(--thp-loc-arrow, 28px);right:auto}
+
+/* Phones narrower than 374px: "The Villages" is about 1px too wide to sit beside the logo with the
+   standard 16px gap, so tighten the column gap and keep the same rows as Ocala. */
+@media (max-width:373px){
+  nav > div.max-w-6xl{column-gap:10px}
+}

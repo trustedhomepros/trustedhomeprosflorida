@@ -8,8 +8,8 @@
 .thp-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;z-index:-2}
 @media (max-width:640px){.thp-hero-img{object-position:50% 50%}}
 .thp-hero-veil{position:absolute;inset:0;z-index:-1;
-  background:radial-gradient(ellipse 78% 64% at 50% 47%,rgba(0,0,0,.40) 0%,rgba(0,0,0,.24) 58%,rgba(0,0,0,0) 100%)}
-@media (max-width:640px){.thp-hero-veil{background:linear-gradient(180deg,rgba(0,0,0,.36) 0%,rgba(0,0,0,.30) 62%,rgba(0,0,0,.14) 100%)}}
+  background:radial-gradient(ellipse 84% 72% at 50% 47%,rgba(0,0,0,.56) 0%,rgba(0,0,0,.38) 60%,rgba(0,0,0,.18) 100%)}
+@media (max-width:640px){.thp-hero-veil{background:linear-gradient(180deg,rgba(0,0,0,.50) 0%,rgba(0,0,0,.44) 64%,rgba(0,0,0,.26) 100%)}}
 .thp-hero-inner{width:100%;max-width:56rem;margin:0 auto;padding:3rem 1.25rem 3.25rem}
 .thp-wordmark{margin:0;line-height:1;text-shadow:0 3px 22px rgba(0,0,0,.45)}
 .thp-wordmark .t1{display:block;font-weight:700;font-size:clamp(2.6rem,11vw,5.25rem);letter-spacing:.14em;padding-left:.14em;text-transform:uppercase;color:#F8F5EE}
@@ -64,7 +64,7 @@
 .card :is(a,button,summary){max-width:100%;white-space:normal}
 .featured-card :is(h2,h4){font-size:clamp(1.5rem,7.2vw,1.875rem);line-height:1.15}
 @media (min-width:640px){.featured-card :is(h2,h4){font-size:1.875rem}}
-@media (max-width:420px){.featured-card{padding:1.25rem}.featured-card img.object-contain{width:6.5rem;height:4.5rem}}
+@media (max-width:420px){.featured-card{padding:1.25rem}.featured-card img.object-contain{width:6.5rem;height:4.5rem}.featured-card div.h-24.w-40{width:6.5rem;height:4.5rem}}
 
 /* ---------- Follow us (home hero + mobile menu) ---------- */
 .thp-follow{display:flex;justify-content:center;align-items:center;gap:.6rem;flex-wrap:wrap}
@@ -147,4 +147,33 @@ body .hamburger-menu>a{text-align:center}
   nav > div.max-w-6xl > .thp-specials-btn{order:3;margin-left:auto}
   nav > div.max-w-6xl > div.flex.items-center{order:4}
   nav > div.max-w-6xl > p, nav > div.max-w-6xl > .thp-loc-wrap{order:1}
+}
+
+/* Helpful products for your home (Amazon affiliate sections) */
+.thp-products{scroll-margin-top:140px;margin-top:28px;margin-bottom:32px}
+.thp-products.thp-products-legal{margin-top:28px;margin-bottom:28px}
+@media (max-width:767px){.thp-products{scroll-margin-top:220px}}
+@media (max-width:374px){.thp-products{scroll-margin-top:272px}}
+@media (min-width:768px) and (max-width:1151px){.thp-products{scroll-margin-top:188px}}
+.thp-products-box{background:#F3F7F5;border:1px solid #D8E2DF;border-radius:14px;padding:20px 18px}
+.thp-products-title{font-size:1.35rem;line-height:1.25;font-weight:800;color:#0A524A;margin:0 0 8px}
+.thp-products-intro{font-size:1rem;line-height:1.45;color:#2B2E2A;margin:0 0 14px}
+.thp-products-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.thp-product-item{background:#FFFFFF;border:1px solid #E2EAE7;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.thp-product-name{font-size:1.05rem;line-height:1.3;font-weight:700;color:#1F2421;margin:0;overflow-wrap:break-word}
+.thp-product-desc{font-size:.9375rem;line-height:1.45;color:#465650;margin:0 0 4px;overflow-wrap:break-word}
+.thp-product-link{color:#075DCC;text-decoration:underline;text-underline-offset:2px;font-size:.95rem;font-weight:600;line-height:1.35;margin-top:auto;display:inline-block;padding:6px 0;min-height:36px}
+.thp-product-link:hover,.thp-product-link:focus-visible{color:#05469E}
+.thp-products-disclosure{font-size:.8125rem;line-height:1.4;color:#465650;margin:14px 0 0}
+.thp-products-legal{margin:28px 0}
+.legal .thp-products-box h2.thp-products-title{margin:0 0 8px;font-size:1.35rem;color:#0A524A;border:none;padding:0}
+.legal .thp-products-box h3.thp-product-name{margin:0;font-size:1.05rem;color:#1F2421}
+.legal .thp-products-box p.thp-products-intro{margin:0 0 14px;font-size:1rem;color:#2B2E2A}
+.legal .thp-products-box p.thp-product-desc{margin:0 0 4px;font-size:.9375rem;color:#465650}
+.legal .thp-products-box p.thp-products-disclosure{margin:14px 0 0;font-size:.8125rem;color:#465650}
+.legal .thp-products-box a.thp-product-link{color:#075DCC;text-decoration:underline}
+@media (min-width:768px){
+  .thp-products-box{padding:22px 24px}
+  .thp-products-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .thp-product-link{font-size:.875rem;white-space:normal}
 }

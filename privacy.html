@@ -61,6 +61,7 @@
     }
     form input:focus, form select:focus, form textarea:focus { outline:3px solid #0A524A33; border-color:#0A524A; }
     label.fl { display:block; font-weight:600; color:#0A524A; margin-bottom:.35rem; }
+    .legal a { overflow-wrap:break-word; }
   </style>
 <style id="thp-specials-preview">
 .thp-specials-btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;margin-left:auto;white-space:nowrap;
@@ -86,10 +87,11 @@
   <script src="/thp-city-switcher.js" defer></script>
 </head>
 <body class="bg-white text-[#2B2E2A]">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:bg-white focus:text-[#0A524A] focus:px-4 focus:py-2 focus:rounded-lg focus:font-bold focus:shadow-lg">Skip to main content</a>
 
   <!-- Hamburger Menu Overlay -->
   <div class="hamburger-menu" id="mobileMenu">
-    <button onclick="toggleMenu()" class="absolute top-6 right-6 text-white text-4xl">&times;</button>
+    <button onclick="toggleMenu()" class="absolute top-6 right-6 text-white text-4xl" aria-label="Close menu" aria-expanded="false">&times;</button>
     <a href="index.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🏠 Home</a>
     <a href="get-listed.html" onclick="toggleMenu()" class="text-3xl font-bold text-[#F3EEE3]">📋 Get Listed</a>
     <a href="our-standards.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🛡️ Our Standards</a>
@@ -114,7 +116,7 @@
            class="inline-block bg-[#F8F5EE] hover:bg-[#F3EEE3] text-[#0A524A] font-bold px-6 py-3 rounded-2xl text-lg shadow">
           ← Back to Directory
         </a>
-        <button onclick="toggleMenu()" class="text-white text-3xl ml-2" aria-label="Menu">&#9776;</button>
+        <button onclick="toggleMenu()" class="text-white text-3xl ml-2" aria-label="Menu" aria-expanded="false">&#9776;</button>
       </div>
     </div>
   </nav>
@@ -122,11 +124,11 @@
   <section class="thp-banner text-center py-14 sm:py-20"><picture><source type="image/webp" srcset="images/site/banner-street-1280.webp"><img src="images/site/banner-street-1280.jpg" alt="" width="1280" height="720" loading="eager" decoding="async"></picture><div class="thp-banner-veil"></div>
     <div class="max-w-3xl mx-auto px-4">
       <h1 class="text-4xl md:text-5xl font-bold mb-3 text-[#0A524A]">Privacy Policy</h1>
-      <p class="text-lg text-[#2B2E2A]">Effective December 5, 2026</p>
+      <p class="text-lg text-[#2B2E2A]">Effective December 27, 2026</p>
     </div>
   </section>
 
-  <main class="legal max-w-3xl mx-auto px-4 py-10">
+  <main id="main-content" class="legal max-w-3xl mx-auto px-4 py-10">
     <p>This Privacy Policy explains what information Trusted Home Pros (&ldquo;we,&rdquo; &ldquo;us&rdquo;) collects through trustedhomeprosflorida.com (the &ldquo;Site&rdquo;), how we use it, and the choices you have. By using the Site you agree to this Policy and our <a href="terms.html">Terms &amp; Conditions</a>.</p>
 
     <h2>1. Information we collect</h2>
@@ -134,6 +136,7 @@
     <ul>
       <li><strong>Application form (apply.html).</strong> If you apply to be listed, we collect what you enter: business name, contact name, business email, business phone, trade(s), service area, website, Google Business Profile link, Florida license number, Sunbiz name, years in business, desired plan, and any notes, plus your agreement to the Terms. We use it to evaluate your application against our <a href="our-standards.html">Listing Standards</a>, to contact you, and to create your listing.</li>
       <li><strong>Report a concern form (report.html).</strong> If you report a concern about a listed business, we collect what you enter: your name, email address, optional phone number, the company, the date of service, your description, and your consent. Reports are <strong>private</strong>: nothing you submit is posted on the Site. We use a report to review the listing against our <a href="our-standards.html">Listing Standards</a>, to follow up with you, and, if needed, to contact the listed company about the concern. We will not share your contact details with the company without your permission.</li>
+      <li><strong>Monthly special submission form (submit-special.html).</strong> If a listed business submits a monthly special, we collect what you enter: business name, contact email, trade, special title, details, when the special runs (the full calendar month or custom start and end dates), an optional website or offer link, an optional photo or logo URL, an optional business phone for the Call button, and your confirmation that you are a current Featured Pro and the offer is accurate. We use it to review and publish approved specials on the Site.</li>
       <li><strong>Email.</strong> If you email info@trustedhomeprosflorida.com, we keep the messages and your contact details so we can respond.</li>
     </ul>
     <h3>b. Payment information (Stripe)</h3>
@@ -141,7 +144,7 @@
     <h3>c. Information collected automatically (Google Analytics)</h3>
     <p>We use <strong>Google Analytics 4 (GA4)</strong>, measurement ID G-3J7H8NM7SC, to understand how the Site is used. Google Analytics uses cookies and similar technologies to collect, for example: pages viewed, time on page, approximate location (city or region derived from IP address), device, browser and operating system, referring site, and search terms used on the Site.</p>
     <p><strong>Click tracking.</strong> We also record interactions with listings as GA4 events, such as when a visitor taps a business&rsquo;s phone number to call, taps a business&rsquo;s website link, or selects a category. These events identify <em>which business listing</em> and trade was clicked, along with the general technical data above. We use this to see which listings are getting attention and to show listed businesses the value of their listing. We do not record the content of any call, and we do not know who you are from these events. We also record when a website chat is started or an offline chat message is submitted; these events do not include the content of the chat.</p>
-    <p>Google may use this data under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google&rsquo;s Privacy Policy</a>. You can learn how Google uses data from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com/technologies/partner-sites</a>.</p>
+    <p>Google may use this data under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google&rsquo;s Privacy Policy</a>. You can learn how Google uses data from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com/<wbr>technologies/<wbr>partner-sites</a>.</p>
     <h3>d. Information collected automatically (Meta Pixel)</h3>
     <p>We use the <strong>Meta (Facebook) Pixel</strong> to measure whether our Facebook ads led to a visit or a contact on the Site, and to help show our ads to people in our service area. The Pixel may set cookies or use similar storage. Meta may collect, for example: pages viewed, approximate location derived from IP address, device and browser information, and referring site.</p>
     <p>When a visitor taps a listing&rsquo;s Call, Website, or Facebook button, we send Meta a standard &ldquo;Contact&rdquo; event that includes only the trade (for example, Roofing) and the type of button tapped. When a website chat is started, we send a standard &ldquo;Lead&rdquo; event. We do <strong>not</strong> send your name, email address, phone number, the content of any chat or call, or the destination URL of the link you tapped, and we do not use Meta Advanced Matching.</p>
@@ -166,12 +169,12 @@
     <h2>3. Who we share information with</h2>
     <p><strong>We do not sell your personal information.</strong> We share information only as follows:</p>
     <ul>
-      <li><strong>Service providers:</strong> Stripe (payments), Google (analytics and our business email), Meta (advertising measurement), tawk.to (website chat and AI-assisted answers), FormSubmit.co (delivery of application and concern-report form submissions to our email), and our hosting provider (GitHub Pages), each only as needed to provide their service.</li>
+      <li><strong>Service providers:</strong> Stripe (payments), Google (analytics and our business email), Meta (advertising measurement), tawk.to (website chat and AI-assisted answers), FormSubmit.co (delivery of application, monthly special, and concern-report form submissions to our email), and our hosting provider (GitHub Pages), each only as needed to provide their service.</li>
       <li><strong>Public listing information.</strong> Information about a listed business (name, phone, website, ratings, brief summaries of public Google reviews, description, logo) is shown publicly on the Site. Do not submit information in your application that you do not want used for that purpose.</li>
       <li><strong>Legal and safety:</strong> where required by law or to protect rights, safety, or property, or to respond to lawful requests.</li>
       <li><strong>Business transfers:</strong> if our business is sold or reorganized, information may transfer to the successor.</li>
     </ul>
-    <p><strong>FormSubmit.</strong> Application and concern-report form data is sent through <a href="https://formsubmit.co" target="_blank" rel="noopener">FormSubmit.co</a>, a third-party form-forwarding service, which processes it to deliver it to us by email. Its handling is governed by its own policies.</p>
+    <p><strong>FormSubmit.</strong> Application, monthly special, and concern-report form data is sent through <a href="https://formsubmit.co" target="_blank" rel="noopener">FormSubmit.co</a>, a third-party form-forwarding service, which processes it to deliver it to us by email. Its handling is governed by its own policies.</p>
 
     <h2>4. Cookies and your choices</h2>
     <ul>
@@ -197,6 +200,9 @@
 
     <h2>9. Third-party sites</h2>
     <p>The Site links to third-party websites, including listed businesses. We are not responsible for their privacy practices; please review their policies.</p>
+    <h3>Affiliate links (Amazon Associates)</h3>
+    <p>Trusted Home Pros participates in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. As an Amazon Associate I earn from qualifying purchases.</p>
+    <p>Some trade pages and homeowner guides include product links labeled as paid links. If you click an Amazon link on the Site, Amazon may use cookies or similar technologies to track the referral and attribute qualifying purchases in accordance with the <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ" target="_blank" rel="noopener">Amazon.com Privacy Notice</a>. Product links are separate from our directory listings and do not affect our 6-Point Vetting System or how contractors are listed.</p>
 
     <h2>10. Changes to this Policy</h2>
     <p>We may update this Policy by posting the new version with a new effective date. Continued use of the Site after a change means you accept the updated Policy.</p>
@@ -237,9 +243,7 @@
   </footer>
 
   <script>
-    function toggleMenu() {
-      document.getElementById('mobileMenu').classList.toggle('open');
-    }
+    function toggleMenu() { var m = document.getElementById('mobileMenu'); if (!m) return; var open = m.classList.toggle('open'); document.querySelectorAll('button[onclick="toggleMenu()"]').forEach(function(b){ b.setAttribute('aria-expanded', open ? 'true' : 'false'); }); }
   </script>
 
   <script src="pwa.js" defer></script>

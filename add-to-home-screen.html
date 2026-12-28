@@ -86,10 +86,11 @@
   <script src="/thp-city-switcher.js" defer></script>
 </head>
 <body class="bg-white text-[#2B2E2A]">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:bg-white focus:text-[#0A524A] focus:px-4 focus:py-2 focus:rounded-lg focus:font-bold focus:shadow-lg">Skip to main content</a>
 
   <!-- Hamburger Menu Overlay -->
   <div class="hamburger-menu" id="mobileMenu">
-    <button onclick="toggleMenu()" class="absolute top-6 right-6 text-white text-4xl">&times;</button>
+    <button onclick="toggleMenu()" class="absolute top-6 right-6 text-white text-4xl" aria-label="Close menu" aria-expanded="false">&times;</button>
     <a href="index.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🏠 Home</a>
     <a href="get-listed.html" onclick="toggleMenu()" class="text-3xl font-bold text-[#F3EEE3]">📋 Get Listed</a>
     <a href="our-standards.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🛡️ Our Standards</a>
@@ -114,7 +115,7 @@
            class="inline-block bg-[#F8F5EE] hover:bg-[#F3EEE3] text-[#0A524A] font-bold px-6 py-3 rounded-2xl text-lg shadow">
           ← Back to Directory
         </a>
-        <button onclick="toggleMenu()" class="text-white text-3xl ml-2" aria-label="Menu">&#9776;</button>
+        <button onclick="toggleMenu()" class="text-white text-3xl ml-2" aria-label="Menu" aria-expanded="false">&#9776;</button>
       </div>
     </div>
   </nav>
@@ -130,7 +131,7 @@
     .a2hs-steps .n { flex:none; width:2.8rem; height:2.8rem; border-radius:999px; background:#0A524A; color:#fff; font-weight:800; font-size:1.4rem; display:flex; align-items:center; justify-content:center; }
     .a2hs .bigbtn { display:block; width:100%; background:#0A524A; color:#fff; font-weight:800; font-size:1.5rem; padding:1.1rem; border-radius:1.25rem; text-align:center; }
   </style>
-  <main class="a2hs max-w-3xl mx-auto px-4 py-10">
+  <main id="main-content" class="a2hs max-w-3xl mx-auto px-4 py-10">
     <h1>📱 Add Trusted Home Pros to your home screen</h1>
     <p>Get one-tap access to vetted local pros, just like an app. It is free, takes less than a minute, and you can remove it any time.</p>
 
@@ -196,9 +197,7 @@
   </footer>
 
   <script>
-    function toggleMenu() {
-      document.getElementById('mobileMenu').classList.toggle('open');
-    }
+    function toggleMenu() { var m = document.getElementById('mobileMenu'); if (!m) return; var open = m.classList.toggle('open'); document.querySelectorAll('button[onclick="toggleMenu()"]').forEach(function(b){ b.setAttribute('aria-expanded', open ? 'true' : 'false'); }); }
   </script>
 
   <script src="pwa.js" defer></script>

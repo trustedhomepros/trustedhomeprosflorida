@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://trustedhomeprosflorida.com/og-image.png">
   <!-- /brand:head -->
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="thp-brand.css?v=20261226ipad">
+  <link rel="stylesheet" href="thp-brand.css?v=20261227amz">
   <link rel="stylesheet" href="thp-tw.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
@@ -50,7 +50,7 @@
     .legal ul { list-style:disc; padding-left:1.5rem; margin:0 0 1rem; }
     .legal ol { list-style:decimal; padding-left:1.5rem; margin:0 0 1rem; }
     .legal li { margin-bottom:.5rem; line-height:1.65; }
-    .legal a { color:#0A524A; text-decoration:underline; font-weight:600; }
+    .legal a { color:#0B57D0; text-decoration:underline; text-underline-offset:2px; font-weight:600; }
     .legal .callout { background:#F8F5EE; border:2px solid #0A524A; border-radius:1rem; padding:1.25rem 1.5rem; margin:1.5rem 0; }
     .legal .callout h2 { margin-top:0; }
     .legal .callout p:last-child, .legal .mb-0 { margin-bottom:0; }
@@ -84,10 +84,11 @@
   <script src="/thp-city-switcher.js" defer></script>
 </head>
 <body class="bg-white text-[#2B2E2A]">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:bg-white focus:text-[#0A524A] focus:px-4 focus:py-2 focus:rounded-lg focus:font-bold focus:shadow-lg">Skip to main content</a>
 
   <!-- Hamburger Menu Overlay -->
   <div class="hamburger-menu" id="mobileMenu">
-    <button onclick="toggleMenu()" class="absolute top-6 right-6 text-white text-4xl">&times;</button>
+    <button onclick="toggleMenu()" class="absolute top-6 right-6 text-white text-4xl" aria-label="Close menu" aria-expanded="false">&times;</button>
     <a href="index.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🏠 Home</a>
     <a href="get-listed.html" onclick="toggleMenu()" class="text-3xl font-bold text-[#F3EEE3]">📋 Get Listed</a>
     <a href="our-standards.html" onclick="toggleMenu()" class="text-3xl font-bold text-white">🛡️ Our Standards</a>
@@ -112,7 +113,7 @@
            class="inline-block bg-[#F8F5EE] hover:bg-[#F3EEE3] text-[#0A524A] font-bold px-6 py-3 rounded-2xl text-lg shadow">
           ← Back to Directory
         </a>
-        <button onclick="toggleMenu()" class="text-white text-3xl ml-2" aria-label="Menu">&#9776;</button>
+        <button onclick="toggleMenu()" class="text-white text-3xl ml-2" aria-label="Menu" aria-expanded="false">&#9776;</button>
       </div>
     </div>
   </nav>
@@ -125,7 +126,7 @@
   </section>
 
 
-  <main class="legal max-w-3xl mx-auto px-4 py-10">
+  <main id="main-content" class="legal max-w-3xl mx-auto px-4 py-10">
     <p>Hurricane season in Florida runs from June 1 through November 30. A little prep ahead of time makes storm week a lot less stressful. Here is a simple checklist for homeowners in The Villages, Ocala, and surrounding areas, split into three parts: before the season, when a storm is coming, and after the storm.</p>
 
     <nav class="toc callout" aria-label="On this page">
@@ -136,6 +137,7 @@
         <li><a href="#sandbags">Free sandbags and storm alerts</a></li>
         <li><a href="#after">After the storm</a></li>
         <li><a href="#official">Official county and state resources</a></li>
+        <li><a href="#helpful-products">Helpful products for your home</a></li>
         <li><a href="#faq">Common questions</a></li>
       </ul>
     </nav>
@@ -263,6 +265,31 @@
       <li><a href="https://www.ready.gov/hurricanes" target="_blank" rel="noopener">Ready.gov hurricane preparedness</a></li>
     </ul>
 
+  <section id="helpful-products" class="thp-products thp-products-legal" aria-labelledby="thpProductsTitle">
+    <div class="thp-products-box">
+      <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+      <p class="thp-products-intro">A few simple storm prep items to keep ready before hurricane season.</p>
+      <div class="thp-products-grid">
+        <article class="thp-product-item">
+          <h3 class="thp-product-name">Rechargeable LED lantern for outages</h3>
+          <p class="thp-product-desc">Bright rechargeable lighting to keep ready for storm power outages.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0FL22QSGP?tag=trustedhomepr-20" data-amazon-asin="B0FL22QSGP" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item">
+          <h3 class="thp-product-name">Battery carbon monoxide alarm</h3>
+          <p class="thp-product-desc">Essential indoor safety backup whenever a portable generator runs outside.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B000N8OYXI?tag=trustedhomepr-20" data-amazon-asin="B000N8OYXI" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item">
+          <h3 class="thp-product-name">Collapsible emergency water containers, 4 pack (2 gallon each)</h3>
+          <p class="thp-product-desc">Stores extra drinking water for storm prep and power outages.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0GWYZ29ZM?tag=trustedhomepr-20" data-amazon-asin="B0GWYZ29ZM" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+      </div>
+      <p class="thp-products-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+    </div>
+  </section>
+
     <h2 id="faq">Common questions</h2>
     <h3>When is hurricane season in Florida?</h3>
     <p>The Atlantic hurricane season runs from June 1 through November 30.</p>
@@ -312,12 +339,11 @@
   </footer>
 
   <script>
-    function toggleMenu() {
-      document.getElementById('mobileMenu').classList.toggle('open');
-    }
+    function toggleMenu() { var m = document.getElementById('mobileMenu'); if (!m) return; var open = m.classList.toggle('open'); document.querySelectorAll('button[onclick="toggleMenu()"]').forEach(function(b){ b.setAttribute('aria-expanded', open ? 'true' : 'false'); }); }
   </script>
 
   <script src="pwa.js" defer></script>
 
+  <script src="/thp-amazon-config.js" defer></script>
 </body>
 </html>
