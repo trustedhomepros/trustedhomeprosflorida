@@ -239,6 +239,36 @@
         shown.forEach(function (s) { grid.appendChild(card(s)); });
         filterEmpty.classList.toggle('hidden', !(all.length && !shown.length));
         Array.prototype.forEach.call(chipBar.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.trade === active)); });
+        updateSpecialsProducts();
+      }
+
+      var specialsRevision = 0;
+      function updateSpecialsProducts() {
+        var mine = ++specialsRevision;
+        var trade = active;
+        function clear() {
+          if (window.THPShowProducts) window.THPShowProducts(null);
+        }
+        if (trade === 'All trades') { clear(); return; }
+        var wrap = document.querySelector('.thp-loc-wrap');
+        var city = wrap && wrap.getAttribute('data-current-city') === 'ocala' ? 'ocala' : 'villages';
+        if (!window.THPLoadTradePages) return;
+        window.THPLoadTradePages(city).then(function (pages) {
+          if (mine !== specialsRevision) return;
+          var slug = Object.prototype.hasOwnProperty.call(pages, trade) ? pages[trade] : '';
+          // A trade offered only in the other city still has the same product picks.
+          var fallback = slug ? Promise.resolve(slug) : window.THPLoadTradePages(city === 'ocala' ? 'villages' : 'ocala').then(function (other) {
+            return Object.prototype.hasOwnProperty.call(other, trade) ? other[trade] : '';
+          });
+          return fallback.then(function (found) {
+            if (mine !== specialsRevision) return;
+            window.THPShowProducts({
+              trade: found ? trade : '',
+              url: found ? '/' + found + '/' : '',
+              after: filterEmpty
+            });
+          });
+        });
       }
 
       function buildChips() {
@@ -301,6 +331,7 @@
     function toggleMenu() { var m = document.getElementById('mobileMenu'); if (!m) return; var open = m.classList.toggle('open'); document.querySelectorAll('button[onclick="toggleMenu()"]').forEach(function(b){ b.setAttribute('aria-expanded', open ? 'true' : 'false'); }); }
   </script>
 
+  <script src="/thp-amazon-config.js?v=20261228srch" defer></script>
   <script src="pwa.js" defer></script>
 
 </body>

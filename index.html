@@ -3741,7 +3741,7 @@
     function allDirectoryListings(now) {
       return window.THPRotate ? THPRotate.rotateList(uniqueListings, now) : uniqueListings.slice();
     }
-    window.renderAllDirectory = function (now) { setBrowseMode(false); renderListings(allDirectoryListings(now)); };
+    window.renderAllDirectory = function (now) { setBrowseMode(false); renderListings(allDirectoryListings(now)); updateTradeProducts(""); };
 
     // Homepage trim: default load shows Featured Pros + "Find Your Pro by Trade"
     // instead of every company. The static no-JS list stays in the HTML for crawlers.
@@ -3793,6 +3793,7 @@
       if (title) title.hidden = !!on;
       if (on && count) count.textContent = "";
       if (grid && !on) grid.style.visibility = "visible";
+      if (on) updateTradeProducts("");
       const hideTrades = (!on && !!isSearching);
       if (trades) trades.hidden = hideTrades;
       if (browseRow) browseRow.hidden = hideTrades;
@@ -4204,6 +4205,55 @@
       });
     }
 
+    function updateTradeProducts(trade, delay) {
+      var grid = document.getElementById('prosGrid');
+      var slug = trade && Object.prototype.hasOwnProperty.call(TRADE_PAGES, trade) ? TRADE_PAGES[trade] : '';
+      var state = {
+        trade: slug ? trade : '',
+        url: slug ? '/' + slug + '/' : '',
+        after: grid ? grid.closest('section') : null,
+        delay: delay || 0
+      };
+      window.THPPendingProducts = state;
+      if (window.THPShowProducts) window.THPShowProducts(state);
+    }
+
+    function primaryListingTrade(items) {
+      if (!items || !items.length) return '';
+      var first = listingCategories(items[0]);
+      for (var i = 0; i < first.length; i++) {
+        var cat = first[i];
+        if (Object.prototype.hasOwnProperty.call(TRADE_PAGES, cat) &&
+            items.every(function (l) { return listingCategories(l).indexOf(cat) !== -1; })) return cat;
+      }
+      return '';
+    }
+
+    function searchProductTrade(term, filtered) {
+      var q = normalizeQuery(term);
+      if (!q) return '';
+      var known = Object.keys(TRADE_PAGES);
+      var exact = known.filter(function (c) { return normalizeQuery(c) === q; });
+      if (exact.length === 1) return exact[0];
+      var intent = resolveIntent(term);
+      if (intent && intent.cats.length) {
+        // Broad searches use the first trade in the existing search priority.
+        for (var i = 0; i < intent.cats.length; i++) {
+          if (Object.prototype.hasOwnProperty.call(TRADE_PAGES, intent.cats[i])) return intent.cats[i];
+        }
+        return '';
+      }
+      if (!filtered || !filtered.length) return '';
+      var parts = q.replace(/-/g, ' ').split(' ').filter(Boolean);
+      var categoryMatches = known.filter(function (c) {
+        var words = normalizeQuery(c).replace(/-/g, ' ').split(' ');
+        return parts.every(function (w) { return w.length >= 3 && words.indexOf(w) !== -1; });
+      });
+      if (categoryMatches.length === 1) return categoryMatches[0];
+      var named = filtered.filter(function (l) { return fallbackScore(l, term) >= 3; });
+      return primaryListingTrade(named.length ? named : filtered);
+    }
+
     function performSearch(term, opts) {
       const userSearch = (term === undefined);   // true for Search button / Enter, false for chips and "Show All"
       if (userSearch) term = document.getElementById("searchInput").value;
@@ -4224,6 +4274,7 @@
       updateSectionTitle(filtered.length > 0 ? ("Results for \"" + displayTerm + "\"") : ("No results for \"" + displayTerm + "\""));
       setBrowseMode(false, true);
       renderListings(filtered);
+      updateTradeProducts(searchProductTrade(normTerm, filtered));
       setShowcaseVisible(false);
       if (userSearch && !(opts && opts.noScroll)) {
         if (document.activeElement && typeof document.activeElement.blur === "function") document.activeElement.blur();
@@ -4418,6 +4469,7 @@ const links = siteBtn + linkBtn(rv && rv.url, '⭐ Google Reviews', 'reviews');
       const filtered = uniqueListings.filter(l => (l.categories || [l.category]).includes(cat));
       setBrowseMode(false);
       renderListings(window.THPRotate ? THPRotate.rotateList(filtered) : filtered, cat);
+      updateTradeProducts(cat);
       setShowcaseVisible(false);
     }
 
@@ -4456,6 +4508,7 @@ const links = siteBtn + linkBtn(rv && rv.url, '⭐ Google Reviews', 'reviews');
           updateSectionTitle(hit[0].name);
           setBrowseMode(false, true);
           renderListings(hit);
+          updateTradeProducts(primaryListingTrade(hit));
           setShowcaseVisible(false);
           proDeepLinkShown = true;
           return true;
@@ -4535,6 +4588,7 @@ const links = siteBtn + linkBtn(rv && rv.url, '⭐ Google Reviews', 'reviews');
         updateSectionTitle(filtered.length > 0 ? ("Results for \"" + displayTerm + "\"") : ("No results for \"" + displayTerm + "\""));
         setBrowseMode(false, true);
         renderListings(filtered);
+        updateTradeProducts(searchProductTrade(t, filtered), shouldScroll ? 0 : 100);
         setShowcaseVisible(false);
         if (shouldScroll) {
           if (document.activeElement && typeof document.activeElement.blur === "function") document.activeElement.blur();
@@ -4562,6 +4616,7 @@ const links = siteBtn + linkBtn(rv && rv.url, '⭐ Google Reviews', 'reviews');
         setBrowseMode(false, false);
         updateSectionTitle("All Home Service Pros");
         renderListings(allDirectoryListings());
+        updateTradeProducts("");
         setShowcaseVisible(true);
         requestAnimationFrame(scrollToResults);
       });
@@ -4571,6 +4626,7 @@ const links = siteBtn + linkBtn(rv && rv.url, '⭐ Google Reviews', 'reviews');
       if (e.key === 'Enter') performSearch();
     });
   </script>
+  <script src="/thp-amazon-config.js?v=20261228srch" defer></script>
   <script src="pwa.js" defer></script>
 
 <script>

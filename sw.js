@@ -1,5 +1,5 @@
 // Trusted Home Pros – minimal service worker (installable app + offline fallback)
-const CACHE = 'thp-v40';
+const CACHE = 'thp-v41';
 const CORE = ['index.html', 'add-to-home-screen.html', 'pwa.js', 'manifest.json', 'reviews.json',
   'icon-192.png', 'logo.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon.svg', 'thp-brand.css?v=20261228css', 'thp-meta.js'];
 
