@@ -61,7 +61,15 @@
     } catch (e) { return ''; }
   }
 
+  // The branded 404 page is served at the missing address itself, so a missing /ocala/ address is an Ocala visit.
+  function missingOcalaPath() {
+    var p = location.pathname || '';
+    if (!(p === '/ocala' || p.indexOf('/ocala/') === 0)) return false;
+    return !!document.querySelector('link[rel="canonical"][href$="/404.html"], meta[name="robots"][content="noindex, follow"]') && /Page Not Found/.test(document.title);
+  }
+
   function detectCity(fresh) {
+    if (missingOcalaPath()) return 'ocala';
     var q = queryCity();
     var ref = referrerCity();
     if (fresh) {
@@ -123,7 +131,10 @@
       if (!orig || orig.charAt(0) === '#' || orig.indexOf('mailto:') === 0 || orig.indexOf('tel:') === 0) return;
       var url;
       try { url = new URL(orig, location.href); } catch (e) { return; }
-      if (url.origin !== location.origin) return;
+      // Guide pages use absolute https://trustedhomeprosflorida.com links; treat those as internal too.
+      if (url.origin !== location.origin && !/^(www\.)?trustedhomeprosflorida\.com$/.test(url.hostname)) return;
+      // Badge links point at a specific listing (?pro=...) and must keep their own destination.
+      if (url.searchParams.has('pro')) return;
       if (a.closest('.thp-loc-pop')) return;
       if (namesCity(a)) return;
       var next = ocalaPath(url.pathname);
