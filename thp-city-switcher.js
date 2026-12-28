@@ -170,3 +170,34 @@
     });
   })();
 })();
+
+/* Keep in-page anchors just below the sticky header, and at the top when the header scrolls away. */
+(function(){
+  function headerOffset(){
+    var nav = document.querySelector('nav.sticky');
+    if (!nav) return 0;
+    if (getComputedStyle(nav).position !== 'sticky') return 0;
+    return Math.ceil(nav.getBoundingClientRect().height) + 12;
+  }
+  function applyOffset(){
+    document.documentElement.style.setProperty('--thp-anchor-offset', headerOffset() + 'px');
+  }
+  function alignHash(){
+    if (!location.hash || location.hash.length < 2) return;
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = document.getElementById(id);
+    if (!el) {
+      try { el = document.querySelector(location.hash); } catch (e) { el = null; }
+    }
+    if (el) el.scrollIntoView();
+  }
+  function refresh(realign){
+    applyOffset();
+    if (realign) alignHash();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ refresh(true); });
+  else refresh(true);
+  window.addEventListener('load', function(){ refresh(true); });
+  window.addEventListener('resize', function(){ refresh(!!location.hash); });
+  window.addEventListener('hashchange', function(){ refresh(true); });
+})();

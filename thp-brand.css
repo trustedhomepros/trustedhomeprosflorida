@@ -180,3 +180,6 @@ body .hamburger-menu>a{text-align:center}
 
 @media (max-width:639px){nav.sticky{position:static}}
 @media (max-height:500px){nav.sticky{position:static}}
+
+html{scroll-padding-top:var(--thp-anchor-offset,0px)}
+[id]{scroll-margin-top:0 !important}

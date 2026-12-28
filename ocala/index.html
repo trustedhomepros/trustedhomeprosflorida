@@ -11259,8 +11259,10 @@
       const target = document.getElementById("sectionTitle") || document.getElementById("prosGrid");
       if (!target || target.hidden) return;
       const nav = document.querySelector("nav");
-      const navH = nav ? nav.getBoundingClientRect().height : 0;
-      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - navH - 16);
+      const sticky = nav && getComputedStyle(nav).position === "sticky";
+      const navH = sticky ? nav.getBoundingClientRect().height : 0;
+      const gap = sticky ? 12 : 8;
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - navH - gap);
       window.scrollTo({ top: top, behavior: "smooth" });
     }
     function setBrowseMode(on, isSearching) {
