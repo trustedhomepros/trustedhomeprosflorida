@@ -376,6 +376,38 @@
     &copy; 2026 Trusted Home Pros &bull; Florida<br>
     <span class="block max-w-3xl mx-auto mt-2 text-sm leading-relaxed text-[#F3EEE3]">Trusted Home Pros is an independent directory serving Ocala, The Villages, and surrounding Florida communities. Listing a business does not constitute an endorsement.</span>
   </footer>
+  <script>
+    function trackEvent(name, params) {
+      try {
+        if (typeof gtag === 'function') {
+          gtag('event', name, Object.assign({}, params, { transport_type: 'beacon' }));
+        }
+      } catch (e) {}
+    }
+    function classifyLink(el) {
+      const declared = el.getAttribute('data-click-type');
+      if (declared) return declared;
+      const href = (el.getAttribute('href') || '').toLowerCase();
+      if (href.startsWith('tel:')) return 'call';
+      if (href.startsWith('mailto:')) return 'email';
+      if (href.startsWith('http')) return 'website';
+      return 'other';
+    }
+    document.addEventListener('click', function(e) {
+      const target = e.target.closest ? e.target.closest('a, button') : null;
+      if (!target) return;
+      const card = target.closest('[data-contractor-name]');
+      if (!card) return;
+      trackEvent('contractor_click', {
+        contractor_name: card.dataset.contractorName,
+        contractor_category: card.dataset.contractorCategory,
+        click_type: classifyLink(target),
+        featured: card.dataset.featured === 'true',
+        link_url: target.getAttribute('data-link-url') || target.getAttribute('href') || ''
+      });
+    }, true);
+  </script>
+
   <script src="/thp-city-switcher.js?v=20261228css" defer></script>
   <script src="/pwa.js" defer></script>
   <script src="/thp-meta.js" defer></script>
