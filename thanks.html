@@ -163,12 +163,32 @@
           '1trade': ['https://buy.stripe.com/00w9ALgSY7wh43028Dawo09', 'Featured, 1 Trade: $129/mo'],
           '2trades': ['https://buy.stripe.com/bJe00b46c7whczw14zawo0a', 'Featured, 2 Trades: $179/mo']
         };
+        var yearlyLinks = { '1trade': 'https://buy.stripe.com/eVqaEP5ag3g17fc6oTawo0d', '2trades': 'https://buy.stripe.com/cNi14f5ag8AlbvsbJdawo0e' };
+        var yearlyAmounts = { '1trade': '$1,290', '2trades': '$1,790' };
+        var yearly = params.get('billing') === 'yearly';
         var plan = params.get('plan');
-        var keys = payLinks[plan] ? [plan] : ['1trade', '2trades'];
+        var keys = Object.prototype.hasOwnProperty.call(payLinks, plan) ? [plan] : ['1trade', '2trades'];
+        var primaryClass = 'block w-full text-center bg-[#0A524A] hover:bg-[#063C36] text-white font-bold py-4 rounded-2xl text-lg';
+        var secondaryStyle = 'color:#0A524A;text-decoration:underline;font-weight:600';
+        var unavailable = yearly && keys.some(function (k) { return !yearlyLinks[k]; });
         var btns = keys.map(function (k) {
-          return '<a href="' + payLinks[k][0] + '?client_reference_id=' + encodeURIComponent(marketKey + '_' + k) + '" class="block w-full text-center bg-[#0A524A] hover:bg-[#063C36] text-white font-bold py-4 rounded-2xl text-lg">' + payLinks[k][1] + '</a>';
+          var monthlyUrl = payLinks[k][0] + '?client_reference_id=' + encodeURIComponent(marketKey + '_' + k);
+          var yearlyUrl = yearlyLinks[k] + '?client_reference_id=' + encodeURIComponent(marketKey + '_' + k + '_yearly');
+          var planName = k === '1trade' ? '1 Trade' : '2 Trades';
+          if (yearly) {
+            return '<a href="' + yearlyUrl + '" class="' + primaryClass + '">Featured, ' + planName + ': ' + yearlyAmounts[k] + '/year</a>' +
+              '<p class="text-sm text-[#555555] text-center">12 months for the price of 10. <a href="' + monthlyUrl + '" style="' + secondaryStyle + ';white-space:nowrap">Pay monthly instead: ' + (k === '1trade' ? '$129' : '$179') + '</a></p>';
+          }
+          var yearlyText = yearlyLinks[k]
+            ? '<a href="' + yearlyUrl + '" style="' + secondaryStyle + '">Or pay yearly: ' + yearlyAmounts[k] + '</a>'
+            : 'Or pay yearly: ' + yearlyAmounts[k];
+          return '<a href="' + monthlyUrl + '" class="' + primaryClass + '">' + payLinks[k][1] + '</a>' +
+            '<p class="text-sm text-[#555555] text-center">' + yearlyText + ' (2 months free)</p>';
         }).join('');
-        body.innerHTML = '<p class="text-xl mb-4">These trades match your current listing, so you can pay for this plan right away.</p><p class="text-lg text-[#2B2E2A] mb-6">Payment is processed securely by Stripe. If you were not taken to checkout, use the payment link for your plan below. No charge is taken until you complete checkout.</p><div class="flex flex-col gap-3 mb-2">' + btns + '</div><p class="text-sm text-[#555555] text-center mb-8">Paid plans are billed monthly and renew automatically until you cancel.</p>';
+        body.innerHTML = '<p class="text-xl mb-4">These trades match your current listing, so you can pay for this plan right away.</p><p class="text-lg text-[#2B2E2A] mb-6">Payment is processed securely by Stripe. If you were not taken to checkout, use the payment link for your plan below. No charge is taken until you complete checkout.</p><div class="flex flex-col gap-3 mb-2">' + btns + '</div><p class="text-sm text-[#555555] text-center mb-8">Paid plans renew automatically each month or each year, depending on the billing period you choose, until you cancel.</p>';
+        if (unavailable) {
+          body.innerHTML = '<p class="text-xl mb-4">Yearly checkout is not available right now. No charge was made.</p>';
+        }
       }
     })();
   </script>

@@ -64,7 +64,7 @@
         copy.setAttribute('data-thp-dynamic-products', state.trade);
         Array.prototype.forEach.call(copy.querySelectorAll('.thp-product-link'), function (a) {
           a.setAttribute('target', '_blank');
-          a.setAttribute('rel', 'sponsored nofollow noopener');
+          a.setAttribute('rel', 'sponsored noopener noreferrer');
         });
         state.after.insertAdjacentElement('afterend', copy);
         applyAmazonTag();

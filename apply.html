@@ -214,7 +214,16 @@
             <option value="2trades">Featured: 2 Trades ($179/month)</option>
             <option value="3plus">Featured: 3+ Trades ($199/month)</option>
           </select>
-          <p class="text-sm text-[#555555] mt-1" id="planHint">Paid plans are monthly subscriptions, cancel anytime. You&rsquo;ll choose your trades below. See <a href="get-listed.html" class="text-[#0A524A] underline">plan details</a>.</p>
+          <p class="text-sm text-[#555555] mt-1" id="planHint">Paid plans are monthly or yearly subscriptions, cancel anytime. You&rsquo;ll choose your trades below. See <a href="get-listed.html" class="text-[#0A524A] underline">plan details</a>.</p>
+        </div>
+
+        <div id="billingChoice">
+          <label class="fl" for="billing_period">Billing period</label>
+          <select id="billing_period" name="billing_period">
+            <option value="monthly">Monthly</option>
+            <option value="yearly">Yearly (2 months free)</option>
+          </select>
+          <p class="text-sm text-[#555555] mt-1" id="billingDetails">Or pay yearly: $1,290 for 1 Trade, $1,790 for 2 Trades, or $1,990 for 3+ Trades (2 months free).</p>
         </div>
 
         <div>
@@ -240,7 +249,7 @@
         <button type="button" id="payContinue" hidden>
           Continue to payment
         </button>
-        <p class="text-sm text-[#555555] text-center mt-2" id="checkoutNote" hidden>Paid plans are billed monthly and renew automatically until you cancel.</p>
+        <p class="text-sm text-[#555555] text-center mt-2" id="checkoutNote" hidden>Paid plans renew automatically each month or each year, depending on your choice, until you cancel.</p>
         <p class="text-sm text-[#555555] text-center">Fields marked <span class="text-red-700">*</span> are required. Questions? <a href="mailto:info@trustedhomeprosflorida.com" class="text-[#0A524A] underline">info@trustedhomeprosflorida.com</a></p>
     </form>
   </main>
@@ -275,7 +284,7 @@
   <script>
     function toggleMenu() { var m = document.getElementById('mobileMenu'); if (!m) return; var open = m.classList.toggle('open'); document.querySelectorAll('button[onclick="toggleMenu()"]').forEach(function(b){ b.setAttribute('aria-expanded', open ? 'true' : 'false'); }); }
   </script>
-  <script src="apply-upgrade.js?v=20261228css"></script>
+  <script src="apply-upgrade.js?v=20261228annualfix1"></script>
 
   <script src="pwa.js" defer></script>
 

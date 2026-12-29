@@ -12,6 +12,51 @@
     '2trades': 'https://buy.stripe.com/bJe00b46c7whczw14zawo0a',
     '3plus': 'https://buy.stripe.com/5kQ8wH6ekbMxczwaF9awo0b'
   };
+  var THP_STRIPE_YEARLY_LINKS = {
+    '1trade': 'https://buy.stripe.com/eVqaEP5ag3g17fc6oTawo0d',
+    '2trades': 'https://buy.stripe.com/cNi14f5ag8AlbvsbJdawo0e',
+    '3plus': 'https://buy.stripe.com/28EdR1cCIbMxeHEdRlawo0c'
+  };
+  var YEARLY_AMOUNTS = { '1trade': '$1,290', '2trades': '$1,790', '3plus': '$1,990' };
+  var MONTHLY_AMOUNTS = { '1trade': '$129', '2trades': '$179', '3plus': '$199' };
+  var PLAN_NAMES = { '1trade': '1 Trade', '2trades': '2 Trades', '3plus': '3+ Trades' };
+  function has(obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); }
+  function isYearly() {
+    var billing = document.getElementById('billing_period');
+    var plan = document.getElementById('desired_plan');
+    return !!billing && billing.value === 'yearly' && !!plan && plan.value !== 'free';
+  }
+  function updateBilling() {
+    var billing = document.getElementById('billing_period');
+    var choice = document.getElementById('billingChoice');
+    var plan = document.getElementById('desired_plan');
+    if (!billing || !choice || !plan) return;
+    var free = plan.value === 'free';
+    choice.style.display = free ? 'none' : '';
+    billing.disabled = free;
+    var yearly = isYearly();
+    Array.prototype.forEach.call(plan.options, function (o) {
+      var k = o.value;
+      if (has(PLAN_NAMES, k)) {
+        o.textContent = 'Featured: ' + PLAN_NAMES[k] + ' (' + (yearly ? YEARLY_AMOUNTS[k] + '/year' : MONTHLY_AMOUNTS[k] + '/month') + ')';
+      }
+    });
+    var details = document.getElementById('billingDetails');
+    var k = plan.value;
+    if (details) {
+      if (has(PLAN_NAMES, k)) {
+        details.textContent = yearly
+          ? 'Pay yearly: ' + YEARLY_AMOUNTS[k] + ' (2 months free). Renews automatically each year until you cancel.'
+          : 'Or pay yearly: ' + YEARLY_AMOUNTS[k] + ' (2 months free).';
+      } else {
+        details.textContent = 'Or pay yearly: $1,290 for 1 Trade, $1,790 for 2 Trades, or $1,990 for 3+ Trades (2 months free).';
+      }
+    }
+    var note = document.getElementById('checkoutNote');
+    if (note) note.textContent = yearly
+      ? 'This plan is billed yearly and renews automatically each year until you cancel.'
+      : 'This plan is billed monthly and renews automatically each month until you cancel.';
+  }
   var THANKS = 'https://trustedhomeprosflorida.com/thanks.html';
   var MARKET = ((document.body && document.body.getAttribute('data-market')) || (location.pathname.indexOf('/ocala/') === 0 ? 'ocala' : 'villages')).toLowerCase();
   var IS_OCALA = MARKET === 'ocala';
@@ -22,6 +67,7 @@
     var q = ['status=' + encodeURIComponent(status)];
     if (IS_OCALA) q.push('market=ocala');
     if (plan) q.push('plan=' + encodeURIComponent(plan));
+    if (status === 'pay' && isYearly()) q.push('billing=yearly');
     return THANKS + '?' + q.join('&');
   };
   var FALLBACK_TRADES = [
@@ -79,7 +125,8 @@
   }
 
   function buildStripeUrl(plan, company, trades) {
-    var base = (THP_STRIPE_LINKS[plan] || '').trim();
+    var links = isYearly() ? THP_STRIPE_YEARLY_LINKS : THP_STRIPE_LINKS;
+    var base = (has(links, plan) ? links[plan] : '').trim();
     if (!base) return '';
     var nameEl = document.getElementById('business_name');
     var ref = [
@@ -88,6 +135,9 @@
       slugRef((company && company.name) || (nameEl && nameEl.value)),
       slugRef((trades || []).join('_'))
     ].filter(Boolean).join('_').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 200).replace(/[_-]+$/, '');
+    if (isYearly()) {
+      ref = ref.slice(0, 193).replace(/[_-]+$/, '') + '_yearly';
+    }
     var url = base + (base.indexOf('?') === -1 ? '?' : '&') + 'client_reference_id=' + encodeURIComponent(ref);
     var emailEl = document.getElementById('email');
     var emailVal = emailEl ? String(emailEl.value || '').trim() : '';
@@ -164,7 +214,7 @@
     } else if (v === 'free') {
       hint.innerHTML = 'Free listings are reviewed against our Listing Standards. Submitting this form does not charge you. See <a href="' + GET_LISTED_URL + '" class="text-[#0A524A] underline">plan details</a>.';
     } else {
-      hint.innerHTML = 'Paid plans are monthly subscriptions, cancel anytime. You&rsquo;ll choose your trades below. See <a href="' + GET_LISTED_URL + '" class="text-[#0A524A] underline">plan details</a>.';
+      hint.innerHTML = 'Paid plans are monthly or yearly subscriptions, cancel anytime. You&rsquo;ll choose your trades below. See <a href="' + GET_LISTED_URL + '" class="text-[#0A524A] underline">plan details</a>.';
     }
   }
 
@@ -176,6 +226,7 @@
   }
 
   function evaluate() {
+    updateBilling();
     var tradesEl = document.getElementById('trades');
     var planEl = document.getElementById('desired_plan');
     var reviewBtn = document.getElementById('reviewSubmit');
@@ -350,6 +401,10 @@
     if (ev.mode !== 'pay') return;
     var url = buildStripeUrl(ev.plan, ev.company, ev.trades);
     if (!url) {
+      if (isYearly()) {
+        showPayError('Yearly checkout is not available right now. No charge was made.');
+        return;
+      }
       // REM-6 placeholder: no Stripe URL yet. Mark payment-ready and submit (no charge).
       form.submit();
       return;
@@ -482,9 +537,15 @@
   function init() {
     var plan = new URLSearchParams(location.search).get('plan');
     var sel = document.getElementById('desired_plan');
+    var billing = document.getElementById('billing_period');
+    if (billing) {
+      billing.value = new URLSearchParams(location.search).get('billing') === 'yearly' ? 'yearly' : 'monthly';
+      billing.addEventListener('change', function () { clearPayError(); evaluate(); });
+    }
     if (plan && sel && sel.querySelector('option[value="' + plan + '"]')) sel.value = plan;
     setHint();
-    if (sel) sel.addEventListener('change', function () { setHint(); evaluate(); });
+    updateBilling();
+    if (sel) sel.addEventListener('change', function () { clearPayError(); setHint(); evaluate(); });
     document.getElementById('business_name').addEventListener('input', evaluate);
     document.getElementById('business_phone').addEventListener('input', evaluate);
     document.getElementById('payContinue').addEventListener('click', onPay);
