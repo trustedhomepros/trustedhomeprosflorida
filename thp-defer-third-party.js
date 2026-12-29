@@ -190,6 +190,10 @@
     }
     function onScroll(){
       scrolling = true;
+      // Hide a desktop launcher before the next frame can paint it over content.
+      if (!phoneQuery.matches && !chatWindowOpen()) {
+        launchers().forEach(function (f) { setLauncherHidden(f, true); });
+      }
       schedule();
       clearTimeout(scrollTimer);
       scrollTimer = setTimeout(function () { scrolling = false; schedule(); }, 220);
@@ -274,8 +278,30 @@
     api.onChatMinimized = function () { chatOpen = false; if (typeof prevMin === 'function') prevMin.apply(this, arguments); setTimeout(schedule, 400); };
     var prevHide = api.onChatHidden;
     api.onChatHidden = function () { chatOpen = false; if (typeof prevHide === 'function') prevHide.apply(this, arguments); setTimeout(schedule, 400); };
-    var obs = new MutationObserver(function () { schedule(); });
-    obs.observe(document.documentElement, { childList: true, subtree: true });
+    // Tawk also changes the inline styles of existing frames without adding or
+    // removing elements. Reapply the clearance rules before the browser paints.
+    function containsChatFrame(n) {
+      return n.nodeType === 1 && (n.tagName === 'IFRAME' || !!n.querySelector('iframe'));
+    }
+    var obs = new MutationObserver(function (records) {
+      var chatChanged = records.some(function (m) {
+        if (m.type === 'attributes') {
+          return m.target.tagName === 'IFRAME' || m.target.id === 'mobileMenu';
+        }
+        return Array.prototype.some.call(m.addedNodes, containsChatFrame);
+      });
+      if (chatChanged) update(); else schedule();
+    });
+    obs.observe(document.documentElement, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'title', 'class', 'hidden']
+    });
+    // Images and fonts can move cards underneath the launcher after it loads.
+    if (window.ResizeObserver) {
+      var layoutObserver = new ResizeObserver(schedule);
+      layoutObserver.observe(document.documentElement);
+      var observeBody = function () { if (document.body) layoutObserver.observe(document.body); };
+      if (document.body) observeBody(); else document.addEventListener('DOMContentLoaded', observeBody);
+    }
     setInterval(schedule, 1500);
   })();
 
