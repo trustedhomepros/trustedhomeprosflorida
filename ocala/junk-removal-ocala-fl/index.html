@@ -28,7 +28,7 @@
   </script>
   <script src="/rotate.js"></script>
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/thp-brand.css?v=20261228css">
+  <link rel="stylesheet" href="/thp-brand.css?v=20261228amz2">
   <link rel="stylesheet" href="/thp-tw.css?v=20261228css">
   <link rel="stylesheet" href="/thp-city-switcher.css?v=20261228css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -265,9 +265,12 @@
   </section>
   <section id="helpful-products" class="thp-products max-w-3xl mx-auto px-4 pb-8" aria-labelledby="thpProductsTitle">
     <div class="thp-products-box">
-      <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+      <div class="thp-products-head">
+        <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+        <button type="button" class="thp-products-toggle" aria-expanded="false" aria-controls="thpProductsGrid" hidden>See more</button>
+      </div>
       <p class="thp-products-intro">Sturdy bags, labels, and bins to make sorting and clearing clutter easier.</p>
-      <div class="thp-products-grid">
+      <div id="thpProductsGrid" class="thp-products-grid">
         <article class="thp-product-item">
           <h3 class="thp-product-name">Contractor trash bags, 26 count</h3>
           <p class="thp-product-desc">Thick 42 gallon bags that resist tearing during garage cleanouts.</p>
@@ -283,6 +286,49 @@
           <p class="thp-product-desc">Clear latching bins for keeping items you decide to store.</p>
           <a class="thp-product-link" href="https://www.amazon.com/dp/B0GPS742LV?tag=trustedhomepr-20" data-amazon-asin="B0GPS742LV" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
         </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Heavy duty coated work gloves</h3>
+          <p class="thp-product-desc">Protects hands and improves grip while sorting garage clutter and yard debris.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B001YJHEDW?tag=trustedhomepr-20" data-amazon-asin="B001YJHEDW" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Folding heavy duty hand truck dolly</h3>
+          <p class="thp-product-desc">Rolls heavy boxes and small appliances out to the driveway without straining.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0DNJDR42X?tag=trustedhomepr-20" data-amazon-asin="B0DNJDR42X" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Heavy duty ratchet tie down straps, 4 pack</h3>
+          <p class="thp-product-desc">Secures bulky loads safely in a truck bed or trailer.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B01F7KSAGI?tag=trustedhomepr-20" data-amazon-asin="B01F7KSAGI" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Heavy duty moving blankets, 2 pack</h3>
+          <p class="thp-product-desc">Protects doorways, floors, and furniture while hauling items out.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0BG75CHB1?tag=trustedhomepr-20" data-amazon-asin="B0BG75CHB1" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Adjustable flat bungee cords, 2 pack</h3>
+          <p class="thp-product-desc">Holds tarps, bins, and folded items snugly during cleanouts.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B01MSPST4F?tag=trustedhomepr-20" data-amazon-asin="B01MSPST4F" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Heavy duty retractable utility knife</h3>
+          <p class="thp-product-desc">Quickly breaks down cardboard boxes and cuts old packing straps.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B097SXK3FG?tag=trustedhomepr-20" data-amazon-asin="B097SXK3FG" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Waterproof yard debris tarps, 2 pack</h3>
+          <p class="thp-product-desc">Hauls branches, bagged clutter, or garage sweepings cleanly.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B08BZK7HFH?tag=trustedhomepr-20" data-amazon-asin="B08BZK7HFH" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Foldable 32 inch reacher grabber tool</h3>
+          <p class="thp-product-desc">Picks up loose items and yard trash without constant bending.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B078RMCFWQ?tag=trustedhomepr-20" data-amazon-asin="B078RMCFWQ" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+      </div>
+      <div class="thp-products-footer">
+        <a class="thp-products-search" href="https://www.amazon.com/s?k=heavy%20duty%20trash%20bags%20work%20gloves%20hand%20truck%20moving%20blankets&amp;tag=trustedhomepr-20" target="_blank" rel="sponsored noopener noreferrer">Shop all on Amazon</a>
       </div>
       <p class="thp-products-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
@@ -413,6 +459,6 @@
   <script src="/thp-city-switcher.js?v=20261228css" defer></script>
   <script src="/pwa.js" defer></script>
   <script src="/thp-meta.js" defer></script>
-  <script src="/thp-amazon-config.js?v=20261228annual" defer></script>
+  <script src="/thp-amazon-config.js?v=20261228amz2" defer></script>
 </body>
 </html>

@@ -28,7 +28,7 @@
   </script>
   <script src="/rotate.js"></script>
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/thp-brand.css?v=20261228css">
+  <link rel="stylesheet" href="/thp-brand.css?v=20261228amz2">
   <link rel="stylesheet" href="/thp-tw.css?v=20261228css">
   <link rel="stylesheet" href="/thp-city-switcher.css?v=20261228css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -251,9 +251,12 @@
   </section>
   <section id="helpful-products" class="thp-products max-w-3xl mx-auto px-4 pb-8" aria-labelledby="thpProductsTitle">
     <div class="thp-products-box">
-      <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+      <div class="thp-products-head">
+        <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+        <button type="button" class="thp-products-toggle" aria-expanded="false" aria-controls="thpProductsGrid" hidden>See more</button>
+      </div>
       <p class="thp-products-intro">Basic supplies for patching small nail holes and minor wall dings.</p>
-      <div class="thp-products-grid">
+      <div id="thpProductsGrid" class="thp-products-grid">
         <article class="thp-product-item">
           <h3 class="thp-product-name">Drywall patch kit</h3>
           <p class="thp-product-desc">All in one kit for patching small holes and cracks in drywall.</p>
@@ -269,6 +272,49 @@
           <p class="thp-product-desc">Assorted blade widths for smoothing spackle and scraping loose paint.</p>
           <a class="thp-product-link" href="https://www.amazon.com/dp/B0B6HLRF7G?tag=trustedhomepr-20" data-amazon-asin="B0B6HLRF7G" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
         </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Fine and medium drywall sanding sponge</h3>
+          <p class="thp-product-desc">Smooths dried spackle and patch edges before touch up painting.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B00125NQBC?tag=trustedhomepr-20" data-amazon-asin="B00125NQBC" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Self adhesive fiberglass drywall tape</h3>
+          <p class="thp-product-desc">Reinforces wall cracks and seams before applying joint compound.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0076BO95I?tag=trustedhomepr-20" data-amazon-asin="B0076BO95I" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Drywall anchor and screw kit, 270 pieces</h3>
+          <p class="thp-product-desc">Holds towel bars, mirrors, and shelves firmly in hollow drywall.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B08HDFNDRP?tag=trustedhomepr-20" data-amazon-asin="B08HDFNDRP" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Color changing spackling paste, 32 oz</h3>
+          <p class="thp-product-desc">Goes on pink and turns white when dry so you know when to sand.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B000BQPYJ0?tag=trustedhomepr-20" data-amazon-asin="B000BQPYJ0" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Folding drywall jab saw</h3>
+          <p class="thp-product-desc">Cuts clean openings in drywall for outlet boxes or patch squares.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B082X4CM8X?tag=trustedhomepr-20" data-amazon-asin="B082X4CM8X" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Wide ceiling and paint scraper tool</h3>
+          <p class="thp-product-desc">Removes loose ceiling texture or flaking paint cleanly.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B07PPFYL3C?tag=trustedhomepr-20" data-amazon-asin="B07PPFYL3C" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Ceiling stain blocker primer spray</h3>
+          <p class="thp-product-desc">Covers old water spots on white ceilings before repainting.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B000RMT82M?tag=trustedhomepr-20" data-amazon-asin="B000RMT82M" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Drywall corner trowel set, 2 pieces</h3>
+          <p class="thp-product-desc">Shapes crisp inside and outside corners when patching wall edges.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B08SBZ2T75?tag=trustedhomepr-20" data-amazon-asin="B08SBZ2T75" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+      </div>
+      <div class="thp-products-footer">
+        <a class="thp-products-search" href="https://www.amazon.com/s?k=drywall%20repair%20patch%20sanding%20sponge%20joint%20compound%20ceiling&amp;tag=trustedhomepr-20" target="_blank" rel="sponsored noopener noreferrer">Shop all on Amazon</a>
       </div>
       <p class="thp-products-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
@@ -399,6 +445,6 @@
   <script src="/thp-city-switcher.js?v=20261228css" defer></script>
   <script src="/pwa.js" defer></script>
   <script src="/thp-meta.js" defer></script>
-  <script src="/thp-amazon-config.js?v=20261228annual" defer></script>
+  <script src="/thp-amazon-config.js?v=20261228amz2" defer></script>
 </body>
 </html>

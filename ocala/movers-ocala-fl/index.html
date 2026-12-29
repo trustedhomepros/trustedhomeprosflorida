@@ -28,7 +28,7 @@
   </script>
   <script src="/rotate.js"></script>
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/thp-brand.css?v=20261228css">
+  <link rel="stylesheet" href="/thp-brand.css?v=20261228amz2">
   <link rel="stylesheet" href="/thp-tw.css?v=20261228css">
   <link rel="stylesheet" href="/thp-city-switcher.css?v=20261228css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -291,9 +291,12 @@
   </section>
   <section id="helpful-products" class="thp-products max-w-3xl mx-auto px-4 pb-8" aria-labelledby="thpProductsTitle">
     <div class="thp-products-box">
-      <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+      <div class="thp-products-head">
+        <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+        <button type="button" class="thp-products-toggle" aria-expanded="false" aria-controls="thpProductsGrid" hidden>See more</button>
+      </div>
       <p class="thp-products-intro">Basic packing supplies and sliders to make moving day smoother.</p>
-      <div class="thp-products-grid">
+      <div id="thpProductsGrid" class="thp-products-grid">
         <article class="thp-product-item">
           <h3 class="thp-product-name">Cardboard moving boxes, medium, 10 pack</h3>
           <p class="thp-product-desc">Sturdy medium boxes for packing books, dishes, and household goods.</p>
@@ -309,6 +312,49 @@
           <p class="thp-product-desc">Helps slide heavy furniture across hard floors.</p>
           <a class="thp-product-link" href="https://www.amazon.com/dp/B0BYFBS2SF?tag=trustedhomepr-20" data-amazon-asin="B0BYFBS2SF" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
         </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Heavy duty clear stretch wrap roll</h3>
+          <p class="thp-product-desc">Bundles furniture drawers, blankets, and awkward items tightly for moving.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B07CWGQ6YS?tag=trustedhomepr-20" data-amazon-asin="B07CWGQ6YS" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Large bubble cushion wrap roll</h3>
+          <p class="thp-product-desc">Protects dishes, lamps, and framed art inside moving boxes.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B000LVJM5W?tag=trustedhomepr-20" data-amazon-asin="B000LVJM5W" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Hardwood 4 wheel furniture dolly</h3>
+          <p class="thp-product-desc">Rolls heavy dressers, safes, and stacked boxes smoothly across floors.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0CM88269X?tag=trustedhomepr-20" data-amazon-asin="B0CM88269X" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Heavy duty queen mattress moving bag</h3>
+          <p class="thp-product-desc">Keeps mattresses clean and dry during loading, transit, and storage.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B07JG459R7?tag=trustedhomepr-20" data-amazon-asin="B07JG459R7" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Two person furniture lifting straps</h3>
+          <p class="thp-product-desc">Uses leverage to make carrying appliances and couches much easier on your back.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B004HFSGIM?tag=trustedhomepr-20" data-amazon-asin="B004HFSGIM" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Folding heavy duty hand truck dolly</h3>
+          <p class="thp-product-desc">Compact rolling cart for moving stacked boxes down hallways and ramps.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0DNJDR42X?tag=trustedhomepr-20" data-amazon-asin="B0DNJDR42X" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Padded heavy duty moving blankets, 2 pack</h3>
+          <p class="thp-product-desc">Prevents scratches and dings on wood furniture during a move.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0BG75CHB1?tag=trustedhomepr-20" data-amazon-asin="B0BG75CHB1" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Retractable heavy duty box cutter</h3>
+          <p class="thp-product-desc">Opens sealed boxes and trims packing wrap quickly on move in day.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B097SXK3FG?tag=trustedhomepr-20" data-amazon-asin="B097SXK3FG" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+      </div>
+      <div class="thp-products-footer">
+        <a class="thp-products-search" href="https://www.amazon.com/s?k=moving%20supplies%20boxes%20bubble%20wrap%20stretch%20film%20dolly%20straps&amp;tag=trustedhomepr-20" target="_blank" rel="sponsored noopener noreferrer">Shop all on Amazon</a>
       </div>
       <p class="thp-products-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
@@ -439,6 +485,6 @@
   <script src="/thp-city-switcher.js?v=20261228css" defer></script>
   <script src="/pwa.js" defer></script>
   <script src="/thp-meta.js" defer></script>
-  <script src="/thp-amazon-config.js?v=20261228annual" defer></script>
+  <script src="/thp-amazon-config.js?v=20261228amz2" defer></script>
 </body>
 </html>

@@ -28,7 +28,7 @@
   </script>
   <script src="/rotate.js"></script>
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/thp-brand.css?v=20261228css">
+  <link rel="stylesheet" href="/thp-brand.css?v=20261228amz2">
   <link rel="stylesheet" href="/thp-tw.css?v=20261228css">
   <link rel="stylesheet" href="/thp-city-switcher.css?v=20261228css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -382,9 +382,12 @@
   </section>
   <section id="helpful-products" class="thp-products max-w-3xl mx-auto px-4 pb-8" aria-labelledby="thpProductsTitle">
     <div class="thp-products-box">
-      <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+      <div class="thp-products-head">
+        <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+        <button type="button" class="thp-products-toggle" aria-expanded="false" aria-controls="thpProductsGrid" hidden>See more</button>
+      </div>
       <p class="thp-products-intro">Simple tools for clearing lint and directing airflow from home vents.</p>
-      <div class="thp-products-grid">
+      <div id="thpProductsGrid" class="thp-products-grid">
         <article class="thp-product-item">
           <h3 class="thp-product-name">Dryer vent cleaner brush kit, 30 ft</h3>
           <p class="thp-product-desc">Flexible rods and brush for clearing lint from longer dryer ducts.</p>
@@ -400,6 +403,49 @@
           <p class="thp-product-desc">Reaches lint buildup inside the dryer housing and trap slot.</p>
           <a class="thp-product-link" href="https://www.amazon.com/dp/B07C8KY1R5?tag=trustedhomepr-20" data-amazon-asin="B07C8KY1R5" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
         </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Dryer lint vacuum hose attachment</h3>
+          <p class="thp-product-desc">Attaches to your vacuum to pull packed lint out of the dryer trap.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B089Q4QHTF?tag=trustedhomepr-20" data-amazon-asin="B089Q4QHTF" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Heavy duty 4 inch dryer vent hose</h3>
+          <p class="thp-product-desc">Flexible exhaust duct for connecting your dryer to the wall vent.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0BXGYRN2P?tag=trustedhomepr-20" data-amazon-asin="B0BXGYRN2P" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Stainless steel 4 inch duct clamps, 4 pack</h3>
+          <p class="thp-product-desc">Secures dryer vent hoses tightly so warm linty air stays inside the duct.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B07HVBLVD2?tag=trustedhomepr-20" data-amazon-asin="B07HVBLVD2" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Outdoor louvered dryer vent cover</h3>
+          <p class="thp-product-desc">Opens when the dryer runs and closes to help keep birds and bugs out.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B00R1X7S5Y?tag=trustedhomepr-20" data-amazon-asin="B00R1X7S5Y" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Aluminum foil HVAC duct tape</h3>
+          <p class="thp-product-desc">Seals joints and seams on metal air ducts and dryer vents.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B09BHWMSTD?tag=trustedhomepr-20" data-amazon-asin="B09BHWMSTD" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Cut to fit air vent filter roll</h3>
+          <p class="thp-product-desc">Catches extra dust at room registers to help keep vents cleaner.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B089R1MYRK?tag=trustedhomepr-20" data-amazon-asin="B089R1MYRK" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Smart air register booster fan</h3>
+          <p class="thp-product-desc">Boosts airflow from ductwork into rooms that stay too warm or cool.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0792R5KJF?tag=trustedhomepr-20" data-amazon-asin="B0792R5KJF" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Extendable microfiber vent duster</h3>
+          <p class="thp-product-desc">Sweeps dust off high ceiling air registers without climbing a stool.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0CDKMD1QB?tag=trustedhomepr-20" data-amazon-asin="B0CDKMD1QB" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+      </div>
+      <div class="thp-products-footer">
+        <a class="thp-products-search" href="https://www.amazon.com/s?k=dryer%20vent%20air%20duct%20cleaning%20brush%20hose%20lint%20trap&amp;tag=trustedhomepr-20" target="_blank" rel="sponsored noopener noreferrer">Shop all on Amazon</a>
       </div>
       <p class="thp-products-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
@@ -530,6 +576,6 @@
   <script src="/thp-city-switcher.js?v=20261228css" defer></script>
   <script src="/pwa.js" defer></script>
   <script src="/thp-meta.js" defer></script>
-  <script src="/thp-amazon-config.js?v=20261228annual" defer></script>
+  <script src="/thp-amazon-config.js?v=20261228amz2" defer></script>
 </body>
 </html>

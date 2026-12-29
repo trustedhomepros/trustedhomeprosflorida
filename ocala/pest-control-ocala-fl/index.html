@@ -28,7 +28,7 @@
   </script>
   <script src="/rotate.js"></script>
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/thp-brand.css?v=20261228css">
+  <link rel="stylesheet" href="/thp-brand.css?v=20261228amz2">
   <link rel="stylesheet" href="/thp-tw.css?v=20261228css">
   <link rel="stylesheet" href="/thp-city-switcher.css?v=20261228css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -239,9 +239,12 @@
   </section>
   <section id="helpful-products" class="thp-products max-w-3xl mx-auto px-4 pb-8" aria-labelledby="thpProductsTitle">
     <div class="thp-products-box">
-      <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+      <div class="thp-products-head">
+        <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+        <button type="button" class="thp-products-toggle" aria-expanded="false" aria-controls="thpProductsGrid" hidden>See more</button>
+      </div>
       <p class="thp-products-intro">Simple items to help block entry points and handle minor indoor pests.</p>
-      <div class="thp-products-grid">
+      <div id="thpProductsGrid" class="thp-products-grid">
         <article class="thp-product-item">
           <h3 class="thp-product-name">Door draft stopper and sweep</h3>
           <p class="thp-product-desc">Helps seal gaps under exterior doors to keep bugs and drafts out.</p>
@@ -257,6 +260,49 @@
           <p class="thp-product-desc">Catches indoor flies near windows and doors without sprays.</p>
           <a class="thp-product-link" href="https://www.amazon.com/dp/B076QL793Y?tag=trustedhomepr-20" data-amazon-asin="B076QL793Y" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
         </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Cockroach bait gel tubes, 4 pack</h3>
+          <p class="thp-product-desc">Targets indoor roaches along baseboards, under sinks, and behind appliances.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0DSM2NQ79?tag=trustedhomepr-20" data-amazon-asin="B0DSM2NQ79" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Mosquito dunks larvicide, 6 pack</h3>
+          <p class="thp-product-desc">Treats standing water in birdbaths, rain barrels, and drains safely.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0000AH849?tag=trustedhomepr-20" data-amazon-asin="B0000AH849" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Patio shield mosquito repeller</h3>
+          <p class="thp-product-desc">Creates a comfortable mosquito free zone while sitting out on the lanai.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B09LXX4RD6?tag=trustedhomepr-20" data-amazon-asin="B09LXX4RD6" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Plug in outdoor electric bug zapper</h3>
+          <p class="thp-product-desc">Attracts and clears flying mosquitoes and bugs around patios at dusk.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B09PQF39PG?tag=trustedhomepr-20" data-amazon-asin="B09PQF39PG" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Long range wasp and hornet killer spray</h3>
+          <p class="thp-product-desc">Sprays eaves and porch nests from a safe distance.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B000NGR9OG?tag=trustedhomepr-20" data-amazon-asin="B000NGR9OG" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Gaps and cracks sealing spray foam</h3>
+          <p class="thp-product-desc">Closes small pipe and wall openings where bugs and rodents sneak in.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B01N21KQ4I?tag=trustedhomepr-20" data-amazon-asin="B01N21KQ4I" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Rubber garage door floor threshold seal</h3>
+          <p class="thp-product-desc">Blocks palmetto bugs and lizards from crawling under the garage door.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0BRN78HHK?tag=trustedhomepr-20" data-amazon-asin="B0BRN78HHK" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Louvered outdoor dryer vent cover</h3>
+          <p class="thp-product-desc">Closes when the dryer is off to help keep pests out of vent ducts.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B00R1X7S5Y?tag=trustedhomepr-20" data-amazon-asin="B00R1X7S5Y" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+      </div>
+      <div class="thp-products-footer">
+        <a class="thp-products-search" href="https://www.amazon.com/s?k=home%20pest%20control%20outdoor%20mosquito%20repeller%20roach%20bait%20traps&amp;tag=trustedhomepr-20" target="_blank" rel="sponsored noopener noreferrer">Shop all on Amazon</a>
       </div>
       <p class="thp-products-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
@@ -387,6 +433,6 @@
   <script src="/thp-city-switcher.js?v=20261228css" defer></script>
   <script src="/pwa.js" defer></script>
   <script src="/thp-meta.js" defer></script>
-  <script src="/thp-amazon-config.js?v=20261228annual" defer></script>
+  <script src="/thp-amazon-config.js?v=20261228amz2" defer></script>
 </body>
 </html>

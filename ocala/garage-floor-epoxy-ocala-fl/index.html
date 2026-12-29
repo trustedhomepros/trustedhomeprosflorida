@@ -28,7 +28,7 @@
   </script>
   <script src="/rotate.js"></script>
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/thp-brand.css?v=20261228css">
+  <link rel="stylesheet" href="/thp-brand.css?v=20261228amz2">
   <link rel="stylesheet" href="/thp-tw.css?v=20261228css">
   <link rel="stylesheet" href="/thp-city-switcher.css?v=20261228css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -290,9 +290,12 @@
   </section>
   <section id="helpful-products" class="thp-products max-w-3xl mx-auto px-4 pb-8" aria-labelledby="thpProductsTitle">
     <div class="thp-products-box">
-      <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+      <div class="thp-products-head">
+        <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+        <button type="button" class="thp-products-toggle" aria-expanded="false" aria-controls="thpProductsGrid" hidden>See more</button>
+      </div>
       <p class="thp-products-intro">Simple supplies for keeping garage floors clean and protected from drips.</p>
-      <div class="thp-products-grid">
+      <div id="thpProductsGrid" class="thp-products-grid">
         <article class="thp-product-item">
           <h3 class="thp-product-name">Garage floor containment mat</h3>
           <p class="thp-product-desc">Catches oil, rain, and tire marks to protect coated garage floors.</p>
@@ -308,6 +311,49 @@
           <p class="thp-product-desc">All purpose cleaner and degreaser for bare concrete garage floors and tools; check your coating care guide before use on sealed floors.</p>
           <a class="thp-product-link" href="https://www.amazon.com/dp/B0000AXNO5?tag=trustedhomepr-20" data-amazon-asin="B0000AXNO5" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
         </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Wide rubber garage floor squeegee</h3>
+          <p class="thp-product-desc">Pushes rainwater and wash water cleanly out of the garage.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0FFGGGJGN?tag=trustedhomepr-20" data-amazon-asin="B0FFGGGJGN" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Galvanized steel oil drip pan</h3>
+          <p class="thp-product-desc">Catches automotive drips before they stain coated or bare garage floors.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B01N0XV501?tag=trustedhomepr-20" data-amazon-asin="B01N0XV501" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Concrete crack filler and sealant</h3>
+          <p class="thp-product-desc">Seals small hairline cracks in concrete slabs before coating or painting.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B000H5S09G?tag=trustedhomepr-20" data-amazon-asin="B000H5S09G" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Concrete repair patch squeeze tube</h3>
+          <p class="thp-product-desc">Fills small chips and spalled spots along garage floor edges.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0058I30AQ?tag=trustedhomepr-20" data-amazon-asin="B0058I30AQ" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Garage door floor threshold seal, 20 ft</h3>
+          <p class="thp-product-desc">Helps keep rainwater and grit from blowing onto your clean garage floor.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0BRN78HHK?tag=trustedhomepr-20" data-amazon-asin="B0BRN78HHK" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Heavy duty wall storage hooks, 12 pack</h3>
+          <p class="thp-product-desc">Gets tools and cords off the floor so sweeping stays quick.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B08JCPVK6C?tag=trustedhomepr-20" data-amazon-asin="B08JCPVK6C" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Outdoor concrete cleaner concentrate</h3>
+          <p class="thp-product-desc">Lifts tire marks, pollen, and grime from driveways and garage slabs.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B07DV21X32?tag=trustedhomepr-20" data-amazon-asin="B07DV21X32" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Heavy duty melamine cleaning pads, 12 count</h3>
+          <p class="thp-product-desc">Spot cleans scuff marks on sealed garage floors and baseboards.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0FX5LB87M?tag=trustedhomepr-20" data-amazon-asin="B0FX5LB87M" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+      </div>
+      <div class="thp-products-footer">
+        <a class="thp-products-search" href="https://www.amazon.com/s?k=garage%20floor%20cleaner%20squeegee%20oil%20pan%20concrete%20sealer&amp;tag=trustedhomepr-20" target="_blank" rel="sponsored noopener noreferrer">Shop all on Amazon</a>
       </div>
       <p class="thp-products-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
@@ -438,6 +484,6 @@
   <script src="/thp-city-switcher.js?v=20261228css" defer></script>
   <script src="/pwa.js" defer></script>
   <script src="/thp-meta.js" defer></script>
-  <script src="/thp-amazon-config.js?v=20261228annual" defer></script>
+  <script src="/thp-amazon-config.js?v=20261228amz2" defer></script>
 </body>
 </html>

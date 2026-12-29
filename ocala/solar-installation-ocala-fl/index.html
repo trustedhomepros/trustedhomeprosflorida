@@ -28,7 +28,7 @@
   </script>
   <script src="/rotate.js"></script>
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/thp-brand.css?v=20261228css">
+  <link rel="stylesheet" href="/thp-brand.css?v=20261228amz2">
   <link rel="stylesheet" href="/thp-tw.css?v=20261228css">
   <link rel="stylesheet" href="/thp-city-switcher.css?v=20261228css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -199,9 +199,12 @@
   </section>
   <section id="helpful-products" class="thp-products max-w-3xl mx-auto px-4 pb-8" aria-labelledby="thpProductsTitle">
     <div class="thp-products-box">
-      <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+      <div class="thp-products-head">
+        <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+        <button type="button" class="thp-products-toggle" aria-expanded="false" aria-controls="thpProductsGrid" hidden>See more</button>
+      </div>
       <p class="thp-products-intro">Helpful solar lighting and outage backup essentials for around the home.</p>
-      <div class="thp-products-grid">
+      <div id="thpProductsGrid" class="thp-products-grid">
         <article class="thp-product-item">
           <h3 class="thp-product-name">Solar pathway lights, 10 pack</h3>
           <p class="thp-product-desc">Adds simple outdoor walkway lighting powered by sunlight.</p>
@@ -217,6 +220,49 @@
           <p class="thp-product-desc">Waterproof solar powered outdoor motion lights for driveways, patios, and side yards.</p>
           <a class="thp-product-link" href="https://www.amazon.com/dp/B09F3DJNGF?tag=trustedhomepr-20" data-amazon-asin="B09F3DJNGF" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
         </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Portable solar phone power bank</h3>
+          <p class="thp-product-desc">Keeps phones and flashlights topped up outdoors or during power outages.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B07FDXDB3W?tag=trustedhomepr-20" data-amazon-asin="B07FDXDB3W" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Hand crank and solar NOAA weather radio</h3>
+          <p class="thp-product-desc">Provides weather alerts, flashlight, and phone backup during Florida storms.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B07FKYHTWP?tag=trustedhomepr-20" data-amazon-asin="B07FKYHTWP" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Foldable 100W portable solar panel</h3>
+          <p class="thp-product-desc">Recharges portable power stations in direct sunlight during outages.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0DX25J31F?tag=trustedhomepr-20" data-amazon-asin="B0DX25J31F" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Collapsible solar LED emergency lanterns</h3>
+          <p class="thp-product-desc">Charges on a sunny windowsill and folds flat for easy storage.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0915B6X66?tag=trustedhomepr-20" data-amazon-asin="B0915B6X66" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Solar outdoor post cap lights</h3>
+          <p class="thp-product-desc">Adds wire free dusk to dawn lighting along deck and fence posts.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B085RKZHT8?tag=trustedhomepr-20" data-amazon-asin="B085RKZHT8" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Solar floating outdoor accent lights</h3>
+          <p class="thp-product-desc">Waterproof solar lights for patios, pools, and backyard gardens.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B07WPS8C8D?tag=trustedhomepr-20" data-amazon-asin="B07WPS8C8D" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Smart WiFi plug outlets, 4 pack</h3>
+          <p class="thp-product-desc">Helps cut standby power waste by scheduling lamps and small devices.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B07RCNB2L3?tag=trustedhomepr-20" data-amazon-asin="B07RCNB2L3" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Digital indoor thermometer and hygrometer</h3>
+          <p class="thp-product-desc">Helps you balance AC settings and solar savings comfortably.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B01H1R0K68?tag=trustedhomepr-20" data-amazon-asin="B01H1R0K68" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+      </div>
+      <div class="thp-products-footer">
+        <a class="thp-products-search" href="https://www.amazon.com/s?k=solar%20outdoor%20lights%20power%20bank%20portable%20panel%20emergency&amp;tag=trustedhomepr-20" target="_blank" rel="sponsored noopener noreferrer">Shop all on Amazon</a>
       </div>
       <p class="thp-products-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
@@ -347,6 +393,6 @@
   <script src="/thp-city-switcher.js?v=20261228css" defer></script>
   <script src="/pwa.js" defer></script>
   <script src="/thp-meta.js" defer></script>
-  <script src="/thp-amazon-config.js?v=20261228annual" defer></script>
+  <script src="/thp-amazon-config.js?v=20261228amz2" defer></script>
 </body>
 </html>

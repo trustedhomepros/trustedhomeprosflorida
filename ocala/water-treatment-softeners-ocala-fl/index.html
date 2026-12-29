@@ -28,7 +28,7 @@
   </script>
   <script src="/rotate.js"></script>
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/thp-brand.css?v=20261228css">
+  <link rel="stylesheet" href="/thp-brand.css?v=20261228amz2">
   <link rel="stylesheet" href="/thp-tw.css?v=20261228css">
   <link rel="stylesheet" href="/thp-city-switcher.css?v=20261228css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -289,9 +289,12 @@
   </section>
   <section id="helpful-products" class="thp-products max-w-3xl mx-auto px-4 pb-8" aria-labelledby="thpProductsTitle">
     <div class="thp-products-box">
-      <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+      <div class="thp-products-head">
+        <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+        <button type="button" class="thp-products-toggle" aria-expanded="false" aria-controls="thpProductsGrid" hidden>See more</button>
+      </div>
       <p class="thp-products-intro">Simple supplies for testing water hardness and maintaining home water quality.</p>
-      <div class="thp-products-grid">
+      <div id="thpProductsGrid" class="thp-products-grid">
         <article class="thp-product-item">
           <h3 class="thp-product-name">Water softener salt pellets, 40 lb, 2 pack</h3>
           <p class="thp-product-desc">Standard softener salt pellets to help reduce hard water buildup.</p>
@@ -307,6 +310,49 @@
           <p class="thp-product-desc">Attaches to a shower head to help reduce chlorine and odor in shower water.</p>
           <a class="thp-product-link" href="https://www.amazon.com/dp/B01MUBU0YC?tag=trustedhomepr-20" data-amazon-asin="B01MUBU0YC" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
         </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">10 cup filtered water pitcher</h3>
+          <p class="thp-product-desc">Keeps crisp, great tasting drinking water chilled in the refrigerator.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B01FXN3E74?tag=trustedhomepr-20" data-amazon-asin="B01FXN3E74" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Faucet mount drinking water filter</h3>
+          <p class="thp-product-desc">Clicks onto most kitchen faucets for instant filtered cooking and drinking water.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B07MLSVLZH?tag=trustedhomepr-20" data-amazon-asin="B07MLSVLZH" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Water softener rust and resin cleaner</h3>
+          <p class="thp-product-desc">Flushes iron buildup from your softener resin bed to keep it working smoothly.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0014X7B22?tag=trustedhomepr-20" data-amazon-asin="B0014X7B22" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Under sink drinking water filter system</h3>
+          <p class="thp-product-desc">Connects to your cold water line for clean water straight from the tap.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B083NPW1DN?tag=trustedhomepr-20" data-amazon-asin="B083NPW1DN" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Digital TDS drinking water meter</h3>
+          <p class="thp-product-desc">Checks dissolved solids in tap and filtered water in seconds.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0DXKWTDLF?tag=trustedhomepr-20" data-amazon-asin="B0DXKWTDLF" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Hard water stain remover, 20 oz</h3>
+          <p class="thp-product-desc">Clears existing white mineral spots off glass and fixtures.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B01M7T3D99?tag=trustedhomepr-20" data-amazon-asin="B01M7T3D99" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">No scrub rust stain remover spray</h3>
+          <p class="thp-product-desc">Removes orange iron stains from toilets, sinks, and outdoor stucco.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B008G60RQ2?tag=trustedhomepr-20" data-amazon-asin="B008G60RQ2" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Whole house water filter housing wrench</h3>
+          <p class="thp-product-desc">Gives extra leverage when unscrewing tight filter canisters.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0FG2Y8DMK?tag=trustedhomepr-20" data-amazon-asin="B0FG2Y8DMK" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+      </div>
+      <div class="thp-products-footer">
+        <a class="thp-products-search" href="https://www.amazon.com/s?k=water%20softener%20cleaner%20filter%20pitcher%20faucet%20filter%20TDS%20meter&amp;tag=trustedhomepr-20" target="_blank" rel="sponsored noopener noreferrer">Shop all on Amazon</a>
       </div>
       <p class="thp-products-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
@@ -437,6 +483,6 @@
   <script src="/thp-city-switcher.js?v=20261228css" defer></script>
   <script src="/pwa.js" defer></script>
   <script src="/thp-meta.js" defer></script>
-  <script src="/thp-amazon-config.js?v=20261228annual" defer></script>
+  <script src="/thp-amazon-config.js?v=20261228amz2" defer></script>
 </body>
 </html>

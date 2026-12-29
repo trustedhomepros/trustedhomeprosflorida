@@ -28,7 +28,7 @@
   </script>
   <script src="/rotate.js"></script>
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/thp-brand.css?v=20261228css">
+  <link rel="stylesheet" href="/thp-brand.css?v=20261228amz2">
   <link rel="stylesheet" href="/thp-tw.css?v=20261228css">
   <link rel="stylesheet" href="/thp-city-switcher.css?v=20261228css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -290,9 +290,12 @@
   </section>
   <section id="helpful-products" class="thp-products max-w-3xl mx-auto px-4 pb-8" aria-labelledby="thpProductsTitle">
     <div class="thp-products-box">
-      <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+      <div class="thp-products-head">
+        <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+        <button type="button" class="thp-products-toggle" aria-expanded="false" aria-controls="thpProductsGrid" hidden>See more</button>
+      </div>
       <p class="thp-products-intro">Easy maintenance supplies to help home appliances last longer.</p>
-      <div class="thp-products-grid">
+      <div id="thpProductsGrid" class="thp-products-grid">
         <article class="thp-product-item">
           <h3 class="thp-product-name">Refrigerator thermometer, 2 pack</h3>
           <p class="thp-product-desc">Helps verify your fridge and freezer are holding safe temperatures.</p>
@@ -308,6 +311,49 @@
           <p class="thp-product-desc">Reaches deep into the dryer lint trap area to clear trapped lint.</p>
           <a class="thp-product-link" href="https://www.amazon.com/dp/B08Z85CV3G?tag=trustedhomepr-20" data-amazon-asin="B08Z85CV3G" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
         </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Liquid dishwasher cleaner</h3>
+          <p class="thp-product-desc">Removes grease and hard water buildup inside your dishwasher.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B010OVNPEW?tag=trustedhomepr-20" data-amazon-asin="B010OVNPEW" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Refrigerator odor eliminator</h3>
+          <p class="thp-product-desc">Keeps food odors down inside the fridge without baking soda boxes.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B09VZ11WHK?tag=trustedhomepr-20" data-amazon-asin="B09VZ11WHK" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Stainless steel appliance wipes, 30 count</h3>
+          <p class="thp-product-desc">Wipes fingerprints and smudges off refrigerators, ovens, and dishwashers.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B00119UGEE?tag=trustedhomepr-20" data-amazon-asin="B00119UGEE" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Braided stainless washer hoses, 2 pack</h3>
+          <p class="thp-product-desc">Burst resistant hot and cold supply hoses for your washing machine.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B06XDN4JZX?tag=trustedhomepr-20" data-amazon-asin="B06XDN4JZX" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Garbage disposal foaming cleaner tablets</h3>
+          <p class="thp-product-desc">Cleans and freshens kitchen sink disposals with foaming action.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0CJHCXS4V?tag=trustedhomepr-20" data-amazon-asin="B0CJHCXS4V" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Dryer lint vacuum hose attachment</h3>
+          <p class="thp-product-desc">Reaches deep into the dryer lint trap housing to pull out trapped lint.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B089Q4QHTF?tag=trustedhomepr-20" data-amazon-asin="B089Q4QHTF" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Appliance surface cleaning wipes</h3>
+          <p class="thp-product-desc">Cleans detergent residue and dust off washer and dryer exteriors.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0DLDX1JSC?tag=trustedhomepr-20" data-amazon-asin="B0DLDX1JSC" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Infrared temperature gun</h3>
+          <p class="thp-product-desc">Checks oven, fridge, and freezer temperatures from a safe distance.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0B71HFH9K?tag=trustedhomepr-20" data-amazon-asin="B0B71HFH9K" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+      </div>
+      <div class="thp-products-footer">
+        <a class="thp-products-search" href="https://www.amazon.com/s?k=home%20appliance%20cleaner%20maintenance%20dryer%20washer%20fridge&amp;tag=trustedhomepr-20" target="_blank" rel="sponsored noopener noreferrer">Shop all on Amazon</a>
       </div>
       <p class="thp-products-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
@@ -438,6 +484,6 @@
   <script src="/thp-city-switcher.js?v=20261228css" defer></script>
   <script src="/pwa.js" defer></script>
   <script src="/thp-meta.js" defer></script>
-  <script src="/thp-amazon-config.js?v=20261228annual" defer></script>
+  <script src="/thp-amazon-config.js?v=20261228amz2" defer></script>
 </body>
 </html>

@@ -28,7 +28,7 @@
   </script>
   <script src="/rotate.js"></script>
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/thp-brand.css?v=20261228css">
+  <link rel="stylesheet" href="/thp-brand.css?v=20261228amz2">
   <link rel="stylesheet" href="/thp-tw.css?v=20261228css">
   <link rel="stylesheet" href="/thp-city-switcher.css?v=20261228css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -327,9 +327,12 @@
   </section>
   <section id="helpful-products" class="thp-products max-w-3xl mx-auto px-4 pb-8" aria-labelledby="thpProductsTitle">
     <div class="thp-products-box">
-      <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+      <div class="thp-products-head">
+        <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+        <button type="button" class="thp-products-toggle" aria-expanded="false" aria-controls="thpProductsGrid" hidden>See more</button>
+      </div>
       <p class="thp-products-intro">A few simple items for small plumbing problems.</p>
-      <div class="thp-products-grid">
+      <div id="thpProductsGrid" class="thp-products-grid">
         <article class="thp-product-item">
           <h3 class="thp-product-name">Water leak alarm with detachable sensor</h3>
           <p class="thp-product-desc">Sounds an alarm when it detects water under a sink or near an appliance.</p>
@@ -345,6 +348,49 @@
           <p class="thp-product-desc">For pulling hair clogs out of shower and sink drains.</p>
           <a class="thp-product-link" href="https://www.amazon.com/dp/B01NB0729G?tag=trustedhomepr-20" data-amazon-asin="B01NB0729G" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
         </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Universal 2 inch toilet flapper</h3>
+          <p class="thp-product-desc">Stops a constantly running toilet in minutes with no special tools.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B00E5ICW0E?tag=trustedhomepr-20" data-amazon-asin="B00E5ICW0E" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Universal toilet tank fill valve kit</h3>
+          <p class="thp-product-desc">Replaces noisy or slow filling toilet valves to restore a quiet flush.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B07N7BH94Q?tag=trustedhomepr-20" data-amazon-asin="B07N7BH94Q" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Plumber PTFE thread seal tape, 4 rolls</h3>
+          <p class="thp-product-desc">Wraps shower arm and pipe threads to prevent slow drips.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B091913Z7F?tag=trustedhomepr-20" data-amazon-asin="B091913Z7F" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Under sink faucet installer wrench</h3>
+          <p class="thp-product-desc">Reaches tight nuts behind kitchen and bathroom sinks effortlessly.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B078YYD66B?tag=trustedhomepr-20" data-amazon-asin="B078YYD66B" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">In drain bathtub hair catcher</h3>
+          <p class="thp-product-desc">Catches hair inside the drain before it builds up into a slow clog.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B01M0H7YC2?tag=trustedhomepr-20" data-amazon-asin="B01M0H7YC2" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Stainless steel kitchen sink strainers, 2 pack</h3>
+          <p class="thp-product-desc">Keeps food scraps and silverware out of kitchen drain pipes.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0B4QZD77M?tag=trustedhomepr-20" data-amazon-asin="B0B4QZD77M" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Water heater drain pan with PVC fitting</h3>
+          <p class="thp-product-desc">Sits under a water heater to direct slow leaks safely away from floors.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0060HOUJO?tag=trustedhomepr-20" data-amazon-asin="B0060HOUJO" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Water pressure test gauge</h3>
+          <p class="thp-product-desc">Checks home water pressure at a spigot to help protect pipes and valves.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B07PGXSWF5?tag=trustedhomepr-20" data-amazon-asin="B07PGXSWF5" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+      </div>
+      <div class="thp-products-footer">
+        <a class="thp-products-search" href="https://www.amazon.com/s?k=home%20plumbing%20repair%20toilet%20flapper%20wrench%20teflon%20tape%20drain&amp;tag=trustedhomepr-20" target="_blank" rel="sponsored noopener noreferrer">Shop all on Amazon</a>
       </div>
       <p class="thp-products-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
@@ -481,6 +527,6 @@
   <script src="/thp-city-switcher.js?v=20261228css" defer></script>
   <script src="/pwa.js" defer></script>
   <script src="/thp-meta.js" defer></script>
-  <script src="/thp-amazon-config.js?v=20261228annual" defer></script>
+  <script src="/thp-amazon-config.js?v=20261228amz2" defer></script>
 </body>
 </html>

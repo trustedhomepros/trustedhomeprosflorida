@@ -28,7 +28,7 @@
   </script>
   <script src="/rotate.js"></script>
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/thp-brand.css?v=20261228css">
+  <link rel="stylesheet" href="/thp-brand.css?v=20261228amz2">
   <link rel="stylesheet" href="/thp-tw.css?v=20261228css">
   <link rel="stylesheet" href="/thp-city-switcher.css?v=20261228css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -316,9 +316,12 @@
   </section>
   <section id="helpful-products" class="thp-products max-w-3xl mx-auto px-4 pb-8" aria-labelledby="thpProductsTitle">
     <div class="thp-products-box">
-      <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+      <div class="thp-products-head">
+        <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+        <button type="button" class="thp-products-toggle" aria-expanded="false" aria-controls="thpProductsGrid" hidden>See more</button>
+      </div>
       <p class="thp-products-intro">Handy tools for cleaning glass inside and out.</p>
-      <div class="thp-products-grid">
+      <div id="thpProductsGrid" class="thp-products-grid">
         <article class="thp-product-item">
           <h3 class="thp-product-name">Window squeegee with scrubber</h3>
           <p class="thp-product-desc">Combines a microfiber scrubber and rubber squeegee for cleaning glass.</p>
@@ -334,6 +337,49 @@
           <p class="thp-product-desc">Lint free cloths for polishing windows, mirrors, and glass doors.</p>
           <a class="thp-product-link" href="https://www.amazon.com/dp/B08Y57DMLF?tag=trustedhomepr-20" data-amazon-asin="B08Y57DMLF" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
         </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Foaming streak free glass cleaner</h3>
+          <p class="thp-product-desc">Clings to vertical windows without dripping and wipes crystal clear.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0F9PBTX7L?tag=trustedhomepr-20" data-amazon-asin="B0F9PBTX7L" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Window track cleaning brushes, 2 pack</h3>
+          <p class="thp-product-desc">Sweeps dirt, pollen, and dead bugs out of sliding window tracks.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B09H733ZSW?tag=trustedhomepr-20" data-amazon-asin="B09H733ZSW" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Hard water spot remover for glass</h3>
+          <p class="thp-product-desc">Removes sprinkler mineral spots from exterior windows.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B01M7T3D99?tag=trustedhomepr-20" data-amazon-asin="B01M7T3D99" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Glass water repellent treatment</h3>
+          <p class="thp-product-desc">Helps rain and sprinkler spray bead off exterior window glass.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0D6X4PSZ3?tag=trustedhomepr-20" data-amazon-asin="B0D6X4PSZ3" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Detail crevice cleaning brush set</h3>
+          <p class="thp-product-desc">Cleans tight window corners, latches, and screen frames.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0D41JFYRR?tag=trustedhomepr-20" data-amazon-asin="B0D41JFYRR" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Extendable microfiber duster</h3>
+          <p class="thp-product-desc">Clears cobwebs and dust from high window frames before washing.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0CDKMD1QB?tag=trustedhomepr-20" data-amazon-asin="B0CDKMD1QB" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Outdoor window and siding wash</h3>
+          <p class="thp-product-desc">Rinses heavy pollen off exterior windows and frames with a hose.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B07DV21X32?tag=trustedhomepr-20" data-amazon-asin="B07DV21X32" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Melamine frame cleaning pads, 12 count</h3>
+          <p class="thp-product-desc">Brightens white vinyl window sills and tracks effortlessly.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0FX5LB87M?tag=trustedhomepr-20" data-amazon-asin="B0FX5LB87M" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+      </div>
+      <div class="thp-products-footer">
+        <a class="thp-products-search" href="https://www.amazon.com/s?k=window%20cleaning%20squeegee%20track%20brush%20glass%20cleaner%20pole&amp;tag=trustedhomepr-20" target="_blank" rel="sponsored noopener noreferrer">Shop all on Amazon</a>
       </div>
       <p class="thp-products-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
@@ -464,6 +510,6 @@
   <script src="/thp-city-switcher.js?v=20261228css" defer></script>
   <script src="/pwa.js" defer></script>
   <script src="/thp-meta.js" defer></script>
-  <script src="/thp-amazon-config.js?v=20261228annual" defer></script>
+  <script src="/thp-amazon-config.js?v=20261228amz2" defer></script>
 </body>
 </html>

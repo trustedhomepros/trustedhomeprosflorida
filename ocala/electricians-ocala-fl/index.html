@@ -28,7 +28,7 @@
   </script>
   <script src="/rotate.js"></script>
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/thp-brand.css?v=20261228css">
+  <link rel="stylesheet" href="/thp-brand.css?v=20261228amz2">
   <link rel="stylesheet" href="/thp-tw.css?v=20261228css">
   <link rel="stylesheet" href="/thp-city-switcher.css?v=20261228css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -278,9 +278,12 @@
   </section>
   <section id="helpful-products" class="thp-products max-w-3xl mx-auto px-4 pb-8" aria-labelledby="thpProductsTitle">
     <div class="thp-products-box">
-      <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+      <div class="thp-products-head">
+        <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+        <button type="button" class="thp-products-toggle" aria-expanded="false" aria-controls="thpProductsGrid" hidden>See more</button>
+      </div>
       <p class="thp-products-intro">Everyday lighting and outlet basics to keep around the house.</p>
-      <div class="thp-products-grid">
+      <div id="thpProductsGrid" class="thp-products-grid">
         <article class="thp-product-item">
           <h3 class="thp-product-name">LED light bulbs, 24 pack</h3>
           <p class="thp-product-desc">Long lasting everyday replacement bulbs for lamps and ceiling fixtures.</p>
@@ -296,6 +299,49 @@
           <p class="thp-product-desc">Automatically lights hallways and bathrooms after dark.</p>
           <a class="thp-product-link" href="https://www.amazon.com/dp/B01LQX0BXA?tag=trustedhomepr-20" data-amazon-asin="B01LQX0BXA" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
         </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Smart WiFi plug outlets, 4 pack</h3>
+          <p class="thp-product-desc">Turn lamps and small appliances on or off from your phone or on a schedule.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B07RCNB2L3?tag=trustedhomepr-20" data-amazon-asin="B07RCNB2L3" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Non contact voltage tester pen</h3>
+          <p class="thp-product-desc">Checks whether an outlet or wire is live before changing a switch plate.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B01JYCVU2Q?tag=trustedhomepr-20" data-amazon-asin="B01JYCVU2Q" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">GFCI and standard outlet tester</h3>
+          <p class="thp-product-desc">Plugs into wall outlets to check wiring and test GFCI trip buttons.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B08QW7K1JJ?tag=trustedhomepr-20" data-amazon-asin="B08QW7K1JJ" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Wall outlet extender with USB ports</h3>
+          <p class="thp-product-desc">Turns one duplex wall outlet into five protected outlets plus USB charging.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B08R6S1M1K?tag=trustedhomepr-20" data-amazon-asin="B08R6S1M1K" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Heavy duty outdoor extension cord, 50 ft</h3>
+          <p class="thp-product-desc">Weather resistant cord for patio lights, yard tools, and garage projects.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B09TGQYRYT?tag=trustedhomepr-20" data-amazon-asin="B09TGQYRYT" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Motion sensor LED light bulbs, 2 pack</h3>
+          <p class="thp-product-desc">Automatically light up porches, garages, or hallways when you walk by.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B08T512RS9?tag=trustedhomepr-20" data-amazon-asin="B08T512RS9" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Wire stripper and cutter tool</h3>
+          <p class="thp-product-desc">Cleanly strips and cuts household wire gauges for small fixture repairs.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B000JNNWQ2?tag=trustedhomepr-20" data-amazon-asin="B000JNNWQ2" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Combination smoke and carbon monoxide alarm</h3>
+          <p class="thp-product-desc">Battery powered dual alarm for bedrooms and hallways.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0CY2ZPPJL?tag=trustedhomepr-20" data-amazon-asin="B0CY2ZPPJL" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+      </div>
+      <div class="thp-products-footer">
+        <a class="thp-products-search" href="https://www.amazon.com/s?k=home%20electrical%20outlet%20tester%20smart%20plug%20surge%20protector%20LED&amp;tag=trustedhomepr-20" target="_blank" rel="sponsored noopener noreferrer">Shop all on Amazon</a>
       </div>
       <p class="thp-products-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
@@ -432,6 +478,6 @@
   <script src="/thp-city-switcher.js?v=20261228css" defer></script>
   <script src="/pwa.js" defer></script>
   <script src="/thp-meta.js" defer></script>
-  <script src="/thp-amazon-config.js?v=20261228annual" defer></script>
+  <script src="/thp-amazon-config.js?v=20261228amz2" defer></script>
 </body>
 </html>

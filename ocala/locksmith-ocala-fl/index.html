@@ -28,7 +28,7 @@
   </script>
   <script src="/rotate.js"></script>
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/thp-brand.css?v=20261228css">
+  <link rel="stylesheet" href="/thp-brand.css?v=20261228amz2">
   <link rel="stylesheet" href="/thp-tw.css?v=20261228css">
   <link rel="stylesheet" href="/thp-city-switcher.css?v=20261228css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -263,9 +263,12 @@
   </section>
   <section id="helpful-products" class="thp-products max-w-3xl mx-auto px-4 pb-8" aria-labelledby="thpProductsTitle">
     <div class="thp-products-box">
-      <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+      <div class="thp-products-head">
+        <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+        <button type="button" class="thp-products-toggle" aria-expanded="false" aria-controls="thpProductsGrid" hidden>See more</button>
+      </div>
       <p class="thp-products-intro">Simple key storage and door security accessories for around the home.</p>
-      <div class="thp-products-grid">
+      <div id="thpProductsGrid" class="thp-products-grid">
         <article class="thp-product-item">
           <h3 class="thp-product-name">Key lock box with code</h3>
           <p class="thp-product-desc">Holds a spare house key outside securely for family or trusted helpers.</p>
@@ -281,6 +284,49 @@
           <p class="thp-product-desc">Keeps spare house, shed, and golf cart keys organized in one spot.</p>
           <a class="thp-product-link" href="https://www.amazon.com/dp/B0D8HRZWPH?tag=trustedhomepr-20" data-amazon-asin="B0D8HRZWPH" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
         </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Keyless keypad entry deadbolt lock</h3>
+          <p class="thp-product-desc">Unlock your front door with a custom code and never worry about lost keys.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B09P53JX4R?tag=trustedhomepr-20" data-amazon-asin="B09P53JX4R" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Door frame security reinforcement kit</h3>
+          <p class="thp-product-desc">Reinforces weak wooden door jambs around deadbolts and latches.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B01GWF2R70?tag=trustedhomepr-20" data-amazon-asin="B01GWF2R70" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Dry lock lubricant spray</h3>
+          <p class="thp-product-desc">Frees sticky keyholes and deadbolts without attracting dust or grime.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B00R18XU7E?tag=trustedhomepr-20" data-amazon-asin="B00R18XU7E" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Wall mount entryway key holder rack</h3>
+          <p class="thp-product-desc">Keeps house, mailbox, and golf cart keys in one easy to find spot.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0B3WQGVPW?tag=trustedhomepr-20" data-amazon-asin="B0B3WQGVPW" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Sliding window security locks</h3>
+          <p class="thp-product-desc">Adds an extra physical stop to sliding windows and patio tracks.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B00BAFIQF0?tag=trustedhomepr-20" data-amazon-asin="B00BAFIQF0" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Fingerprint and keypad smart deadbolt</h3>
+          <p class="thp-product-desc">Lets family members unlock with a quick touch or backup keypad code.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0C7C69FPS?tag=trustedhomepr-20" data-amazon-asin="B0C7C69FPS" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Rechargeable cordless screwdriver</h3>
+          <p class="thp-product-desc">Handy for tightening loose door hinges, strike plates, and handle screws.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B013PTOXA0?tag=trustedhomepr-20" data-amazon-asin="B013PTOXA0" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Motion sensor LED entry bulbs, 2 pack</h3>
+          <p class="thp-product-desc">Lights up your front door keyhole automatically when you arrive at night.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B08T512RS9?tag=trustedhomepr-20" data-amazon-asin="B08T512RS9" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+      </div>
+      <div class="thp-products-footer">
+        <a class="thp-products-search" href="https://www.amazon.com/s?k=door%20lock%20smart%20deadbolt%20keypad%20lock%20lubricant%20security&amp;tag=trustedhomepr-20" target="_blank" rel="sponsored noopener noreferrer">Shop all on Amazon</a>
       </div>
       <p class="thp-products-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
@@ -411,6 +457,6 @@
   <script src="/thp-city-switcher.js?v=20261228css" defer></script>
   <script src="/pwa.js" defer></script>
   <script src="/thp-meta.js" defer></script>
-  <script src="/thp-amazon-config.js?v=20261228annual" defer></script>
+  <script src="/thp-amazon-config.js?v=20261228amz2" defer></script>
 </body>
 </html>

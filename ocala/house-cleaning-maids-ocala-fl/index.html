@@ -28,7 +28,7 @@
   </script>
   <script src="/rotate.js"></script>
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/thp-brand.css?v=20261228css">
+  <link rel="stylesheet" href="/thp-brand.css?v=20261228amz2">
   <link rel="stylesheet" href="/thp-tw.css?v=20261228css">
   <link rel="stylesheet" href="/thp-city-switcher.css?v=20261228css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -316,9 +316,12 @@
   </section>
   <section id="helpful-products" class="thp-products max-w-3xl mx-auto px-4 pb-8" aria-labelledby="thpProductsTitle">
     <div class="thp-products-box">
-      <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+      <div class="thp-products-head">
+        <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+        <button type="button" class="thp-products-toggle" aria-expanded="false" aria-controls="thpProductsGrid" hidden>See more</button>
+      </div>
       <p class="thp-products-intro">Everyday cleaning basics for quick touch ups between visits.</p>
-      <div class="thp-products-grid">
+      <div id="thpProductsGrid" class="thp-products-grid">
         <article class="thp-product-item">
           <h3 class="thp-product-name">Microfiber cleaning cloths, 12 pack</h3>
           <p class="thp-product-desc">Reusable lint free cloths for dusting counters, glass, and fixtures.</p>
@@ -334,6 +337,49 @@
           <p class="thp-product-desc">Hands free wringing mop for quick tile, vinyl, and laminate floor cleaning.</p>
           <a class="thp-product-link" href="https://www.amazon.com/dp/B00WSWGVZQ?tag=trustedhomepr-20" data-amazon-asin="B00WSWGVZQ" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
         </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Extendable ceiling fan microfiber duster</h3>
+          <p class="thp-product-desc">Cleans dusty fan blades and high corners without dragging out a step stool.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0CDKMD1QB?tag=trustedhomepr-20" data-amazon-asin="B0CDKMD1QB" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Extendable duster starter kit</h3>
+          <p class="thp-product-desc">Traps fine dust on blinds, shelves, and electronics in seconds.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B07DBCDCTX?tag=trustedhomepr-20" data-amazon-asin="B07DBCDCTX" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Zero scratch kitchen scrub sponges, 6 pack</h3>
+          <p class="thp-product-desc">Scrubs pots, counters, and sinks safely without scratching finishes.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0043P0IAK?tag=trustedhomepr-20" data-amazon-asin="B0043P0IAK" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Multipurpose kitchen cleanser, 2 pack</h3>
+          <p class="thp-product-desc">Polishes stainless sinks, stovetops, and tile backsplashes.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B07JGH35XZ?tag=trustedhomepr-20" data-amazon-asin="B07JGH35XZ" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">All purpose melamine eraser pads, 12 count</h3>
+          <p class="thp-product-desc">Lifts scuffs, grease, and soap scum with just water.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0FX5LB87M?tag=trustedhomepr-20" data-amazon-asin="B0FX5LB87M" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Toilet bowl brush and caddy kit</h3>
+          <p class="thp-product-desc">Keeps bathroom bowls clean with disposable or easy rinse scrubbing heads.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B07872QNMJ?tag=trustedhomepr-20" data-amazon-asin="B07872QNMJ" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Crevice cleaning brush set, 11 pieces</h3>
+          <p class="thp-product-desc">Gets into tight window tracks, faucet bases, and appliance seams.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0D41JFYRR?tag=trustedhomepr-20" data-amazon-asin="B0D41JFYRR" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Electric spin scrubber with long handle</h3>
+          <p class="thp-product-desc">Takes the elbow grease out of scrubbing tubs, showers, and tile floors.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0B7RSV894?tag=trustedhomepr-20" data-amazon-asin="B0B7RSV894" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+      </div>
+      <div class="thp-products-footer">
+        <a class="thp-products-search" href="https://www.amazon.com/s?k=home%20cleaning%20supplies%20duster%20scrub%20sponge%20bathroom%20kitchen&amp;tag=trustedhomepr-20" target="_blank" rel="sponsored noopener noreferrer">Shop all on Amazon</a>
       </div>
       <p class="thp-products-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
@@ -464,6 +510,6 @@
   <script src="/thp-city-switcher.js?v=20261228css" defer></script>
   <script src="/pwa.js" defer></script>
   <script src="/thp-meta.js" defer></script>
-  <script src="/thp-amazon-config.js?v=20261228annual" defer></script>
+  <script src="/thp-amazon-config.js?v=20261228amz2" defer></script>
 </body>
 </html>

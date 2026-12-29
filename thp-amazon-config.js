@@ -1,17 +1,19 @@
 /* Single source of truth for Trusted Home Pros Amazon Associates Tracking ID.
    The product links in the static HTML already include ?tag=trustedhomepr-20, so they
    work without JavaScript. This script keeps every product link consistent with the
-   Tracking ID below (or with window.THP_AMAZON_TAG if a page sets it). */
+   Tracking ID below (or with window.THP_AMAZON_TAG if a page sets it) and manages the
+   progressive "See more" toggle for trade product sections. */
 (function () {
   var tag = (typeof window.THP_AMAZON_TAG === 'string' && window.THP_AMAZON_TAG)
     ? window.THP_AMAZON_TAG
     : 'trustedhomepr-20';
   window.THP_AMAZON_TAG = tag;
 
-  function applyAmazonTag() {
+  function applyAmazonTag(root) {
     var activeTag = (typeof window.THP_AMAZON_TAG === 'string') ? window.THP_AMAZON_TAG.trim() : '';
     if (!activeTag) return;
-    var links = document.querySelectorAll('a[data-amazon-asin]');
+    var scope = root || document;
+    var links = scope.querySelectorAll('a[data-amazon-asin]');
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
       var asin = a.getAttribute('data-amazon-asin');
@@ -20,6 +22,43 @@
     }
   }
 
+  function initProductToggles(root) {
+    var scope = root || document;
+    var sections = scope.querySelectorAll ? scope.querySelectorAll('section.thp-products') : [];
+    var list = [];
+    if (scope.matches && scope.matches('section.thp-products')) list.push(scope);
+    for (var i = 0; i < sections.length; i++) list.push(sections[i]);
+
+    for (var j = 0; j < list.length; j++) {
+      var section = list[j];
+      var grid = section.querySelector('.thp-products-grid');
+      var btn = section.querySelector('.thp-products-toggle');
+      var extras = section.querySelectorAll('.thp-product-extra');
+      if (!grid || !btn || !extras.length) continue;
+      if (btn.getAttribute('data-thp-bound') === 'true') continue;
+      btn.setAttribute('data-thp-bound', 'true');
+
+      grid.setAttribute('data-thp-collapsed', 'true');
+      btn.hidden = false;
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = 'See more';
+
+      (function (g, b) {
+        b.addEventListener('click', function () {
+          var collapsed = g.getAttribute('data-thp-collapsed') === 'true';
+          if (collapsed) {
+            g.removeAttribute('data-thp-collapsed');
+            b.setAttribute('aria-expanded', 'true');
+            b.textContent = 'Show fewer';
+          } else {
+            g.setAttribute('data-thp-collapsed', 'true');
+            b.setAttribute('aria-expanded', 'false');
+            b.textContent = 'See more';
+          }
+        });
+      })(grid, btn);
+    }
+  }
 
   // Reuse the product section already published on each trade page.
   var productCache = Object.create(null);
@@ -62,12 +101,13 @@
         if (mine !== revision || !section) return;
         var copy = document.importNode(section, true);
         copy.setAttribute('data-thp-dynamic-products', state.trade);
-        Array.prototype.forEach.call(copy.querySelectorAll('.thp-product-link'), function (a) {
+        Array.prototype.forEach.call(copy.querySelectorAll('.thp-product-link, .thp-products-search'), function (a) {
           a.setAttribute('target', '_blank');
           a.setAttribute('rel', 'sponsored noopener noreferrer');
         });
+        initProductToggles(copy);
         state.after.insertAdjacentElement('afterend', copy);
-        applyAmazonTag();
+        applyAmazonTag(copy);
       });
     }
     if (productCache[state.url] || !state.delay) insert();
@@ -95,9 +135,14 @@
     return cityMaps[home];
   };
 
+  function boot() {
+    applyAmazonTag(document);
+    initProductToggles(document);
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', applyAmazonTag);
+    document.addEventListener('DOMContentLoaded', boot);
   } else {
-    applyAmazonTag();
+    boot();
   }
 })();

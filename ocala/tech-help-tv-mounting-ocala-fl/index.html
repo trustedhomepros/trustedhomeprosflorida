@@ -28,7 +28,7 @@
   </script>
   <script src="/rotate.js"></script>
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/thp-brand.css?v=20261228css">
+  <link rel="stylesheet" href="/thp-brand.css?v=20261228amz2">
   <link rel="stylesheet" href="/thp-tw.css?v=20261228css">
   <link rel="stylesheet" href="/thp-city-switcher.css?v=20261228css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -277,9 +277,12 @@
   </section>
   <section id="helpful-products" class="thp-products max-w-3xl mx-auto px-4 pb-8" aria-labelledby="thpProductsTitle">
     <div class="thp-products-box">
-      <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+      <div class="thp-products-head">
+        <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+        <button type="button" class="thp-products-toggle" aria-expanded="false" aria-controls="thpProductsGrid" hidden>See more</button>
+      </div>
       <p class="thp-products-intro">Everyday cables, remotes, and organizers for a cleaner TV setup.</p>
-      <div class="thp-products-grid">
+      <div id="thpProductsGrid" class="thp-products-grid">
         <article class="thp-product-item">
           <h3 class="thp-product-name">Cable management kit</h3>
           <p class="thp-product-desc">Bundles and hides loose TV and power cords for a neater look.</p>
@@ -295,6 +298,49 @@
           <p class="thp-product-desc">Simple backup remote that works with most major TV brands.</p>
           <a class="thp-product-link" href="https://www.amazon.com/dp/B08JQRSR3Q?tag=trustedhomepr-20" data-amazon-asin="B08JQRSR3Q" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
         </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Full motion TV wall mount, 32 to 70 inch</h3>
+          <p class="thp-product-desc">Swivels and tilts for comfortable viewing from any chair in the living room.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B00SFSU53G?tag=trustedhomepr-20" data-amazon-asin="B00SFSU53G" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Paintable wall TV cord hider kit</h3>
+          <p class="thp-product-desc">Conceals dangling TV power and HDMI cables neatly along the wall.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B086CCHYL3?tag=trustedhomepr-20" data-amazon-asin="B086CCHYL3" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Wall mount surge protector power strip</h3>
+          <p class="thp-product-desc">Protects TVs, streaming boxes, and soundbars from Florida lightning surges.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B07VXXCS9N?tag=trustedhomepr-20" data-amazon-asin="B07VXXCS9N" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Dual band WiFi range extender</h3>
+          <p class="thp-product-desc">Eliminates streaming dead zones in back bedrooms and Florida rooms.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B08RHD97QY?tag=trustedhomepr-20" data-amazon-asin="B08RHD97QY" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Streak free TV and monitor cleaner kit</h3>
+          <p class="thp-product-desc">Safely removes dust and smudges from flat screen TVs and tablets.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B01054S5FM?tag=trustedhomepr-20" data-amazon-asin="B01054S5FM" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Adhesive cable management clips, 50 pack</h3>
+          <p class="thp-product-desc">Routes router, charger, and speaker cords neatly behind consoles.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B07RQCXCR2?tag=trustedhomepr-20" data-amazon-asin="B07RQCXCR2" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Five outlet wall extender with USB ports</h3>
+          <p class="thp-product-desc">Adds protected outlets and USB charging behind media cabinets.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B08R6S1M1K?tag=trustedhomepr-20" data-amazon-asin="B08R6S1M1K" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Magnetic 9 inch torpedo level</h3>
+          <p class="thp-product-desc">Makes sure TV wall brackets and soundbar mounts hang perfectly straight.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B08GJ9XB5C?tag=trustedhomepr-20" data-amazon-asin="B08GJ9XB5C" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+      </div>
+      <div class="thp-products-footer">
+        <a class="thp-products-search" href="https://www.amazon.com/s?k=TV%20wall%20mount%20cord%20hider%20surge%20protector%20WiFi%20extender&amp;tag=trustedhomepr-20" target="_blank" rel="sponsored noopener noreferrer">Shop all on Amazon</a>
       </div>
       <p class="thp-products-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
@@ -425,6 +471,6 @@
   <script src="/thp-city-switcher.js?v=20261228css" defer></script>
   <script src="/pwa.js" defer></script>
   <script src="/thp-meta.js" defer></script>
-  <script src="/thp-amazon-config.js?v=20261228annual" defer></script>
+  <script src="/thp-amazon-config.js?v=20261228amz2" defer></script>
 </body>
 </html>

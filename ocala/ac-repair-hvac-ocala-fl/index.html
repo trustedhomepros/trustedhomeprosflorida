@@ -28,7 +28,7 @@
   </script>
   <script src="/rotate.js"></script>
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/thp-brand.css?v=20261228css">
+  <link rel="stylesheet" href="/thp-brand.css?v=20261228amz2">
   <link rel="stylesheet" href="/thp-tw.css?v=20261228css">
   <link rel="stylesheet" href="/thp-city-switcher.css?v=20261228css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -250,9 +250,12 @@
   </section>
   <section id="helpful-products" class="thp-products max-w-3xl mx-auto px-4 pb-8" aria-labelledby="thpProductsTitle">
     <div class="thp-products-box">
-      <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+      <div class="thp-products-head">
+        <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+        <button type="button" class="thp-products-toggle" aria-expanded="false" aria-controls="thpProductsGrid" hidden>See more</button>
+      </div>
       <p class="thp-products-intro">A few simple items to help keep your AC running smoothly between service visits.</p>
-      <div class="thp-products-grid">
+      <div id="thpProductsGrid" class="thp-products-grid">
         <article class="thp-product-item">
           <h3 class="thp-product-name">MERV 11 pleated AC filter (16x20x1, 4 pack)</h3>
           <p class="thp-product-desc">Helps trap dust and allergens; check your filter size before ordering.</p>
@@ -268,6 +271,49 @@
           <p class="thp-product-desc">Tracks indoor temperature and humidity alongside outdoor conditions.</p>
           <a class="thp-product-link" href="https://www.amazon.com/dp/B06XKH666P?tag=trustedhomepr-20" data-amazon-asin="B06XKH666P" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
         </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Foaming AC evaporator coil cleaner</h3>
+          <p class="thp-product-desc">Cleans dust and buildup off indoor AC coils without rinsing.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B00DM8KQ3I?tag=trustedhomepr-20" data-amazon-asin="B00DM8KQ3I" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Programmable digital thermostat</h3>
+          <p class="thp-product-desc">Lets you set daily cooling schedules to keep indoor temps steady.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B001FWZ7IW?tag=trustedhomepr-20" data-amazon-asin="B001FWZ7IW" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Digital indoor humidity monitor</h3>
+          <p class="thp-product-desc">Shows room temperature and humidity so you can spot damp air early.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B01H1R0K68?tag=trustedhomepr-20" data-amazon-asin="B01H1R0K68" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">AC drain line vacuum adapter</h3>
+          <p class="thp-product-desc">Connects a wet dry vacuum to clear clogs in your condensate drain line.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0DD9NLTDR?tag=trustedhomepr-20" data-amazon-asin="B0DD9NLTDR" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">AC condenser fin comb and brush</h3>
+          <p class="thp-product-desc">Gently straightens bent fins and clears lint from outdoor AC coils.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B07WMW31P2?tag=trustedhomepr-20" data-amazon-asin="B07WMW31P2" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Foam pipe insulation sleeves, 6 ft</h3>
+          <p class="thp-product-desc">Wraps exposed AC lines to help reduce sweating and energy loss.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0CJXFLQV5?tag=trustedhomepr-20" data-amazon-asin="B0CJXFLQV5" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Cut to fit air vent filter roll</h3>
+          <p class="thp-product-desc">Traps extra dust at floor and wall registers between AC filter changes.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B089R1MYRK?tag=trustedhomepr-20" data-amazon-asin="B089R1MYRK" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Smart air register booster fan</h3>
+          <p class="thp-product-desc">Helps pull more cool air into rooms that feel warmer than the rest of the house.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0792R5KJF?tag=trustedhomepr-20" data-amazon-asin="B0792R5KJF" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+      </div>
+      <div class="thp-products-footer">
+        <a class="thp-products-search" href="https://www.amazon.com/s?k=AC%20HVAC%20home%20maintenance%20filter%20drain%20cleaner%20thermostat&amp;tag=trustedhomepr-20" target="_blank" rel="sponsored noopener noreferrer">Shop all on Amazon</a>
       </div>
       <p class="thp-products-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
@@ -404,6 +450,6 @@
   <script src="/thp-city-switcher.js?v=20261228css" defer></script>
   <script src="/pwa.js" defer></script>
   <script src="/thp-meta.js" defer></script>
-  <script src="/thp-amazon-config.js?v=20261228annual" defer></script>
+  <script src="/thp-amazon-config.js?v=20261228amz2" defer></script>
 </body>
 </html>

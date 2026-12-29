@@ -26,7 +26,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://trustedhomeprosflorida.com/#website","url":"https://trustedhomeprosflorida.com/","name":"Trusted Home Pros"},{"@type":"Organization","@id":"https://trustedhomeprosflorida.com/#org","name":"Trusted Home Pros","url":"https://trustedhomeprosflorida.com/","logo":"https://trustedhomeprosflorida.com/logo.png","email":"info@trustedhomeprosflorida.com","sameAs":["https://www.facebook.com/trustedhomeprosfl"],"address":{"@type":"PostalAddress","streetAddress":"2518 Burnsed Blvd, Ste 104","addressLocality":"The Villages","addressRegion":"FL","postalCode":"32163","addressCountry":"US"}},{"@type":"CollectionPage","@id":"https://trustedhomeprosflorida.com/generators-the-villages-fl/#page","url":"https://trustedhomeprosflorida.com/generators-the-villages-fl/","name":"Generator Installation in The Villages and surrounding areas | Trusted Home Pros","description":"Find vetted generator installation and service companies serving The Villages and surrounding areas. Compare local listings, with paid placements shown first.","isPartOf":{"@id":"https://trustedhomeprosflorida.com/#website"},"about":{"@type":"ProfessionalService","name":"Generator Installation","areaServed":[{"@type":"Place","name":"The Villages, FL"},{"@type":"Place","name":"Lady Lake, FL"},{"@type":"Place","name":"Wildwood, FL"},{"@type":"Place","name":"Summerfield, FL"},{"@type":"Place","name":"Fruitland Park, FL"},{"@type":"Place","name":"Leesburg, FL"},{"@type":"Place","name":"Oxford, FL"}]},"mainEntity":{"@id":"https://trustedhomeprosflorida.com/generators-the-villages-fl/#list"},"breadcrumb":{"@id":"https://trustedhomeprosflorida.com/generators-the-villages-fl/#breadcrumb"}},{"@type":"ItemList","@id":"https://trustedhomeprosflorida.com/generators-the-villages-fl/#list","name":"Generator Installation in The Villages and surrounding areas","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"HomeAndConstructionBusiness","@id":"https://trustedhomeprosflorida.com/?pro=generx-generators-ocala-generac-dealer#business","name":"GenerX Generators Ocala | Generac Dealer","url":"https://trustedhomeprosflorida.com/?pro=generx-generators-ocala-generac-dealer","telephone":"+13525817008","areaServed":{"@type":"Place","name":"The Villages, FL"},"address":{"@type":"PostalAddress","addressRegion":"FL","addressCountry":"US","addressLocality":"Ocala"}}},{"@type":"ListItem","position":2,"item":{"@type":"HomeAndConstructionBusiness","@id":"https://trustedhomeprosflorida.com/?pro=sun-state-power-llc#business","name":"Sun State Power LLC","url":"https://trustedhomeprosflorida.com/?pro=sun-state-power-llc","telephone":"+13525613621","areaServed":{"@type":"Place","name":"The Villages, FL"},"address":{"@type":"PostalAddress","addressRegion":"FL","addressCountry":"US","addressLocality":"Summerfield"}}}]},{"@type":"BreadcrumbList","@id":"https://trustedhomeprosflorida.com/generators-the-villages-fl/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://trustedhomeprosflorida.com/"},{"@type":"ListItem","position":2,"name":"Generator Installation","item":"https://trustedhomeprosflorida.com/generators-the-villages-fl/"}]},{"@type":"FAQPage","@id":"https://trustedhomeprosflorida.com/generators-the-villages-fl/#faq","mainEntity":[{"@type":"Question","name":"How do I find generator installation in The Villages?","acceptedAnswer":{"@type":"Answer","text":"Check Trusted Home Pros, they do the vetting. This page lists local companies serving The Villages and surrounding areas, including nearby towns like Lady Lake, Wildwood, Summerfield, Fruitland Park, Leesburg and Oxford."}},{"@type":"Question","name":"What does Trusted Home Pros check before listing a business?","acceptedAnswer":{"@type":"Answer","text":"Every business, free or paid, is checked with our 6-Point Vetting System: Florida business registration, state license checks for licensed trades, BBB standing and complaints, local service area and phone, customer review track record, and ongoing re-checks. Listings are checked regularly."}},{"@type":"Question","name":"Are paid listings held to the same standards?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every business, free or paid, is checked against the same standards, and paying for a listing never exempts a business from them."}},{"@type":"Question","name":"What should I ask before I hire?","acceptedAnswer":{"@type":"Answer","text":"Storms and power outages are part of life in Florida, which is why many homeowners look at a standby generator. Installation involves electrical and sometimes gas work, so it is worth choosing a licensed company and asking which brands they service."}},{"@type":"Question","name":"Which companies are listed on this page?","acceptedAnswer":{"@type":"Answer","text":"GenerX Generators Ocala | Generac Dealer, Sun State Power LLC."}}]}]}</script>
   <script src="/rotate.js"></script>
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/thp-brand.css?v=20261228css">
+  <link rel="stylesheet" href="/thp-brand.css?v=20261228amz2">
   <link rel="stylesheet" href="/thp-tw.css?v=20261228css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
@@ -173,9 +173,12 @@
   </section>
   <section id="helpful-products" class="thp-products max-w-3xl mx-auto px-4 pb-8" aria-labelledby="thpProductsTitle">
     <div class="thp-products-box">
-      <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+      <div class="thp-products-head">
+        <h2 id="thpProductsTitle" class="thp-products-title">Helpful products for your home</h2>
+        <button type="button" class="thp-products-toggle" aria-expanded="false" aria-controls="thpProductsGrid" hidden>See more</button>
+      </div>
       <p class="thp-products-intro">Important safety and upkeep items for portable and backup generators.</p>
-      <div class="thp-products-grid">
+      <div id="thpProductsGrid" class="thp-products-grid">
         <article class="thp-product-item">
           <h3 class="thp-product-name">Battery carbon monoxide alarm</h3>
           <p class="thp-product-desc">Essential indoor safety backup whenever a portable generator runs outside. Never run a generator indoors or in a garage.</p>
@@ -191,6 +194,49 @@
           <p class="thp-product-desc">Helps keep stored generator fuel fresh between hurricane seasons.</p>
           <a class="thp-product-link" href="https://www.amazon.com/dp/B000JJHNAW?tag=trustedhomepr-20" data-amazon-asin="B000JJHNAW" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
         </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Heavy duty 30 amp generator power cord</h3>
+          <p class="thp-product-desc">Connects a portable generator to an inlet box or transfer switch safely.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B008DIZYJS?tag=trustedhomepr-20" data-amazon-asin="B008DIZYJS" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Five gallon safety gas can</h3>
+          <p class="thp-product-desc">Heavy duty red safety fuel can for storing generator gasoline.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B00004Y75M?tag=trustedhomepr-20" data-amazon-asin="B00004Y75M" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Battery powered fuel transfer siphon pump</h3>
+          <p class="thp-product-desc">Moves gas from cans into your generator tank without heavy lifting or spills.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B08L5PFST5?tag=trustedhomepr-20" data-amazon-asin="B08L5PFST5" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Flexible oil change funnel with hose</h3>
+          <p class="thp-product-desc">Reaches tight generator oil fill ports cleanly without dripping.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B09NRZTG14?tag=trustedhomepr-20" data-amazon-asin="B09NRZTG14" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Heavy duty outdoor extension cord, 50 ft</h3>
+          <p class="thp-product-desc">Weather resistant cord for running essential appliances during an outage.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B09TGQYRYT?tag=trustedhomepr-20" data-amazon-asin="B09TGQYRYT" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Smart 12V battery charger and maintainer</h3>
+          <p class="thp-product-desc">Keeps electric start generator batteries charged and ready for storm season.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B07W46BX31?tag=trustedhomepr-20" data-amazon-asin="B07W46BX31" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Combination smoke and carbon monoxide alarm</h3>
+          <p class="thp-product-desc">Extra peace of mind inside the home whenever backup power is running.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0CY2ZPPJL?tag=trustedhomepr-20" data-amazon-asin="B0CY2ZPPJL" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+        <article class="thp-product-item thp-product-extra">
+          <h3 class="thp-product-name">Collapsible LED emergency lanterns</h3>
+          <p class="thp-product-desc">Bright rechargeable backup light while setting up or refueling at night.</p>
+          <a class="thp-product-link" href="https://www.amazon.com/dp/B0915B6X66?tag=trustedhomepr-20" data-amazon-asin="B0915B6X66" target="_blank" rel="sponsored noopener noreferrer">View on Amazon<br>(paid link)</a>
+        </article>
+      </div>
+      <div class="thp-products-footer">
+        <a class="thp-products-search" href="https://www.amazon.com/s?k=portable%20generator%20extension%20cord%20gas%20can%20cover%20maintenance&amp;tag=trustedhomepr-20" target="_blank" rel="sponsored noopener noreferrer">Shop all on Amazon</a>
       </div>
       <p class="thp-products-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
@@ -320,6 +366,6 @@
 
   <script src="/pwa.js" defer></script>
   <script src="/thp-city-switcher.js?v=20261228css" defer></script>
-  <script src="/thp-amazon-config.js?v=20261228annual" defer></script>
+  <script src="/thp-amazon-config.js?v=20261228amz2" defer></script>
 </body>
 </html>
