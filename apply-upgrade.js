@@ -274,6 +274,13 @@
       next.value = FREE_THANKS;
       return { mode: 'review' };
     }
+    if (FREE_MONTH_OFFER && needs.paid) {
+      setBox('review', 'You came from our free month card. Submit this form and we will review your application. If your business is approved, we will send you a private free month checkout link. Nothing is charged now.');
+      path.value = 'review';
+      result.value = 'free_month_offer';
+      next.value = thanksStatusUrl('review');
+      return { mode: 'review' };
+    }
     if (needs.alwaysReview) {
       setBox('review', 'The 3+ Trades plan is subject to approval. Submit this form and we will review your request before any payment is taken.');
       path.value = 'review';
@@ -534,7 +541,26 @@
     }
   }
 
+  // Free month card: apply.html?offer=freemonth records the offer in the submission so we know the applicant came from the card.
+  var FREE_MONTH_OFFER = (new URLSearchParams(location.search).get('offer') || '').toLowerCase() === 'freemonth';
+  function setupFreeMonthOffer() {
+    if (!FREE_MONTH_OFFER) return;
+    var form = document.getElementById('applyForm');
+    if (!form) return;
+    var input = form.querySelector('input[name="offer"]');
+    if (!input) {
+      input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = 'offer';
+      form.appendChild(input);
+    }
+    input.value = 'freemonth';
+    var subject = form.querySelector('input[name="_subject"]');
+    if (subject && subject.value.indexOf('free month') === -1) subject.value = subject.value + ' (free month card)';
+  }
+
   function init() {
+    setupFreeMonthOffer();
     var plan = new URLSearchParams(location.search).get('plan');
     var sel = document.getElementById('desired_plan');
     var billing = document.getElementById('billing_period');

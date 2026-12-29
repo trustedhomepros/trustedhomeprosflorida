@@ -152,6 +152,28 @@
       var sub = document.getElementById('thanksSub');
       var body = document.getElementById('thanksBody');
       if (!title || !sub || !body) return;
+      if (status === 'trial') {
+        var trialPlans = {
+          '1trade': ['Featured, 1 Trade', '$129'],
+          '2trade': ['Featured, 2 Trades', '$179'],
+          '2trades': ['Featured, 2 Trades', '$179'],
+          '3plus': ['Featured, 3+ Trades', '$199']
+        };
+        var tp = params.get('plan');
+        var tpInfo = Object.prototype.hasOwnProperty.call(trialPlans, tp) ? trialPlans[tp] : null;
+        var linkStyle = 'color:#0A524A;text-decoration:underline;font-weight:600';
+        var priceText = tpInfo
+          ? 'at <strong>' + tpInfo[1] + ' per month</strong>'
+          : 'at your plan price: <strong>$129 per month</strong> for 1 Trade, <strong>$179 per month</strong> for 2 Trades, or <strong>$199 per month</strong> for 3+ Trades';
+        document.title = 'Your Free Month Has Started \u2022 Trusted Home Pros';
+        title.textContent = 'Your Free Month Has Started';
+        sub.textContent = tpInfo ? tpInfo[0] + ': first month free' : 'Featured: first month free';
+        body.innerHTML = '<p class="text-xl mb-4">Thank you! Your free month of Featured has started, and nothing was charged today.</p>' +
+          '<p class="text-lg text-[#2B2E2A] mb-4">Billing starts 30 days after signup ' + priceText + ', and your plan then renews monthly until you cancel.</p>' +
+          '<p class="text-lg text-[#2B2E2A] mb-4">To cancel before day 30 at no charge, email <a href="mailto:info@trustedhomeprosflorida.com" style="' + linkStyle + '">info@trustedhomeprosflorida.com</a> or call <a href="tel:+13528256754" style="' + linkStyle + '">(352) 825-6754</a>. If you cancel before day 30, you pay nothing.</p>' +
+          '<p class="text-lg text-[#2B2E2A] mb-8">Questions about your listing? Contact us the same way. See our <a href="terms.html" style="' + linkStyle + '">Terms</a> for details.</p>';
+        return;
+      }
       if (status === 'review') {
         title.textContent = 'Request received';
         sub.textContent = 'Your request is being reviewed';
