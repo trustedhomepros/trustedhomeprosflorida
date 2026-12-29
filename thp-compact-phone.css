@@ -1,0 +1,202 @@
+/* Compact layout preview: phones only. */
+@media (max-width: 480px) {
+  body { font-size: 16px; line-height: 1.45; }
+
+  /* Header and navigation */
+  body > nav.sticky.top-0 { padding: 8px 10px; }
+  body > nav.sticky.top-0 > div.max-w-6xl { row-gap: 6px; column-gap: 8px; }
+  body > nav.sticky.top-0 a[aria-label="Trusted Home Pros home"] { gap: 6px; min-height: 44px; }
+  body > nav.sticky.top-0 a[aria-label="Trusted Home Pros home"] > svg { width: 36px; height: 36px; flex: none; }
+  body > nav.sticky.top-0 .text-2xl { font-size: 20px; line-height: 24px; }
+  body > nav.sticky.top-0 .thp-loc-pill { min-height: 44px; padding: 6px 8px; gap: 4px; font-size: 14px; box-sizing: border-box; }
+  body > nav.sticky.top-0 .thp-specials-btn {
+    box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 6px 8px; font-size: 15px; gap: 4px; white-space: nowrap;
+  }
+  body > nav.sticky.top-0 > div.max-w-6xl > div.flex.items-center { gap: 4px; }
+  body > nav.sticky.top-0 a[href$="get-listed.html"] {
+    box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 6px 8px; font-size: 15px; line-height: 1.2; text-align: center;
+  }
+  body > nav.sticky.top-0 button[aria-label="Open menu"],
+  body > nav.sticky.top-0 button[onclick="toggleMenu()"] {
+    box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; min-width: 44px; height: 44px; margin: 0; padding: 0; font-size: 26px;
+  }
+
+  /* Two compact rows; each row sizes its own items independently */
+  body > nav.sticky.top-0 > div.max-w-6xl:has(> .thp-specials-btn):has(> div > button[onclick="toggleMenu()"]) {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    column-gap: 5px; row-gap: 0;
+  }
+  body > nav.sticky.top-0 > div.max-w-6xl:has(> .thp-specials-btn):has(> div > button[onclick="toggleMenu()"]) > :is(p, a:not(.thp-specials-btn)) { order: 1; flex: 0 0 auto; }
+  body > nav.sticky.top-0 > div.max-w-6xl:has(> .thp-specials-btn):has(> div > button[onclick="toggleMenu()"]) a[aria-label="Trusted Home Pros home"] .leading-none > span:last-child { letter-spacing: .24em; }
+  body > nav.sticky.top-0 > div.max-w-6xl:has(> .thp-specials-btn):has(> div > button[onclick="toggleMenu()"]) > .thp-loc-wrap { order: 2; margin-left: auto; flex: 0 0 auto; }
+  body > nav.sticky.top-0 > div.max-w-6xl:has(> .thp-specials-btn):has(> div > button[onclick="toggleMenu()"]) > div:has(> button[onclick="toggleMenu()"]) { display: contents; }
+  body > nav.sticky.top-0 > div.max-w-6xl:has(> .thp-specials-btn):has(> div > button[onclick="toggleMenu()"]) button[onclick="toggleMenu()"] { order: 3; flex: 0 0 44px; }
+  body > nav.sticky.top-0 > div.max-w-6xl:has(> .thp-specials-btn):has(> div > button[onclick="toggleMenu()"])::after { content: ""; order: 4; flex: 0 0 100%; height: 0; }
+  body > nav.sticky.top-0 > div.max-w-6xl:has(> .thp-specials-btn):has(> div > button[onclick="toggleMenu()"]) > .thp-specials-btn { order: 5; flex: 1 1 auto; margin: 6px 0 0; }
+  body > nav.sticky.top-0 > div.max-w-6xl:has(> .thp-specials-btn):has(> div > button[onclick="toggleMenu()"]) > div > a[href$="get-listed.html"] { order: 6; flex: 1 1 auto; margin: 6px 0 0; white-space: nowrap; }
+
+  /* Homepage hero */
+  body .thp-hero .thp-hero-inner { padding: 14px 14px; }
+  body .thp-hero .thp-wordmark .t1 { font-size: 34px; line-height: 1; letter-spacing: .12em; padding-left: .12em; }
+  body .thp-hero .thp-wordmark .t2 { font-size: 16px; line-height: 1.1; margin-top: 4px; }
+  body .thp-hero .thp-rule { margin: 8px auto; }
+  body .thp-hero .thp-tagline { font-size: 16px; line-height: 1.35; }
+  body .thp-hero h2 { font-size: 23px; line-height: 1.2; margin-top: 10px; margin-bottom: 6px; }
+  body .thp-hero .thp-sub { font-size: 16px; line-height: 1.35; margin-bottom: 12px; }
+  /* Keep the smaller hero text legible against the photo */
+  body .thp-hero :is(.thp-tagline, .thp-sub) { text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 1px 10px rgba(0,0,0,.9); }
+  body .thp-hero .thp-search-row { align-items: stretch; }
+  body .thp-hero input#searchInput { height: 44px; min-height: 44px; box-sizing: border-box; font-size: 16px; line-height: 1.25; }
+  body .thp-hero .thp-cta-search { height: 44px; min-height: 44px; font-size: 15px; line-height: 1.2; }
+  body .thp-hero .thp-hero-cta {
+    display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+    min-height: 44px; margin-top: 8px; padding: 6px 16px; font-size: 15px; line-height: 1.2;
+  }
+  body .thp-hero .thp-follow-hero { margin-top: 4px; }
+  body .thp-hero .thp-follow-label { font-size: 15px; line-height: 1.3; }
+
+  /* Inner-page banners */
+  body main .thp-banner { padding-top: 16px; padding-bottom: 16px; }
+  html body #main-content .thp-banner h1 { font-size: 23px; line-height: 1.2; margin-bottom: 8px; }
+  body main .thp-banner .thp-crumb { margin-bottom: 4px; }
+  body main .thp-banner p.thp-trade-intro,
+  body main .thp-banner .thp-top-line.thp-trade-intro { padding: 8px 12px; }
+  body main .thp-banner p:not(.thp-crumb):not(.thp-top-line p):is(.text-lg,.text-xl,.text-base) { font-size: 16px; line-height: 1.4; }
+
+  /* Generic vertical spacing in main content */
+  body main :is(.mt-2,.mt-3) { margin-top: 6px; }
+  body main .mt-4 { margin-top: 10px; }
+  body main .mt-5 { margin-top: 12px; }
+  body main .mt-6 { margin-top: 14px; }
+  body main .mt-7 { margin-top: 14px; }
+  body main .mt-8 { margin-top: 18px; }
+  body main .mt-10 { margin-top: 22px; }
+  body main .mt-12 { margin-top: 26px; }
+  body main :is(.mb-2,.mb-3) { margin-bottom: 6px; }
+  body main .mb-4 { margin-bottom: 10px; }
+  body main .mb-5 { margin-bottom: 12px; }
+  body main .mb-6 { margin-bottom: 14px; }
+  body main .mb-8 { margin-bottom: 18px; }
+  body main .my-4 { margin-top: 10px; margin-bottom: 10px; }
+  body main .my-6 { margin-top: 14px; margin-bottom: 14px; }
+  body main .my-8 { margin-top: 18px; margin-bottom: 18px; }
+  body main .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 8px; }
+  body main .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 10px; }
+  body main .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 12px; }
+
+  body main :is(.py-6) { padding-top: 16px; padding-bottom: 16px; }
+  body main :is(.py-8,.py-10) { padding-top: 20px; padding-bottom: 20px; }
+  body main :is(.py-12,.py-14,.py-16) { padding-top: 28px; padding-bottom: 28px; }
+  body main .pt-4 { padding-top: 12px; }
+  body main .pt-8 { padding-top: 18px; }
+  body main .pt-10 { padding-top: 22px; }
+  body main .pb-6 { padding-bottom: 16px; }
+  body main .pb-8 { padding-bottom: 20px; }
+  body main :is(.pb-10,.pb-12,.pb-16) { padding-bottom: 24px; }
+  body main section#howWeVet { padding-top: 14px; padding-bottom: 14px; }
+
+  body main :is(div,section):is(.gap-3) { gap: 8px; }
+  body main :is(div,section):is(.gap-3\.5,.gap-4) { gap: 10px; }
+  body main :is(div,section):is(.gap-5,.gap-6,.gap-8) { gap: 12px; }
+
+  /* Headings and body text */
+  html body main h1.thp-trade-h1, html body #main-content h1 { font-size: 23px; line-height: 1.2; }
+  html body #main-content h2 { font-size: 21px; line-height: 1.25; }
+  body main :is(h3.text-3xl,h3.text-2xl,h3.text-xl,#sectionTitle,#findYourProTitle) { font-size: 21px; line-height: 1.25; }
+  body main #howWeVet .thp6-title { font-size: 21px; line-height: 1.25; margin-bottom: 4px; }
+  body main #howWeVet .thp6-sub { font-size: 16px; line-height: 1.4; margin-bottom: 10px; }
+  body main p:is(.text-lg,.text-xl,.text-2xl) { font-size: 16px; line-height: 1.4; }
+  body main p:is(.text-base):not(.thp-banner .thp-top-line p) { font-size: 16px; line-height: 1.4; }
+  body main h4.text-xl { font-size: 18px; line-height: 1.3; }
+
+  /* Cards: preserve the Featured design */
+  html body #main-content .card { padding: 14px; }
+  html body #main-content .featured-card { padding: 14px; }
+  html body #main-content .featured-card :is(h2,h4) { font-size: 22px; line-height: 1.2; }
+  body main .card:not(.featured-card) :is(h2,h3,h4) { font-size: 20px; line-height: 1.25; }
+  body main .featured-card .thp-logo-box { width: 120px; height: 64px; padding: 6px; }
+  body main .featured-card img.object-contain,
+  body main .featured-card div.h-24.w-40 { width: 120px; height: 64px; }
+  body main .featured-card img.thp-logo-img { width: 100%; height: 100%; }
+  body main .featured-card .featured-badge .thp-seal { width: 28px; height: 28px; }
+  body main .card p.rounded-2xl { padding: 10px; line-height: 1.4; }
+  body main .card .pt-4 { padding-top: 10px; }
+
+  body main #findYourPro > div { padding-top: 18px; padding-bottom: 18px; }
+  body main #findYourPro input#findSearchInput { box-sizing: border-box; height: 44px; min-height: 44px; padding: 6px 10px; font-size: 16px; line-height: 1.25; }
+  body main #findYourPro button#findSearchBtn { box-sizing: border-box; min-height: 44px; padding: 6px 12px; font-size: 15px; line-height: 1.2; }
+  body main #findTradeLinks a { box-sizing: border-box; min-height: 44px; padding: 8px 12px; gap: 10px; font-size: 15px; line-height: 1.3; }
+  body main #findTradeLinks a > span.text-2xl { font-size: 20px; line-height: 1.2; }
+  body main #findTradeLinks, body main #categoryButtons { gap: 8px; }
+  body main section:has(#categoryButtons) { padding-top: 14px; padding-bottom: 14px; }
+  body main #categoryButtons a, body main .thp-view-all { min-height: 44px; }
+
+  /* Buttons */
+  body main :is(a,button):is(.py-3,.py-3\.5,.py-4,.py-2\.5,.py-2,.p-3,.p-4):not(.sr-only),
+  body main .card a[data-click-type="website"] {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    font-size: 15px;
+    line-height: 24px;
+  }
+  body main :is(a,button):is(.px-6,.px-8) { padding-left: 18px; padding-right: 18px; }
+  body main .card a.rounded-full:is(.px-4) { padding-left: 12px; padding-right: 12px; gap: 6px; }
+
+  /* Products and other shared content */
+  body main .thp-products { margin-top: 18px; margin-bottom: 20px; }
+  body .thp-products-box { padding: 14px; }
+  body .thp-products-grid { gap: 8px; }
+  body .thp-product-item { padding: 10px 12px; gap: 4px; }
+  body .thp-products-intro { margin-bottom: 10px; }
+  body .thp-products-disclosure { margin-top: 10px; }
+
+  /* Footer: retain bottom clearance for the chat button */
+  body > footer { padding-top: 24px; }
+  body > footer > div.mb-6 { margin-bottom: 16px; }
+  body > footer .mb-3 { margin-bottom: 8px; }
+  body > footer nav.my-4 { margin-top: 10px; margin-bottom: 10px; }
+
+  body .hamburger-menu { gap: .8rem; padding-top: 4rem; padding-bottom: 2rem; }
+
+  /* Trade titles and banners override the earlier shared page styles */
+  html body #main-content .thp-banner.thp-banner-compact { padding-top: 16px; padding-bottom: 16px; }
+  html body #main-content .thp-banner .thp-crumb { margin-bottom: 4px; }
+  body #main-content h2:not(.featured-card h2) { font-size: 21px; line-height: 1.25; }
+  html body #main-content .card:not(.featured-card) :is(h2,h3,h4) { font-size: 20px; line-height: 1.25; }
+  html body #main-content .thp-hero h2 { font-size: 23px; line-height: 1.2; margin-top: 10px; margin-bottom: 6px; }
+  body #main-content .thp-hero h1.thp-wordmark { font-size: 16px; line-height: 1; }
+  body #main-content .thp-banner h1 { font-size: 23px; line-height: 1.2; margin-bottom: 8px; }
+  body .thp-hero .thp-tagline,
+  body .thp-hero .thp-sub { text-wrap: balance; }
+
+  /* Keep the input and search pair aligned at every phone width */
+  body .thp-hero input#searchInput { padding-top: 0; padding-bottom: 0; }
+  body .thp-hero .thp-cta-search { padding-left: 0; padding-right: 0; }
+
+  /* Give other shared page containers slightly tighter inner spacing */
+  body #main-content :is(div,article,aside):is(.p-6,.p-8):not(.card) { padding: 16px; }
+  body #main-content :is(div,article,aside).p-5:not(.card) { padding: 14px; }
+
+  html body #main-content .featured-card img.object-contain,
+  html body #main-content .featured-card div.h-24.w-40 { width: 96px; height: 60px; }
+  html body #main-content .featured-card .thp-logo-box { width: 112px; height: 60px; padding: 6px; }
+  html body #main-content .featured-card img.thp-logo-img { width: 100%; height: 100%; }
+
+  body #main-content .card a[data-click-type="website"] { font-size: 15px; line-height: 22px; }
+
+  /* Keep input padding from increasing the compact search controls */
+  html body #main-content .thp-hero input#searchInput { padding-top: 0; padding-bottom: 0; }
+}
+
+/* Narrow phones: retain both labels and the decorative icon on one line */
+@media (max-width: 388px) {
+  body > nav.sticky.top-0 > div.max-w-6xl:has(> .thp-specials-btn):has(> div > button[onclick="toggleMenu()"]) > .thp-specials-btn,
+  body > nav.sticky.top-0 > div.max-w-6xl:has(> .thp-specials-btn):has(> div > button[onclick="toggleMenu()"]) > div > a[href$="get-listed.html"] {
+    font-size: 14px; padding-left: 5px; padding-right: 5px;
+  }
+}
