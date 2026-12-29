@@ -200,3 +200,166 @@
     font-size: 14px; padding-left: 5px; padding-right: 5px;
   }
 }
+
+/* Round 2: compact Featured cards, listing cards, and lower sections. Phones only. */
+@media (max-width: 480px) {
+  /* Homepage Featured: logo beside the name, badge on the name line */
+  html body #main-content #featuredShowcase > .featured-card {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: 10px;
+    row-gap: 0;
+    align-items: start;
+    padding: 12px;
+  }
+  html body #main-content #featuredShowcase > .featured-card > div.flex.items-center.gap-3 {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    width: 64px;
+    margin: 0;
+  }
+  html body #main-content #featuredShowcase > .featured-card .thp-logo-box,
+  html body #main-content #featuredShowcase > .featured-card > div.flex.items-center.gap-3 > div {
+    width: 64px !important;
+    height: 64px !important;
+    padding: 4px !important;
+    box-sizing: border-box;
+  }
+  html body #main-content #featuredShowcase > .featured-card > h4 {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 0;
+    font-size: 18px;
+    line-height: 1.25;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+  }
+  html body #main-content #featuredShowcase > .featured-card > p.text-base {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 6px;
+  }
+  html body #main-content #featuredShowcase > .featured-card > :is(div.flex.items-center.flex-wrap, p.text-sm, p.rounded-2xl, div.mt-auto) {
+    grid-column: 1 / -1;
+  }
+  html body #main-content .featured-card .featured-badge.thp-seal-badge {
+    font-size: 11px;
+    letter-spacing: .04em;
+  }
+  html body #main-content .featured-card .featured-badge .thp-seal {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Trade-page Featured: keep logo beside the name block */
+  html body #main-content .featured-card > div.flex.items-start {
+    flex-wrap: nowrap !important;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  html body #main-content .featured-card > div.flex.items-start > div:has(> h2) {
+    flex: 1 1 auto !important;
+    min-width: 0;
+  }
+  html body #main-content .featured-card > div.flex.items-start picture,
+  html body #main-content .featured-card > div.flex.items-start > img,
+  html body #main-content .featured-card img.object-contain,
+  html body #main-content .featured-card div.h-24.w-40 {
+    width: 64px !important;
+    height: 64px !important;
+    padding: 4px;
+    box-sizing: border-box;
+  }
+  html body #main-content .featured-card > div.flex.items-start h2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    margin-top: 0;
+    font-size: 18px;
+    line-height: 1.25;
+  }
+  html body #main-content .featured-card { padding: 12px; }
+
+  /* Review quote: two lines until Read more */
+  html body #main-content .thp-quote-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+  html body #main-content p.thp-quote-open .thp-quote-text {
+    display: inline;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    overflow: visible;
+  }
+  html body #main-content button.thp-read-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 44px;
+    min-width: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #0A524A;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+  html body #main-content button.thp-read-more:focus-visible {
+    outline: 3px solid #0A524A;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Tighter spacing inside cards */
+  html body #main-content .card .mt-3 { margin-top: 6px; }
+  html body #main-content .card .mt-2 { margin-top: 4px; }
+  html body #main-content .card .mt-5 { margin-top: 8px; }
+  html body #main-content .card .mt-4 { margin-top: 6px; }
+  html body #main-content .card .pt-4 { padding-top: 8px; }
+  html body #main-content .card p.rounded-2xl { padding: 8px 10px; margin-top: 6px; }
+  html body #main-content .card:not(.featured-card) { padding: 12px; }
+  html body #main-content .card:not(.featured-card) h2 { font-size: 18px; line-height: 1.25; margin-top: 4px; }
+  html body #main-content #tradeGrid { gap: 10px; }
+
+  /* Lower sections */
+  html body #main-content section#howWeVet { padding-top: 12px; padding-bottom: 12px; }
+  html body #main-content #howWeVet .thp6-title { font-size: 20px; }
+  html body #main-content .thp-band { padding-top: 20px; padding-bottom: 20px; }
+  html body #main-content .thp-band h3 { font-size: 20px; line-height: 1.25; }
+  html body #main-content .thp-about { padding-top: 6px; padding-bottom: 12px; }
+  html body #main-content .thp-products { margin-top: 14px; margin-bottom: 14px; }
+  html body #main-content .thp-ai-faq { padding-bottom: 16px; }
+  html body #main-content section.pb-12 { padding-bottom: 16px; }
+  html body main#main-content.py-10 { padding-top: 18px; padding-bottom: 18px; }
+  html body main#main-content h1 { font-size: 22px; line-height: 1.2; }
+  html body #main-content #specialsGrid { gap: 10px; }
+  html body > footer { padding-top: 20px !important; }
+  html body > footer > div.mb-6 { margin-bottom: 12px; }
+  html body > footer .gap-y-2 { row-gap: 6px; }
+}
+
+@media (max-width: 480px) {
+  html body #main-content .featured-card > div.flex.items-start h2:has(> .featured-badge),
+  html body #main-content #featuredShowcase > .featured-card > h4:has(> .featured-badge) {
+    display: block;
+  }
+  html body #main-content .featured-card :is(h2, h4) > .featured-badge {
+    float: left;
+    margin: 1px 6px 0 0;
+  }
+}
