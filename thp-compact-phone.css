@@ -377,7 +377,13 @@
   html body #main-content .featured-card > div.flex.items-start h4 {
     font-size: 18px;
     line-height: 1.25;
-    overflow-wrap: anywhere;
   }
-  html body #main-content .featured-card :is(h2, h4) { overflow-wrap: anywhere; }
+  /* Showcase names start below the FEATURED badge, as in the expanded list. */
+  html body #main-content #featuredShowcase > .featured-card > h4 > .featured-badge {
+    float: none;
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    margin: 1px 0 4px 0;
+  }
 }
