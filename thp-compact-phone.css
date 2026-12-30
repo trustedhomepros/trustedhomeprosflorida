@@ -363,3 +363,21 @@
     margin: 1px 6px 0 0;
   }
 }
+
+/* Fix (Dec 29): expanded "Show all pros" Featured cards. Match the compact logo width and name size so long names fit. */
+@media (max-width: 480px) {
+  html body #main-content .featured-card > div.flex.items-start > .thp-logo-box {
+    width: 64px !important;
+    height: 64px !important;
+    padding: 4px !important;
+    flex: 0 0 64px;
+    box-sizing: border-box;
+  }
+  html body #main-content .featured-card > div.flex.items-start > div.min-w-0 { flex: 1 1 auto; min-width: 0; }
+  html body #main-content .featured-card > div.flex.items-start h4 {
+    font-size: 18px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  html body #main-content .featured-card :is(h2, h4) { overflow-wrap: anywhere; }
+}
